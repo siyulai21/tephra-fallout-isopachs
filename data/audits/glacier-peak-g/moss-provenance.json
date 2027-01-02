@@ -1,15 +1,15 @@
 {
   "cases": {
     "principal": {
-      "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded. Use the two lower Glacier Peak remnants at Marys Pond as conditional minima in centimetres from Foit et al. (1993), retaining the complete fen bed separately.",
-      "sha256": "622008dc2352ff47634e9c68fc7756c24fdb10f609b0cfbf0dbff8e30ebc25f8"
+      "definition": "Primary G fallout, including both Marias Pass laminae. Other Glacier Peak eruptions and separate Jy beds excluded. Use the two lower Glacier Peak remnants at Marys Pond as conditional minima in centimetres from Foit et al. (1993), retaining the complete fen bed separately. Include the conditional Upper Cold Lake envelope from UCL#1.",
+      "sha256": "d63e16d450001e49465554a71181cc17f29d62a87ec71b1fb490e02858e0f91a"
     }
   },
-  "fitting_sha256": "3b73d3b921c2187a06f62f0527642d708973dadd3e4b8fc0087b45f0659f5315",
-  "rows_fitted": 63,
-  "distinct_fitted_coordinates": 61,
+  "fitting_sha256": "09f22bf1ec59d18a4595316727c16fb8b58f533e61806a4bbb9e082ba046c8fb",
+  "rows_fitted": 64,
+  "distinct_fitted_coordinates": 62,
   "reported_events": {
-    "upper_limit": 16,
+    "upper_limit": 17,
     "measurement": 33,
     "interval": 9,
     "lower_limit": 5
@@ -22,11 +22,11 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 58,
+      "complete": 59,
       "partial": 5
     },
     "phase_rows": {
-      "complete": 59,
+      "complete": 60,
       "partial": 5
     }
   },
@@ -61,7 +61,8 @@
     "NT-49416",
     "NT-46292",
     "NT-46730",
-    "MLC-T485"
+    "MLC-T485",
+    "G09-063"
   ],
   "source_sha256": {
     "Kuehn S2": "5b32f81321ac238d08a9722027c03f0869383e559211bd3de2fcde55393cddfe",
@@ -181,23 +182,24 @@
     "Foit et al. 1993, 10.1139/e93-042": "30ab996f53cd79b13cbac37dfbb1edc1721cb2422940175eb669f738b4267c08",
     "GNIS DomesticNames_MT_Text.zip": "50eb60d88d04e1c4519719a5c0bc6649903643711bbbb59c33d6d46136d28920",
     "USGS EPQS Marys Pond GNIS 786910": "aecc5e4f50d089dcff32fe7c324b20496c715798187fc18d7e2b04f3e3985ac4",
-    "USGS EPQS S1 no. 51": "3529b043d59cc25a23a89b3f19ca651ba5061aa796e9a89dca0b66fd9b16341e"
+    "USGS EPQS S1 no. 51": "3529b043d59cc25a23a89b3f19ca651ba5061aa796e9a89dca0b66fd9b16341e",
+    "NHD waterbody 63758771 at S1 no. 63, layer 12": "2237ecb84ad6373bde4fad5d740e6c2c358d863b617f7f925f3666e433005ac3"
   },
   "files": {
-    "audits/glacier-peak-g/stations.csv": "cfeb8cafb42d5e73f356d65dd85c6fcc8b9fe6bf523293aa836c6faf3955bc15",
+    "audits/glacier-peak-g/stations.csv": "eee29b35c3b28e1cddfe28f4af22cf03b9979f641aeffc0330a58122065e6c3a",
     "audits/glacier-peak-g/sensitivity.csv": "5a809d681775cae3579ac587518aa27f037a8106106f7ac2208d0d69a015a60b",
     "audits/glacier-peak-g/idaho-tests.csv": "7d487377301c849313f6c23c4831f09a8d2b7e6bc225af0ef4b3d5cfd49fee0c",
     "audits/glacier-peak-b/locator.csv": "c5df882e9c54c1c85c5f4197cccc4f0cda8678feb41ecf25915b0a8a1192eee5",
     "audits/glacier-peak-g/lake-cores.csv": "427a9368b1942f138a9ddd8d2cf91105ff856015b0260a559da89f3b545c113b",
-    "inputs/glacier-peak-g-moss-reported.csv": "622008dc2352ff47634e9c68fc7756c24fdb10f609b0cfbf0dbff8e30ebc25f8",
-    "inputs/glacier-peak-g-moss-fitting.csv": "3b73d3b921c2187a06f62f0527642d708973dadd3e4b8fc0087b45f0659f5315",
-    "inputs/glacier-peak-g-phases.csv": "31380977769349cd35c8391d1bfd0b9c835db5ceb5fa343cd9e1764a08dced14"
+    "inputs/glacier-peak-g-moss-reported.csv": "d63e16d450001e49465554a71181cc17f29d62a87ec71b1fb490e02858e0f91a",
+    "inputs/glacier-peak-g-moss-fitting.csv": "09f22bf1ec59d18a4595316727c16fb8b58f533e61806a4bbb9e082ba046c8fb",
+    "inputs/glacier-peak-g-phases.csv": "b67e5c08792d2ac02ab978d72042fce53764d2df47a4518e42fbadd569114461"
   },
   "accounts": "audits/glacier-peak-g/README.md",
   "previous_audit": "audits/glacier-peak-g/provenance.json",
   "previous_revision": "9b8f4c6b04acd15e24edbfc5ec32d3dcc2aef73f",
   "phase_register": "inputs/glacier-peak-g-phases.csv",
-  "phase_sha256": "31380977769349cd35c8391d1bfd0b9c835db5ceb5fa343cd9e1764a08dced14",
+  "phase_sha256": "b67e5c08792d2ac02ab978d72042fce53764d2df47a4518e42fbadd569114461",
   "prior_smith_draw": {
     "inputs/glacier-peak-g-moss-reported.csv": "67755e63d09cc168692e1fbb1f4c3a7719a546dcb11a5024f25490b18d40b792",
     "inputs/glacier-peak-g-moss-fitting.csv": "c93ab6a62767ba2f6b13107c449af5a72fd877261d5f7577d541fc03c1362719",

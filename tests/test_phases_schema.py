@@ -212,6 +212,39 @@ def test_distal_beds_keep_original_bounds(slug, site, kind, cm):
     assert bed["SectionCompleteness"] == ("partial" if kind == "lower_limit" else "complete")
 
 
+def test_moses_lake_core_horizon_and_ash_lens():
+    slug = "mount-st-helens-1980"
+    groups = sections(slug)
+    reported = expanded_rows(slug)
+    archive = json.loads((DATA / TABLES[slug]["archive_evidence"]).read_text())["sites"]
+    prefix = "MSH-ML08-"
+    # Magirl et al. (2010), Table 3 gives depths to the marker, not bed widths.
+    markers = [site for site in archive if site["id"].startswith(prefix)]
+    assert sorted(s["id"][len(prefix):] for s in markers) == list("ABDEJKLNPQR")
+    assert all(s["reading"] == "occurrence_only" for s in markers)
+    assert len({(s["longitude"], s["latitude"]) for s in markers}) == 11
+    key = prefix + "M"
+    for rows in (groups, reported):
+        assert {k for k in rows if k.startswith(prefix)} == {key}
+    bed, = groups[key]
+    assert (bed["Lon"], bed["Lat"]) == ("-119.310833", "47.113889")
+    assert (bed["Kind"], bed["SectionCompleteness"]) == ("interval", "partial")
+    assert Decimal(bed["Lower_cm"]) == Decimal("0.1") * Decimal("2.54")
+    assert Decimal(bed["Upper_cm"]) == Decimal("0.3") * Decimal("2.54")
+    assert (reported[key]["Kind"], reported[key]["Limit_cm"]) == ("lower_limit", bed["Lower_cm"])
+
+
+def test_helens_deposit_origins():
+    rows = read(DATA / TABLES["mount-st-helens-1980"]["phases_file"])
+    types = {r["EvidenceID"]: r["DepositType"] for r in rows}
+    assert types["MSH-UA3166"] == "combined"
+    assert types["MSH-UA3180"] == "associated_fall"
+    # Fig. 359 distinguishes vent fallout from ash lofted off north-side flows.
+    assert types["MSH-USGS-359-A3-B"] == types["MSH-USGS-359-A3-D"] == "main_fall"
+    assert types["MSH-USGS-359-A3-C"] == "associated_fall"
+    assert types["MSH-USGS-359-B5-D"] == "unknown"
+
+
 def test_sehmel_station_deposits():
     slug = "mount-st-helens-1980"
     groups = sections(slug)
@@ -221,7 +254,7 @@ def test_sehmel_station_deposits():
     for row in readings:
         key = row["SectionID"]
         bed, = groups[key]
-        assert bed == row
+        assert bed == dict(row, DepositType="unknown")
         low, high = {"MSH-SEH-HMS": (3, 4), "MSH-SEH-HRD": (1, 2)}[key]
         for observation in (bed, survey[key]):
             assert observation["Kind"] == "interval" and not observation["Thickness"]
@@ -1953,7 +1986,7 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                        "RO-CB47", "RO-J41", "RO-G14", "RO-CB26", "RO-CB15",
                        "GA-CALRO-2", "L24-PIE1-10422-T7", "D18-TOT90217-T5"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
                                        if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
-    ("mount-st-helens-1980", {"MSH-BEC02-ML", "MSH-H80-NP", "MSH-ELKPRAIRIE", "MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
+    ("mount-st-helens-1980", {"MSH-ML08-M", "MSH-BEC02-ML", "MSH-H80-NP", "MSH-ELKPRAIRIE", "MSH-OBS-20N", "MSH-OBS-22N", "MSH-OBS-50Ea", "MSH-SK83-GP", "MSH-SK83-BB",
                               "MSH-HMH-HARPER", "MSH-HMH-BANKS", "MSH-HMH-POTHOLES", "MSH-ZAF-DP", "MSH-ZAF-DR",
                               "MSH-SK83-HL", "MSH-SK83-GPW", "MSH-SK83-HLE", "MSH-AND84-W7", "MSH-MFB83-GM",
                               "MSH-SEH-HMS", "MSH-SEH-HRD", "MSH-HER14-DIS", "MSH-HER14-RRL",
@@ -6535,6 +6568,12 @@ def test_glacier_peak_g_inventory_and_separate_core_limits():
     total = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
     assert set(total) == set(groups)
     assert total[inventory["54"]]["Thickness"] == "1"
+    # Gerloff Plate 2 includes deformed margins at Upper Cold Lake.
+    assert inventory["63"] == "G09-063" and inventory["57"] != inventory["63"]
+    cold, = groups[inventory["63"]]
+    for r in (cold, total[inventory["63"]]):
+        assert (r["Kind"], r["Limit_cm"], r["Thickness"]) == ("upper_limit", "16", "")
+    assert cold["PhaseAttribution"] == "ambiguous"
     assert total["L22-SD-G"]["Limit_cm"] == "10"
     moss, = groups["MLC-T485"]
     assert endpoints(moss) == endpoints(total["MLC-T485"]) == (Decimal("0.7"), 1)
