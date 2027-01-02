@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from pyproj import Geod, Transformer
 
 from benchmarks.european_airfall import COLUMNS, ROOT, json_bytes, read_csv
-from benchmarks.phase_sources import phase_bytes
+from benchmarks.phase_sources import phase_bytes, with_deposit_types
 from benchmarks.sakurajima_satsuma import csv_bytes
 from src.empirical_isopach.core.fitting import fitting_bytes
 
@@ -661,6 +661,17 @@ def build():
         rec = record(key + "-" + unit.replace("+", ""), "Novarupta " + key,
                      xy, ref, cm, "Partial section")
         current_parts.append(dict(phase(observation(rec, cm), key, unit), SectionCompleteness="partial"))
+    # Two previously deferred Brown Bear cores have station-specific fall readings.
+    # Preserve the opening ledger and remove only the corresponding archive entries.
+    gulf = read_csv(SOURCE / "bed-review/gulf.csv")
+    promoted = {r["EvidenceID"] for r in gulf}
+    if len(gulf) != 2 or promoted != {"BB24", "BB25"} or not promoted <= {r["id"] for r in archive}:
+        raise ValueError("Check the two outer Gulf core ties")
+    archive = [r for r in archive if r["id"] not in promoted]
+    for row in gulf:
+        bed = phase(row, row["EvidenceID"], "undifferentiated", scope="undifferentiated_distal")
+        current_parts.append(dict(bed, SectionCompleteness="complete"))
+    current_parts = list(with_deposit_types(current_parts, SOURCE / "bed-review/deposit-types.csv"))
     current = phase_bytes(current_parts,
                           complete=complete | recovered | {r["SectionID"] for r in swan},
                           partial=partial - recovered)

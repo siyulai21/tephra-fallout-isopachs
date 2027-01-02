@@ -50,7 +50,7 @@ RIVER_BEDS = {"B2020-089", "B1991-KD", "S1987-PALMER"}
 RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
            "VS2022-BUCK", "VS2022-MEADOW", "VS2022-RICKSECKER"}
 BTM_EXTRA = {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}
-MAZAMA_ADDED_TOTALS = ({"B2020-247", "BBS2021", "SP2006-FLAT"} | FOIT_CORES | OREGON_MANTLES | PAIRED | THESIS_CORES |
+MAZAMA_ADDED_TOTALS = ({"M2015-NOB-I", "B2020-247", "BBS2021", "SP2006-FLAT"} | FOIT_CORES | OREGON_MANTLES | PAIRED | THESIS_CORES |
                        NORTHERN_SECTIONS | WASHINGTON_SECTIONS | KACHESS_KLAMATH)
 MAZAMA_SHARED = (MAZAMA_ADDED_TOTALS | set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
                  SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS |
@@ -59,8 +59,8 @@ MAZAMA_SHARED = (MAZAMA_ADDED_TOTALS | set(inv.MAZAMA_ADDITIONS) | RAINIER | ORE
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 180, BTM_EXTRA, 20, 40, 16),
-    ("mazama", 694, MAZAMA_SHARED | CAMP_CREEK.keys() |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 42, 213),
+    ("mazama", 696, MAZAMA_SHARED | CAMP_CREEK.keys() |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 42, 214),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -163,7 +163,7 @@ def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", BTM_EXTRA, 172),
-                               ("mazama", MAZAMA_SHARED | {"W1993-CC-1B", "W1993-CC-5", "W1993-CC-6B"}, 481)):
+                               ("mazama", MAZAMA_SHARED | {"W1993-CC-1B", "W1993-CC-5", "W1993-CC-6B"}, 482)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -1115,7 +1115,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     path = inv.DATA / "inputs/mazama-phases.csv"
     table = read_phases(path)
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
-    assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
+    assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 50, 118, 1]
     assert (MAZAMA_ADDED_TOTALS | OREGON | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES).issubset(fields.assumed_totals)
     assert len(fields.assumed_totals) == 320 + len(MAZAMA_ADDED_TOTALS)
     assert len(fields.unresolved) == 23
@@ -1127,7 +1127,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     assert {"B2020-026", "B2020-033", "B2020-038"} <= set(fields.unresolved)
     assert {"B2020-046-CIA", "V2023-T1", "Y1990-C-NEW-fall",
             "Y1990-C-NEW-sand"} <= set(fields.unresolved)
-    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 328
+    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 329
     assert sum(r.phases == "LPU+UPU" for r in table.readings) == 6
     assert [r.reported_cm for r in table.readings if r.section == "Y1990-A086"] == [(1200,)]
     r = inv.index(inv.rows(path), "EvidenceID")
@@ -1144,6 +1144,9 @@ def test_mazama_joint_pumices_and_drill_sites():
     assert r["Y1990-A086-LPU-UPU"]["Kind"] == "lower_limit"
     assert r["Y1990-A003-BAB"]["Kind"] == "upper_limit"
     assert r["Y1990-A001-UPU"]["Thickness"] == "136"
+    divider = r["B2020-046-DAB"]
+    assert (divider["Kind"], divider["Limit_cm"], divider["SectionCompleteness"]) == ("upper_limit", "1", "partial")
+    assert r["M2015-NOB-I"]["Thickness"] == "1"
     assert r["B2024-UKR-UPU"]["Upper_cm"] == "40"
     assert r["169S-1033B"]["Lat"] == "48.590650" and r["169S-1034B"]["Lat"] == "48.633333"
     for hole in ("169S-1033B", "169S-1034B"):

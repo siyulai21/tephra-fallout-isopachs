@@ -41,6 +41,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/foit-1993.csv",
     DATA / "sources/mazama/alberta.csv",
     DATA / "sources/mazama/montana-kettle.csv",
+    DATA / "sources/mazama/little-lake.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -532,7 +533,24 @@ def mazama_retained(reported):
     return retained
 
 
+def with_deposit_types(readings, ledger):
+    """Join each bed interpretation to one reading before phase_bytes validates the types."""
+    types = index(rows(ledger), "EvidenceID")
+    for reading in readings:
+        key = reading["EvidenceID"]
+        item = types.pop(key, None)
+        if item is None or not item["Evidence"].strip():
+            raise ValueError(f"{ledger}: missing bed evidence for {key}")
+        yield dict(reading, DepositType=item["DepositType"])
+    if types:
+        raise ValueError(f"{ledger}: unmatched beds {sorted(types)}")
+
+
 def mazama_phases(reported):
+    yield from with_deposit_types(_mazama_readings(reported), DATA / "sources/mazama/deposit-types.csv")
+
+
+def _mazama_readings(reported):
     """Preserve Young's wider stratigraphic window separately from the climactic fit."""
     from .mazama_window import MARKERS, read_sections
 
@@ -586,6 +604,7 @@ def mazama_phases(reported):
     components = {
         "B2020-046": [
             ("LPU", 12, None, "Buckland et al. (2024) S1 MZ18065, NLPU"),
+            ("DAB", 1, None, "Buckland et al. (2024) Fig. 1Di and field sampling, S1 MZ18064, divider ash <1 cm"),
             ("UPU", 44, None, "Buckland et al. (2024) S1 MZ18061"),
             ("CIA", 7.6, None, "Buckland et al. (2020) Fig. 3a, disputed fine ash cap, see CONTACTS.md")],
         "B2024-UKR": [("UPU", 35, 40, "Buckland et al. (2024) S1 MZ18088, excludes 20 cm slope cover")],
@@ -608,7 +627,8 @@ def mazama_phases(reported):
             for bed, cm, high, ref in components[key]:
                 yield phase_row(
                     f"{key}-{bed}", key, row["Site"], row["Lon"], row["Lat"], vent, bed, cm, ref,
-                    kind="interval" if high else "measurement", upper=high,
+                    kind="upper_limit" if bed == "DAB" else "interval" if high else "measurement",
+                    upper=high,
                     attribution={"CIA": "ambiguous", "BCV1": "unknown", "BCV2": "unknown"}.get(bed, "certain"))
             continue
         ref = f"{row['Reference']} [reported {key}]"
@@ -2755,7 +2775,7 @@ def novarupta_survey(reported, phases):
                   for bed in phases if bed["EvidenceID"].startswith(("RW-", "GR-", "G19-"))
                   or bed["EvidenceID"] in {"EB-1912", "APA-NAK"})
     survey.extend({field: bed[field] for field in reported[0]}
-                  for bed in phases if bed["EvidenceID"].startswith("M13-"))
+                  for bed in phases if bed["EvidenceID"].startswith("M13-") or bed["EvidenceID"] in {"BB24", "BB25"})
     return survey
 
 

@@ -2,7 +2,9 @@
 
 [The June 1912 *Camosun* voyage](CAMOSUN.md) provides evidence of renewed fallout after sweeping. An [illustrated route estimate](CAMOSUN.md#where-could-camosun-have-been) brackets possible positions. The [ship comparison](CAMOSUN.md#ship-observations-from-alaska-to-british-columbia) separates the *Dora* captain’s 4–6 inches from banked ash, the *Admiral Sampson* report and the shore records.
 
-**Current register.** The [Falling Mountain review](NORTH-PACIFIC.md#falling-mountain-and-three-phase-decisions) brings the phase register to 282 readings at 155 sections. The 124-position source survey includes the [Kodiak soil profiles](NORTH-PACIFIC.md#kodiak-engineering-profiles-and-sharatin-terrace) and [Martin’s seven depths](NORTH-PACIFIC.md#martins-1912-field-observations).
+**Current register.** The [Brown Bear review](NORTH-PACIFIC.md#brown-bear-cores-and-deposit-types) adds two 2 cm marine beds to the survey, now 126 positions. The [phase register](../../inputs/novarupta-1912-phases.csv) includes deposit type for all 284 readings at 157 sections. The [bed ledger](../../sources/novarupta-1912/bed-review/deposit-types.csv) identifies the basis for each decision.
+
+**Previous register.** The [Falling Mountain review](NORTH-PACIFIC.md#falling-mountain-and-three-phase-decisions) brings the phase register to 282 readings at 155 sections. The 124-position source survey includes the [Kodiak soil profiles](NORTH-PACIFIC.md#kodiak-engineering-profiles-and-sharatin-terrace) and [Martin’s seven depths](NORTH-PACIFIC.md#martins-1912-field-observations).
 
 **Coastal edition.** The [Washington and North Pacific review](NORTH-PACIFIC.md) adds two coastal constraints to the [108-site Katmai survey](KASHVIK.md). The survey now covers 110 locations. The [phase register](../../inputs/novarupta-1912-phases.csv) contains 255 readings at 138 sections. See the [offshore checks](NORTH-PACIFIC.md#marine-and-core-checks) before using the older marine leads below.
 
@@ -85,7 +87,7 @@ Hampton describes the graded marker with refractive index 1.485 ± 0.002. Compar
 
 ### Gulf of Alaska
 
-Use the two 1 cm beds at BB4 and BB5 and the 2 cm beds at BB16–18. Discard the separate basic ash deep in BB4. Test the eastern triplet as a group. **Defer** the two possible mixtures at BB24 and BB25 and the 7 cm bed at BB20. The latter is the same UW 110-20 interval at 0–7 cm reported in [AVO 161631](https://avo.alaska.edu/geochem/sample/161631). The archive and UW differ on corer type and water depth. [Federman and Scheidegger](https://doi.org/10.1016/0377-0273%2884%2990024-6) and the related station record point to the possibility of concentration in a bathymetric low. Confirm the depositional setting before treating this as a local primary depth.
+Use the two 1 cm beds at BB4 and BB5 and the 2 cm beds at BB16–18. Discard the separate basic ash deep in BB4. Test the eastern triplet as a group. [BB24 and BB25](NORTH-PACIFIC.md#brown-bear-cores-and-deposit-types) now contribute two provisional 2 cm beds. Continue to withhold BB20. Its 7 cm bed is the same UW 110-20 interval at 0–7 cm reported in [AVO 161631](https://avo.alaska.edu/geochem/sample/161631). The archive and UW differ on corer type and water depth. [Federman and Scheidegger](https://doi.org/10.1016/0377-0273%2884%2990024-6) and the related station record point to the possibility of concentration in a bathymetric low. Confirm the depositional setting before treating this as a local primary depth.
 
 **Unfinished marine checks**
 

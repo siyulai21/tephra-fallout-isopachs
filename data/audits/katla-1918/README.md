@@ -2,17 +2,21 @@
 
 [Evidence and contacts](FIELD.md) · [Station checks](stations.csv) · [Profile register](profiles.csv) · [Section readings](../../inputs/katla-1918-phases.csv) · [Source fingerprints](provenance.json) · [Comparison design](design.json)
 
-**What does one mapped thickness mean here?** It estimates the local bulk layer left by the explosive sequence of 12 October to 4 November 1918. Ice flow moved some beds more than 10 km. The eight ice records refer to their estimated deposition sites. On land most measurements describe the buried, compacted layer. Two dated falls supply lower bounds on the full eruption. Fresh depths, century-old soils and restored ice cannot be put on a uniform density or preservation basis from these sources.
+**What does one mapped thickness mean here?** It estimates the local bulk layer left by the explosive sequence of 12 October to 4 November 1918. Ice flow moved some beds more than 10 km. The eight ice records refer to their estimated deposition sites. On land most measurements describe the buried, compacted layer. Four dated observations supply lower bounds on the full eruption. Fresh depths, century-old soils and restored ice cannot be put on a uniform density or preservation basis from these sources.
 
 ![Katla survey positions, six paired ice marks and black bed thicknesses read in the four thesis groups.](stations.png)
 
-The 265 sections occupy 249 locations. The 261 complete sections represent locally integrated K1918 beds by field judgment. Four partial sections cover two timed falls, a patchy bed and an isolated log. The [reported totals](../../inputs/katla-1918-reported.csv) comprise 239 measurements, five ranges, four minima and 17 conditional ceilings. Keep the October 13 and October 24–25 readings separate. Neither date supplies a spatial network for a phase map. The strongest measured coverage lies east of the vents. The long western reach depends on a city-scale loading and the north beyond the ice field lacks quantitative control.
+The 268 sections occupy 252 locations. Of these, 262 record the complete local layer. The six partial sections comprise four timed observations, a patchy bed and an isolated log. The [reported totals](../../inputs/katla-1918-reported.csv) comprise 239 measurements, six ranges, six minima and 17 conditional ceilings. [The bed review](FIELD.md#bed-review--2-january-2027-utc) covers every section.
 
-## What the map can support
+The [new observations](FIELD.md#timed-records-and-gæsavatn) add late fallout at Akureyri and Húsavík and a [buried layer at Seljaland](FIELD.md#located-soil-surveys). The northern estimates share a footprint calibration. No day has enough independent positions for a phase map. The sector between the ice cap and the northern towns still has little control.
 
-[Principal results and matched holdouts](../../../eruptions/katla-1918/README.md) · [All sensitivity cases](sensitivity.csv) · [Comparison protocol](FIELD.md#comparisons-fixed-before-publication)
+[Current reconstruction and holdouts](../../../eruptions/katla-1918/README.md) · [Earlier sensitivity cases](sensitivity.csv) · [Comparison protocol](FIELD.md#comparisons-fixed-before-publication)
 
-**Use 0.7773 km³ as a conditional bulk estimate.** The whole-section Single reconstruction includes 0.6918 km³ within the 0.595 cm join and 0.0855 km³ (11.0%) in the exponential tail. The [published reconstruction](https://doi.org/10.33799/jokull2021.71.021) gives 0.95 ± 0.25 km³, about half on ice. The methods share some critical ice evidence. Agreement within that interval therefore provides limited corroboration. No correction to dense rock equivalent or fresh volume is implied.
+## Original 265-section comparison
+
+The estimates and checks below refer to the preceding input at `7f8277d81a48d2cd480dce751d9620314485231c`. The [design](design.json) pins that phase register. Its fitting CSV SHA-256 was `be266619029a9f529f87628104045c2241c944bff765960c5c3e6488026a7df7` and the section digest was `ce00428590c60469a80225cea0906a9419b777d7aeb66bf41c98b731e0dc4a8a`.
+
+**The previous conditional bulk estimate was 0.7773 km³.** The whole-section Single reconstruction includes 0.6918 km³ within the 0.595 cm join and 0.0855 km³ (11.0%) in the exponential tail. The [published reconstruction](https://doi.org/10.33799/jokull2021.71.021) gives 0.95 ± 0.25 km³, about half on ice. The methods share some critical ice evidence. Agreement within that interval therefore provides limited corroboration. No correction to dense rock equivalent or fresh volume is implied.
 
 **The perimeter is poorly supported.** The 0.5 cm contour encloses 244 of 265 sections (92.1%). The 1 and 2 cm contours enclose 198 and 36. All 12 levels through 1024 cm form closed loops around the mapped vent and at least one observation. Only CAN supports the two innermost levels. The 1 cm maximum extends about 65 km almost due north. Four Sléttjökull sites constrain the first 14–16 km of that direction. The rest is mostly extrapolation. The historical reports document shifting winds and wide distal fallout. The single smooth lobe cannot resolve that history.
 
