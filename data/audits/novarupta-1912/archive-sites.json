@@ -4150,10 +4150,10 @@
       "name": "Eclipse Icefield, Yukon",
       "longitude": -139.783,
       "latitude": 60.85,
-      "reading": "occurrence_only",
-      "confidence": "Location from the stratigraphic compilation",
-      "reference": "Payne & Symeonakis (2012), https://doi.org/10.1007/s00445-012-0674-1 · Online Resource 1, Stratigraphic Tephra row 435 · Yalcin et al. (2003; 2007)",
-      "inspection": "The compilation identifies the 1912 signal at the Eclipse Icefield. The entry represents the icefield record as a whole. No thickness assigned.",
+      "reading": "attribution_uncertain",
+      "confidence": "Reported association under review",
+      "reference": "Payne & Symeonakis (2012), https://doi.org/10.1007/s00445-012-0674-1 · Online Resource 1, Stratigraphic Tephra row 435 · Yalcin et al. (2003; 2007) · Davies et al. (2016), §§3 and 6.1, Fig. 3, https://doi.org/10.1016/j.quascirev.2016.05.026",
+      "inspection": "Eclipse event 41 is a plausible 1912 correlation. The SEM average differs in total alkalis from the Kodiak reference glass. Cores 1 and 3 sample this icefield. Their cloudy ice bands do not give bulk ash thickness.",
       "reported_fallout_limit_cm": null
     },
     {
@@ -5672,6 +5672,127 @@
       "confidence": "Approximate locality only",
       "reference": "Martin (1913), National Geographic 24, pp. 132 and 176 column 3 from left https://archive.org/details/nationalgeograph241913nati/page/n197/mode/1up | USGS GNIS 1404511",
       "inspection": "May overlap PP21, with unresolved flood and reworking history. Martin shows 24 inches. Scouring and redistribution possible. No phase assignment.",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "NGRIP-QUB-1004",
+      "name": "NorthGRIP ice core, Greenland",
+      "longitude": -42.32,
+      "latitude": 75.1,
+      "reading": "occurrence_only",
+      "confidence": "Core site, identified shards",
+      "reference": "Coulter et al. (2012), §3.1, Tables 1–2 and Fig. 1, https://doi.org/10.1029/2012JD017698 · North Greenland Ice Core Project Members (2007), https://doi.org/10.1594/PANGAEA.586886",
+      "inspection": "QUB-1004 contains 26 observed shards at 28.25–28.45 m, predominantly consistent with early rhyolitic ejecta. The sampled ice interval gives no ash thickness.",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "GISP2-1912",
+      "name": "GISP2, Summit, Greenland",
+      "longitude": -38.466667,
+      "latitude": 72.5833333,
+      "reading": "attribution_uncertain",
+      "confidence": "Secondary report, drill site proxy",
+      "reference": "Coulter et al. (2012), §3.1, https://doi.org/10.1029/2012JD017698 citing Zielinski & Germani (1998), p. 285 · NSF Ice Core Facility, https://icecores.org/inventory/gisp2",
+      "inspection": "An unpublished identification of rhyolitic Katmai glass is cited for GISP2. No independent analysis or thickness is available here. GISP2D locates the project.",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "MP164-07JANV-2",
+      "name": "Kodiak Island, 07JANV-2",
+      "longitude": -152.37105,
+      "latitude": 57.81188,
+      "reading": "occurrence_only",
+      "confidence": "Station coordinate from MP 164",
+      "reference": "Mulliken, Schaefer & Cameron (2018), DGGS MP 164, https://doi.org/10.14509/29847 · 07JANV-2, UA1364 · Davies et al. (2016), Table 1 and Fig. 3, https://doi.org/10.1016/j.quascirev.2016.05.026",
+      "inspection": "Glass and pumice reference sample for the Eclipse comparison. No bed contacts reported.",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "MP164-89RJ001",
+      "name": "Fortification Bluff, Cook Inlet",
+      "longitude": -153.8207,
+      "latitude": 59.42,
+      "reading": "occurrence_only",
+      "confidence": "Approximate station from MP 164",
+      "reference": "Mulliken, Schaefer & Cameron (2018), DGGS MP 164, https://doi.org/10.14509/29847 · 89RJ001, sample 89Rj001A",
+      "inspection": "1912 ash at the top of an eroding sea cliff at the west end of the bluff. The surviving thickness is unspecified.",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "MP164-ACT-745",
+      "name": "Ushagat Island, Barren Islands",
+      "longitude": -152.2633333,
+      "latitude": 58.9255556,
+      "reading": "occurrence_only",
+      "confidence": "GNIS island proxy, sampling point unknown",
+      "reference": "Mulliken, Schaefer & Cameron (2018), DGGS MP 164, https://doi.org/10.14509/29847 · ACT-745 · Bégét et al. (1994), https://doi.org/10.1016/0377-0273(94)90028-0 · USGS GNIS 1411589",
+      "inspection": "Distal ash with two glass populations. The locality may overlap the broader Barren Island report PS12-H47. No local thickness.",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "MP164-AK4",
+      "name": "The Turtle, Novarupta",
+      "longitude": -155.150666,
+      "latitude": 58.269844,
+      "reading": "occurrence_only",
+      "confidence": "Station description offset from vent",
+      "reference": "Mulliken, Schaefer & Cameron (2018), DGGS MP 164, https://doi.org/10.14509/29847 · AK4, AK4G, AK4X and AK4Xa",
+      "inspection": "Layer G scoria sampled about 0.7 km northeast of the dome. The collection does not delimit the layer.",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "MP164-88BP1-2",
+      "name": "Three Forks, Knife Creek and upper ash flow",
+      "longitude": -155.382,
+      "latitude": 58.376,
+      "reading": "occurrence_only",
+      "confidence": "Approximate station from MP 164",
+      "reference": "Mulliken, Schaefer & Cameron (2018), DGGS MP 164, https://doi.org/10.14509/29847 · 88BP1-3, 88BP1-4, 88BP1-6 and 88BP2-1",
+      "inspection": "One mapped position for pumice in flood and flow deposits. Widths of bands inside the pumice cannot constrain fallout.",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "MP164-88BP4",
+      "name": "River Lethe gully, upper dark unit",
+      "longitude": -155.329,
+      "latitude": 58.35,
+      "reading": "occurrence_only",
+      "confidence": "Approximate station from MP 164",
+      "reference": "Mulliken, Schaefer & Cameron (2018), DGGS MP 164, https://doi.org/10.14509/29847 · 88BP4-9 and 88BP4-10",
+      "inspection": "Pumice collected from the ash flow. The reported dimensions apply to the block and its internal band.",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "MP164-88BP6-K882",
+      "name": "Three Forks, between Lethe and Windy Creek",
+      "longitude": -155.374,
+      "latitude": 58.355,
+      "reading": "occurrence_only",
+      "confidence": "Approximate station from MP 164",
+      "reference": "Mulliken, Schaefer & Cameron (2018), DGGS MP 164, https://doi.org/10.14509/29847 · 88BP6-1, K882-5, K882-12, K882-13 and K882-15",
+      "inspection": "Flood deposits containing 1912 clasts. Bomb and pumice dimensions do not measure the bed.",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "MP164-K884",
+      "name": "Ukak River trail end",
+      "longitude": -155.429,
+      "latitude": 58.381,
+      "reading": "occurrence_only",
+      "confidence": "Approximate station from MP 164",
+      "reference": "Mulliken, Schaefer & Cameron (2018), DGGS MP 164, https://doi.org/10.14509/29847 · K884-4 and K884-6",
+      "inspection": "Banded pumice sampled 5 m below the flow top. Neither sampling depth nor band width gives ash thickness.",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "MP164-K8",
+      "name": "Mount Griggs south flank, Curtis section 8",
+      "longitude": -155.101,
+      "latitude": 58.313,
+      "reading": "occurrence_only",
+      "confidence": "Approximate station from MP 164",
+      "reference": "Mulliken, Schaefer & Cameron (2018), DGGS MP 164, https://doi.org/10.14509/29847 · K8AA and K8AC",
+      "inspection": "A rhyolitic flow clast and a layer C dacite clast occur in this section. The 6–7 cm dimension measures the dacite clast diameter.",
       "reported_fallout_limit_cm": null
     }
   ],
