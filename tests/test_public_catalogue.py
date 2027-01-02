@@ -836,8 +836,8 @@ for (const entry of index.events) {
   decoded.bedOnly = event.bed_only || [];
   decoded.reports = event.reports;
   const phases = entry.packages ? read("phases/" + slug) : null;
-  const records = phases ? preparePhases(phases, {...decoded, menu: event.menu}).records :
-    readBedTable(event.table);
+  const prepared = phases ? preparePhases(phases, {...decoded, menu: event.menu}) : null;
+  const records = prepared?.records || readBedTable(event.table);
   const rows = allObservations(decoded, records);
   const reports = rows.filter(r => r.qualifier === "report");
   assert.equal(reports.length, event.reports?.length || 0);
@@ -884,6 +884,30 @@ for (const entry of index.events) {
   assert(rows.every(r => r.source && Number.isFinite(+r.lon) && Number.isFinite(+r.lat)));
   const sites = new Set(rows.map(r => r.site_id));
   const single = read("sections/" + slug);
+  annotateUses(rows, single, prepared);
+  const fitted = new Set(prepared ? constraintRows(prepared, "Joint").flatMap(s =>
+    s.log.map(r => r.EvidenceID.trim())) : []);
+  for (const r of rows) {
+    assert(r.whole_deposit_use && r.by_phase_use && useShapes[r.use]);
+    assert.equal(["both", "phase"].includes(r.use), fitted.has(r.evidence?.trim()));
+    if (!r.evidence) assert.equal(r.use, r.qualifier === "report" ? "report" : "catalogue");
+  }
+  if (slug === "aira-osumi")
+    assert.equal(rows.find(r => r.evidence === "K05-1011").use, "phase");
+  if (slug === "ytt") {
+    assert.equal(rows.filter(r => r.use === "neither").length, 19);
+    const core = rows.find(r => r.evidence === "T052");
+    assert.equal(core.use, "neither");
+    assert.match(core.whole_deposit_use, /incomplete section/);
+    assert.match(core.by_phase_use, /No by-phase model/);
+  }
+  if (slug === "bishop-tuff") {
+    const friant = rows.find(r => r.evidence === "Friant-6A");
+    assert.equal(friant.use, "both");
+    assert.equal(siteUse(rows.filter(r => r.site_id === "Friant-6A")), "both");
+    assert.equal(siteUse([friant, {evidence: "other", use: "phase"}]), "mixed");
+    assert.match(friant.whole_deposit_use, /≥9 cm/);
+  }
   assert(single.unbounded.every(id => sites.has(id)));
   if (slug === "okmok-ii") {
     assert(!single.rows.some(r => r.site_id === "OK-A15"));

@@ -15,10 +15,67 @@ const shapes = {
   mixed: ["Several readings", "M6 1H10V6H15V10H10V15H6V10H1V6H6Z"]
 };
 
-function symbol(kind) {
+const useShapes = {
+  both: ["Both models", shapes.inferred[1]],
+  whole: ["Whole deposit only", shapes.measurement[1]],
+  phase: ["By phase only", shapes.interval[1]],
+  neither: ["Unused reading", "M1 4L4 1L8 5L12 1L15 4L11 8L15 12L12 15L8 11L4 15L1 12L5 8Z"],
+  catalogue: ["Catalogue entry", "M1 6H15V10H1Z"],
+  report: shapes.report,
+  mixed: ["Different uses", shapes.mixed[1]]
+};
+
+// Join the signed model inputs by evidence ID, never by proximity or site name.
+function annotateUses(rows, single, phases) {
+  const whole = new Map(), joint = new Map();
+  const routes = new Map(phases?.records.map(r => [r.EvidenceID.trim(), r.section_use]));
+  for (const section of single.rows) {
+    for (const id of section.evidence.split(" | ")) whole.set(id.trim(), section);
+  }
+  for (const section of phases ? constraintRows(phases, "Joint") : []) {
+    for (const r of section.log) {
+      const target = r.mapped && dataLabel(r.mapped, single.slug);
+      const operator = {cap: "Upper limit for ", floor: "Minimum for ",
+        mixture: "Possible layers · ", package: "Constrains "}[r.operator];
+      joint.set(r.EvidenceID.trim(), [target && (operator || "Layer · ") + target,
+        readingRole(r.sparse_use), constraintText(section, "Joint", single.slug)].filter(Boolean).join(". "));
+    }
+  }
+  for (const row of rows) {
+    const id = row.evidence?.trim();
+    const section = whole.get(id);
+    const upper = row.qualifier === "upper_limit";
+    const used = section && !(upper && section.qualifier === "lower_limit");
+    const archive = row.qualifier === "report";
+    const note = archive ? "Archive report only. No separate thickness input." :
+      !id ? "Catalogue entry only. The fit uses the original section records." : "";
+    row.use = archive ? "report" : !id ? "catalogue" : used ?
+      (joint.has(id) ? "both" : "whole") : joint.has(id) ? "phase" : "neither";
+    row.whole_deposit_use = note || (used ?
+      (section.evidence.includes(" | ") ? "Combined with other beds. " : "") +
+        constraintText(section, "Single", single.slug) :
+      upper && section ? "Not used. An upper limit cannot raise the minimum thickness." :
+      upper ? "Not used. A limit on one bed cannot bound the total in an incomplete section." :
+        "Not used. No whole-section constraint includes this reading.");
+    row.by_phase_use = !phases ? "No by-phase model published." : note || joint.get(id) ||
+      (routes.get(id) === "total floor" ? "Not used. This bed has no separate fit and its upper limit cannot raise the section minimum." :
+        routes.get(id) === "reference only" ? "Reference only. No fitted layer or section constraint uses this reading." :
+        upper ? "Not used. This bed has no separate fit and its limit cannot bound the incomplete section." :
+        "Not used in a fitted layer or shared section constraint.");
+  }
+}
+
+function siteUse(rows) {
+  // Co-located summaries and reports remain in the popup, not in the fit.
+  const inputs = rows.filter(r => r.evidence);
+  const records = inputs.length ? inputs : rows;
+  return records.every(r => r.use === records[0].use) ? records[0].use : "mixed";
+}
+
+function symbol(kind, palette = shapes) {
   const icon = element("span", "");
   icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-    <path d="${shapes[kind][1]}" fill="currentColor" stroke="#132f36" stroke-linejoin="round"/>
+    <path d="${palette[kind][1]}" fill="currentColor" stroke="#132f36" stroke-linejoin="round"/>
   </svg>`;
   return icon;
 }
@@ -307,11 +364,14 @@ function reportLabel(row) {
 
 function observationPopup(row, slug) {
   const box = element("article", "");
+  const uses = [element("div", "Whole deposit · " + row.whole_deposit_use, "constraint-text"),
+    element("div", "By phase · " + row.by_phase_use, "constraint-text")];
   if (row.qualifier === "report") {
     box.append(element("b", row.site_name), element("div", reportLabel(row)),
       element("small", "Archive report · " + row.site_id), coordinates(row.lat, row.lon));
     if (row.reported_fallout_limit_cm != null)
       box.append(element("div", "Reported fallout limit · " + cm(row.reported_fallout_limit_cm) + " cm"));
+    box.append(...uses);
     for (const text of [row.confidence, row.notes, row.source])
       if (text) box.append(element("small", text));
     return box;
@@ -319,8 +379,8 @@ function observationPopup(row, slug) {
   const label = row.phase ? dataLabel(row.phase, slug) : "Catalogue reading";
   box.append(element("b", row.site_id + " · " + row.site_name),
     element("div", "Observed · " + label + " · " + thickness(row) + " cm"),
-    element("small", "All data shows observations only. Select a model to see constraints and predictions."),
     coordinates(row.lat, row.lon));
+  box.append(...uses);
   if (row.attribution && row.attribution !== "certain")
     box.append(element("div", "Phase identification · " + row.attribution));
   if (row.evidence) box.append(element("div", row.evidence));
@@ -821,6 +881,8 @@ async function start(atlas) {
     byId("data-filters").hidden = !dataOnly;
     byId("unmapped").hidden = true;
     byId("shapes").children[Object.keys(shapes).indexOf("report")].hidden = true;
+    byId("shapes").hidden = dataOnly;
+    byId("uses").hidden = byId("use-note").hidden = !dataOnly;
     if (dataOnly) return showObservations(phase, filters, definite);
     const single = key === "Single";
     const joint = !single;
@@ -1020,19 +1082,18 @@ async function start(atlas) {
     byId("joint").setAttribute("aria-pressed", false);
     byId("joint").hidden = !active.joint;
     byId("layer-choice").hidden = byId("row-options").hidden = true;
-    byId("unit").textContent = "Observations only, including records outside the models. Select a site for its sources or filter by layer below." +
+    byId("unit").textContent = "Shapes show which models use the readings. Colors show thickness or limits. Select a site for all records." +
       (records.some(r => r.Phases === "undifferentiated") ? " Undifferentiated means the source did not distinguish phases." : "");
     byId("map-label").hidden = false;
     byId("map-label").textContent = "All data";
     byId("levels").replaceChildren();
     byId("curve").replaceChildren();
     byId("fit-lines").onchange = null;
-    for (const kind of ["bed_only", "inferred", "packages"])
-      byId("shapes").children[Object.keys(shapes).indexOf(kind)].hidden = true;
     show.checked = true;
     const names = phaseNames(records);
     const chosen = new Set(names.filter(name => filters.includes(name)));
     const readings = allObservations(active, records);
+    annotateUses(readings, singles.get(active.slug), saved.get(active.slug));
     const matching = filterReadings(readings, chosen, false);
     const certain = filterReadings(matching, chosen, true);
     const canRestrict = certain.length > 0 && certain.length < matching.length;
@@ -1068,8 +1129,6 @@ async function start(atlas) {
     selected = {rows, lines: []};
     const reportBand = {color: "#fafafa"};
     const reports = rows.filter(r => r.qualifier === "report").length;
-    byId("shapes").children[Object.keys(shapes).indexOf("report")].hidden = !reports;
-    if (reports) byId("unit").textContent += " Rings mark archive reports, including uncertain identifications. These may describe sites already measured.";
     const edges = [null, 1, 10, 100, 1000, null];
     const bands = thicknessBands(edges.slice(1).map((upper_cm, i) => ({lower_cm: edges[i], upper_cm})));
     for (const row of rows) {
@@ -1087,12 +1146,24 @@ async function start(atlas) {
     byId("download").textContent = chosen.size ? "Filtered readings CSV ↓" : reports ? "Readings and reports CSV ↓" : "All readings CSV ↓";
     download(byId("download"), ["site_id", "site_name", "evidence", "phase", "attribution", "lat", "lon",
       "qualifier", "thickness_cm", "lower_cm", "upper_cm", "source",
+      "use", "whole_deposit_use", "by_phase_use",
       ...(reports ? ["status", "confidence", "notes", "reported_fallout_limit_cm"] : [])], rows, active.slug + (chosen.size ? "-filtered" : "") + "-readings.csv");
     byId("case").href = repo + "/tree/main/eruptions/" + active.slug;
     byId("reported").href = repo + "/blob/main/data/" + active.reported;
     byId("phases").href = repo + "/blob/main/data/" + active.phases_file;
     byId("phases").hidden = false;
     drawSites("Data", false, false);
+  }
+
+  function showUseLegend(groups) {
+    const visible = new Set(Array.from(groups.values(), siteUse));
+    byId("uses").replaceChildren();
+    for (const [kind, [name]] of Object.entries(useShapes)) {
+      if (!visible.has(kind)) continue;
+      const item = element("span", name);
+      item.prepend(symbol(kind, useShapes));
+      byId("uses").append(item);
+    }
   }
 
   function drawSites(key, joint, keep) {
@@ -1102,16 +1173,22 @@ async function start(atlas) {
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(row);
     }
+    if (key === "Data") showUseLegend(groups);
     for (const rows of groups.values()) {
       const site = rows[0];
-      const sameBand = rows.every(row => row.band === site.band);
+      const colored = key === "Data" && rows.some(r => r.evidence) ? rows.filter(r => r.evidence) : rows;
+      const sameBand = colored.every(row => row.band === colored[0].band);
       const mixed = !sameBand || rows.some(row => row.qualifier !== site.qualifier);
-      const glyph = symbol(mixed ? "mixed" : site.inferred ? "inferred" : site.qualifier);
+      const use = key === "Data" && siteUse(rows);
+      const glyph = key === "Data" ? symbol(use, useShapes) :
+        symbol(mixed ? "mixed" : site.inferred ? "inferred" : site.qualifier);
       if (rows.some(row => row.shared))
         glyph.classList.add("constraint");
-      if (sameBand) glyph.style.color = site.band.color;
+      if (sameBand) glyph.style.color = colored[0].band.color;
+      else if (key === "Data") glyph.style.color = "#fafafa";
       const distinct = joint ? rows.filter((r, i) => rows.findIndex(s => s.site_id === r.site_id) === i) : rows;
-      const reading = site.qualifier === "report" ? reportLabel(site) : site.qualifier === "bed_only" ? "Bed limits only" :
+      const reading = key === "Data" && rows.length > 1 ? useShapes[use][0] + " · Select for details" :
+        site.qualifier === "report" ? reportLabel(site) : site.qualifier === "bed_only" ? "Bed limits only" :
         site.qualifier === "packages" ? "Individual layers only" :
         (site.shared ? "Section · " : "") + thickness(site) + " cm";
       const tag = element("span", (site.qualifier === "report" ? site.site_name : site.site_id) + " · " + reading +
@@ -1245,10 +1322,7 @@ async function start(atlas) {
         status.textContent = key === "Data" ? "Loading observations…" :
           single ? "Loading sections…" : "Loading phase maps…";
         status.hidden = false;
-        if (key === "Data") {
-          if (selection) filters = selection.split(",").map(decodeURIComponent);
-          phase = next.joint ? (await loadPhases(next)).records : readBedTable(next.table);
-        } else if (single) {
+        if (single || key === "Data") {
           if (!singles.has(slug)) {
             const data = await loadLayer("sections/" + slug + ".json", next.section_digest);
             verifyModel(data, atlas.methods, "single");
@@ -1257,6 +1331,10 @@ async function start(atlas) {
             singles.set(slug, data);
           }
           phase = singles.get(slug);
+          if (key === "Data") {
+            if (selection) filters = selection.split(",").map(decodeURIComponent);
+            phase = next.joint ? (await loadPhases(next)).records : readBedTable(next.table);
+          }
         } else {
           phase = await loadPhases(next);
           if (!phase.keys.includes(key)) throw Error("Unknown phase");
