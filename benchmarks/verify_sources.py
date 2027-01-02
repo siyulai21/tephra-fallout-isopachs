@@ -82,6 +82,7 @@ CHECKS = (
     Check("minimum_fit_inputs --phase-sums fuji-su-7", ("fuji-su-7",)),
     Check("minimum_fit_inputs --phase-sums etna-122-bce", ("etna-122-bce",)),
     Check("minimum_fit_inputs --phase-sums rungwe-pumice", ("rungwe-pumice",)),
+    Check("minimum_fit_inputs --phase-sums isongole-pumice", ("isongole-pumice",)),
     Check("minimum_fit_inputs --phase-sums fuji-futatsuzuka", ("fuji-futatsuzuka",)),
     Check("minimum_fit_inputs --phase-sums fuji-aramaki", ("fuji-aramaki",)),
     Check("minimum_fit_inputs --phase-sums whakamaru-rangitawa", ("whakamaru-rangitawa",)),
