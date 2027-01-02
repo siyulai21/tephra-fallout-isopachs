@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 2 January 2027 UTC · Discovery
+
+[Isongole Pumice](../../data/audits/isongole-pumice/README.md) at Rungwe has 14 cumulative sections. The two eastern minima exceed predictions and western holdout error is high. Seek the KF key, the KF033 base and independent flank logs. Check the pending Ghent thesis and the Lithos sample tables before assigning anonymous stars or separating the two stages.
+
 ## Handover on 2 January 2027 UTC · Expansion
 
 [Maeyama, Moses Lake and Lengai](../../data/audits/maeyama-moses-lake.md). Dōzono A changes the joint Satsuma volume when two or more profiles are included. Seek independent sections to the southeast. P11 depends on Yamanoda B. Check the position and slope of the Moses Lake slip face against Edgett (1994b) before refining the regional proxy. The western photograph gives no depth.
-
-## Handover on 2 January 2027 UTC · Expansion
-
-[Kyushu, Alberta and western US evidence](../../data/audits/kanoya-alberta-west.md). The Tanegashima pair drives most of the Aira joint change. Seek independent island logs and cross-check the Makiyama and Nakao clusters. For Kikai, combinations of the new minima and the 40 cm bed shift the whole volume by about 11 km³. For Mazama, look for independent Tuscany profiles off the terrace depression. Burmester still needs paired Bishop contacts at 96 m.
 
 ## Session cadence
 
