@@ -374,7 +374,7 @@ def survey(component):
 
 
 def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirmed=(), known_beds=True,
-                named_directional=True):
+                named_directional=True, minimum_seeds="off"):
     """Fit both section products from one training register.
 
     Return the reduction, single field, pre-update joint fit, final joint fit
@@ -382,17 +382,31 @@ def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirm
     Each named package uses its own directional evidence by default. Set
     named_directional=False to replay the earlier joint method, retaining
     directional support for the single-field reference in both editions.
+
+    Minimum seeds are off for publication. Research modes "direct" and
+    "anchored" initialize the ordinary joint optimization. "conditional"
+    can add a missing excess only after the original sparse-bed accounting.
+    "regularized" can also replace one sparse pool with a common remainder.
+    "mixed" initializes excess with lower bounds during joint assembly,
+    including when bounded residuals already identify a field. "adaptive"
+    tests this shrinkage only if the all-seed contours trigger review.
     """
+    post_fit = minimum_seeds in {"conditional", "regularized"}
+    if not post_fit and minimum_seeds not in {"off", "direct", "anchored", "mixed", "adaptive"}:
+        raise ValueError("Unknown minimum seed policy")
+    if post_fit and not known_beds:
+        raise ValueError("Conditional excess needs sparse-bed accounting")
     prepared = fit.prepare(table, resolution=resolution, split=split, exclude=exclude,
                            named_directional=named_directional)
-    sections, _, reference, named, _ = prepared
+    sections, mesh, reference, named, _ = prepared
     single = base = joint = None
     decisions = {}
     if reference is not None:
         single, decisions["single"] = survey(reference.segmented())
     if named:
         _, base = fit.assemble(table, *prepared,
-                               published_km3=single.volume_km3 if single else None)
+                               published_km3=single.volume_km3 if single else None,
+                               minimum_seeds="off" if post_fit else minimum_seeds)
         joint, decisions["joint"] = refine(base, table, sections)
         if base.sharing is not None:
             decisions["joint"]["shape_sharing"] = base.sharing
@@ -400,5 +414,28 @@ def reconstruct(table, *, resolution=(289, 480), split=None, exclude=(), confirm
             from . import known
             joint, beds, status = known.complete(table, sections, base, joint,
                                                 exclude=exclude, confirmed=confirmed)
+        if minimum_seeds in {"mixed", "adaptive"} and (base.sharing or {}).get("directional_prior"):
+            from .minimum import limit_sparse_volume
+            joint = limit_sparse_volume(joint)
+        if known_beds:
+            if post_fit:
+                from . import minimum
+                update = minimum.conditional if minimum_seeds == "conditional" else minimum.regularized
+                joint, result = update(table, sections, mesh, joint, beds)
+                decisions["joint"]["minimum_seeds"] = result
+                if result in {"added", "replaced pool"}:
+                    status = f"{minimum_seeds} excess from positive lower bounds"
+                    decisions["joint"]["shape_sharing"] = joint.sharing
             decisions["joint"]["sparse"] = known.description(joint, beds, status, table)
-    return sections, single, base, joint, decisions
+    result = sections, single, base, joint, decisions
+    if minimum_seeds != "adaptive":
+        return result
+
+    from .minimum import select_shape
+
+    def retry():
+        return reconstruct(table, resolution=resolution, split=split, exclude=exclude,
+                           confirmed=confirmed, known_beds=known_beds,
+                           named_directional=named_directional, minimum_seeds="mixed")
+
+    return select_shape(result, retry)

@@ -120,6 +120,13 @@ class Mesh:
         return self.project(label, label, data, z)
 
 
+def subtotals(table, sections):
+    """Measured stacks with incomplete section coverage and no explicit limit."""
+    limits = {row.evidence for row, flag in zip(table.readings, table.data.reported_minimum, strict=True) if flag}
+    rows = zip(sections.data.row_ids, sections.completeness, sections.evidence, strict=True)
+    return [row for row, status, sources in rows if status == "partial" and limits.isdisjoint(sources)]
+
+
 def survey_template(table, *, resolution=(289, 480), ring_support=True):
     """Build the section template with distance-dependent directional support.
 
@@ -128,10 +135,7 @@ def survey_template(table, *, resolution=(289, 480), ring_support=True):
     """
     sections = reduce_sections(table)
     mesh = Mesh(table.data, table.vent[1], resolution)
-    limits = {row.evidence for row, flag in zip(table.readings, table.data.reported_minimum, strict=True) if flag}
-    observed = [row for row, status, sources in zip(sections.data.row_ids, sections.completeness,
-                                                   sections.evidence, strict=True)
-                if status == "partial" and limits.isdisjoint(sources)]
+    observed = subtotals(table, sections)
     reference = None
     if supported(sections.data):
         reference = mesh.one("Survey", sections.data, observed, ring_support=ring_support)
@@ -165,15 +169,32 @@ def prepare(table, *, resolution=(193, 240), split=None, exclude=(), named_direc
     return sections, mesh, reference, tuple(named), tuple(failed)
 
 
-def excess_evidence(table, sections, named, offsets):
-    """Only intact positive discrepancies with open attribution can seed a map."""
+def excess_evidence(table, sections, named, offsets, *, minimum_seeds="off"):
+    """Condition residual seeds on training-only named fields.
+
+    Floors remain one-sided and cannot estimate a share. A fully attributed
+    subtotal can constrain its owners without inventing another component.
+    """
+    if minimum_seeds not in {"off", "direct", "anchored"}:
+        raise ValueError("Unknown minimum seed policy")
     owners = tuple(c.owner for c in named)
     eligible = {r.section for r in table.readings if not certain(r) or not resolve(r.phases, owners)}
     use = np.array([s in eligible and status == "complete" for s, status in
                     zip(sections.ids, sections.completeness, strict=True)])
+    if minimum_seeds != "off":
+        mapped = frozenset().union(*(atoms(owner) for owner in owners))
+        unresolved = {r.section for r in table.readings
+                      if not ((certain(r) or (r.attribution == "ambiguous" and "|" in r.phases))
+                              and all(atoms(g) <= mapped for g in r.phases.split("|")))}
+        use = np.where(sections.data.reported_minimum,
+                       [s in unresolved for s in sections.ids], use)
     data = sections.data.subset(use)
     background = logsumexp(np.column_stack([c.logs(data.xy) for c in named]) + offsets, axis=1)
-    positive = unresolved_ash._support(data, background).canonical()
+    positive = unresolved_ash._support(data, background, include_minima=minimum_seeds != "off").canonical()
+    if minimum_seeds == "anchored" and positive.reported_minimum.any():
+        measured = positive.subset(~positive.reported_minimum)
+        if len(np.unique(measured.xy, axis=0)) < 4:
+            positive = measured
     # A finite lower and upper endpoint are required for a share. Use the
     # reported lower endpoint of a range, as for the positive residuals.
     # Zero and negative discrepancies stay in the denominator.
