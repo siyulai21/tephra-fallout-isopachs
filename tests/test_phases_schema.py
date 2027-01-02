@@ -711,6 +711,10 @@ def test_satsuma_fall_only_and_profile_bounds():
         assert [int(r["Thickness"]) for r in groups[key]] == widths
     assert [int(r["Thickness"]) for r in groups["P14-MAEI15"]] == [27, 12, 18, 1, 5, 6]
     assert survey["P14-MAEI15"]["Thickness"] == "69"
+    assert [r["Phases"] for r in groups["P14-NTA3"]] == [f"P14_Nitao_VI{i}" for i in "dcba"]
+    assert endpoints(survey["P14-NTA3"]) == (50, 85)
+    assert endpoints(survey["P14-NTAH10"]) == (59, 74)
+    assert survey["P14-OKRY"]["Limit_cm"] == "70"
     assert survey["P14-UOMC4"]["Kind"] == "lower_limit"
     assert survey["P14-UOMC4"]["Limit_cm"] == "32"
     assert "GSJ-1A-30" not in survey  # Nakao VIII is the host soil.
@@ -1067,7 +1071,12 @@ def test_kikai_components_and_distal_markers():
     assert "KA-MINB" in added and "KA-MINB" not in groups
     added.remove("KA-MINB")
     added.remove("KA-MAKIY")
-    for key in added:
+    fuseno = read(DATA / "audits/kikai-akahoya/fuseno.csv")
+    assert {r["SectionID"] for r in fuseno} == {"KA-NAK99", "KA-ICH5"}
+    assert "KA-NAK99" in added
+    for key in {"KA-NAK99", "KA-ICH5"}:
+        assert groups[key] == [r for r in fuseno if r["SectionID"] == key]
+    for key in added - {"KA-NAK99"}:
         assert groups[key] == [r for r in logs if r["SectionID"] == key]
     pairs = read(DATA / "audits/kikai-akahoya/minamimizugasako.csv")
     minb = {r["SectionID"] for r in pairs}
@@ -1146,6 +1155,12 @@ def test_kikai_components_and_distal_markers():
     for key in new_sites:
         assert groups[key] == [r for r in maeyama if r["SectionID"] == key]
         before.remove(key)
+    nakao = groups["KA-NAK99"]
+    assert [r["Phases"] for r in nakao] == ["KA_Nakao_VIb", "KA_Nakao_VIa"]
+    assert [endpoints(r) for r in nakao] == [(19, 29), (31, 40)]
+    assert {r["SectionCompleteness"] for r in nakao} == {"complete"}
+    assert endpoints(groups["KA-ICH5"][0]) == (8, 11)
+    before.remove("KA-ICH5")
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
@@ -1225,7 +1240,7 @@ def test_kikai_components_and_distal_markers():
         "KA-UTU" + code for code in ("FG5", "GH10", "GH15", "GH16", "GH17", "GH18", "GH19")
     }
     assert {k for k in revised if groups[k][0]["SectionCompleteness"] == "complete"} == covered
-    complete = {"KA-FUTAB", "KA-MAKIB", "KA-TONO", "KA-KOMN15", "KA-KOMS16"}
+    complete = {"KA-FUTAB", "KA-MAKIB", "KA-NAK99", "KA-TONO", "KA-KOMN15", "KA-KOMS16"}
     assert {k for k in added if groups[k][0]["SectionCompleteness"] == "complete"} == complete
     for key in added - complete:
         assert all(r["SectionCompleteness"] == "partial" for r in groups[key])
@@ -1234,7 +1249,7 @@ def test_kikai_components_and_distal_markers():
     assert [r["Thickness"] for r in groups["KA-MAEI15"]] == ["3", "3", "4"]
     assert {r["Phases"] for r in groups["KA-MAEI15"]} == {"KA_Mae_1", "KA_Mae_2", "KA_Mae_3"}
     assert "KA-MAEI15" not in expanded_rows("kikai-akahoya")
-    for key in groups.keys() - original - stations - sites - revised - added - walls - tenjindan - minb - {"KA-MAEI15"}:
+    for key in groups.keys() - original - stations - sites - revised - added - walls - tenjindan - minb - {"KA-MAEI15", "KA-NAK99"}:
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (
@@ -2898,6 +2913,11 @@ def test_joetsu_and_shimokita_horizons():
         assert bed["SequenceScope"] == "phase_subset"
         assert bed["PhaseAttribution"] == "ambiguous" and "|" in bed["Phases"]
     assert toya["T054"][0]["Thickness"] == "6.5"
+    assert [endpoints(toya[f"OH74-{n:02}"][0]) for n in (3, 6, 8)] == [(11, 22), (8, 18), (4, 15)]
+    assert "OH74-04" not in toya  # Y95-S represents this log.
+    core, = toya["AM21-R4"]
+    assert (core["Phases"], core["Thickness"], core["SectionCompleteness"]) == ("U3_ash", "10", "partial")
+    assert expanded_rows("toya")["AM21-R4"]["Limit_cm"] == "10"
     for key, kind, amount in (("T017", "upper_limit", "10"), ("T034", "measurement", "3")):
         bed, = toya[key]
         assert (bed["SectionCompleteness"], bed["Kind"], bed["Thickness"] or bed["Limit_cm"]) == (
@@ -2928,7 +2948,14 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert endpoints(survey["N00-02"]) == (17, 24)  # Excludes Kt-1.
     route, = groups["TI00-12"]
     assert (route["Kind"], route["Limit_cm"], route["SectionCompleteness"]) == ("lower_limit", "20", "partial")
-    assert set(survey) == set(groups) - {"OPP-A", "OPP-F", "GUIDE-3", "Y10-04"}
+    assert set(survey) == set(groups) - {"OPP-A", "OPP-F", "GUIDE-3", "Y10-04", "A9"}
+    ceiling, = groups["A9"]
+    assert (ceiling["Kind"], ceiling["Limit_cm"], ceiling["SectionCompleteness"]) == ("upper_limit", "244", "partial")
+    for key, depth in (("A11", "400"), ("A13", "50")):
+        bed, = groups[key]
+        assert (bed["Phases"], bed["SectionCompleteness"]) == ("Spfa1_package", "complete")
+        assert (survey[key]["Kind"], survey[key]["Thickness"]) == ("measurement", depth)
+    assert (survey["A12"]["Kind"], survey["A12"]["Limit_cm"]) == ("lower_limit", "200")
     assert (survey["N18-05"]["Kind"], survey["N18-05"]["Limit_cm"]) == ("upper_limit", "25")
     lens, = groups["Y10-04"]
     assert (lens["Limit_cm"], lens["SectionCompleteness"]) == ("10", "partial")

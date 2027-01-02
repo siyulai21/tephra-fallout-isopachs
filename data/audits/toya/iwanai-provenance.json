@@ -1,30 +1,30 @@
 {
   "cases": {
     "principal": {
-      "sha256": "a79fa3d4837d8e6d483deb7ef9fee5c2f675d326119a9b5a23bb94c201c389d1",
-      "definition": "Tōya airfall including Iwanai B, the scaled Ottomo bed and a 1 cm reading at Mizuho conditional on the disputed correlation. Add three approximate Hokuto beds and five conditional Kamoenai ceilings. Include the Midorigaoka cores, conditional Iwanai bounds and scaled Abira fall. Include Iwami River stations 25 and 26 with the shared approximate maximum as a conditional ceiling at each. Include Kameda E and F, Kenbuchi Site 2, the Koshunai lens and five Aafa2 column intervals. Include the approximate 5 cm fall layer at Asanai-numa in B-7-Y. Add the conditional minimum for Tōya at Tomioka 31. Retain competing co-ignimbrite source units in six Ishikari sections without splitting the ash. Add the Chūrui excavation and the 冬部 section beside the Mabechi River. Add five enclosed HP-IV ash intervals from Yoshinaga (1995), Fig. 2. Preserve survey readings at Takushin and Kurikoma, but classify both as partial sections from the discontinuous ash in Machida et al. (1987), Fig. 4. Correct H19-1 to the excavation proxy at borehole No. 3. Preserve H19-3 as an occurrence only. Use the printed HP IV reading at Monbetsu. Apply the shared approximate range to three separate logged Tōya exposures on the Tanabu Plain."
+      "sha256": "5d4dfaa00fe5d869d2ece3f2e26c16a17171606a7c2a9596219127ce37bb3597",
+      "definition": "Tōya airfall including Iwanai B, the scaled Ottomo bed and a 1 cm reading at Mizuho conditional on the disputed correlation. Add three approximate Hokuto beds and five conditional Kamoenai ceilings. Include the Midorigaoka cores, conditional Iwanai bounds and scaled Abira fall. Include Iwami River stations 25 and 26 with the shared approximate maximum as a conditional ceiling at each. Include Kameda E and F, Kenbuchi Site 2, the Koshunai lens and five Aafa2 column intervals. Include the approximate 5 cm fall layer at Asanai-numa in B-7-Y. Add the conditional minimum for Tōya at Tomioka 31. Retain competing co-ignimbrite source units in six Ishikari sections without splitting the ash. Add the Chūrui excavation and the 冬部 section beside the Mabechi River. Add five enclosed HP-IV ash intervals from Yoshinaga (1995), Fig. 2. Preserve survey readings at Takushin and Kurikoma, but classify both as partial sections from the discontinuous ash in Machida et al. (1987), Fig. 4. Correct H19-1 to the excavation proxy at borehole No. 3. Preserve H19-3 as an occurrence only. Use the printed HP IV reading at Monbetsu. Apply the shared approximate range to three separate logged Tōya exposures on the Tanabu Plain. Add three Tokachi HP IV intervals and a 10 cm floor at Rankoshi R-4."
     }
   },
   "accounts": "audits/toya/shakotan-hokuto.md",
-  "previous_audit": "audits/toya/nopporo-provenance.json",
-  "previous_revision": "44ef0aba33b09bad4a7ebe8d7b120b6e35e326e1",
+  "previous_audit": "audits/toya/iwanai-provenance.json",
+  "previous_revision": "cd1c1a6ca7e1fd11b4e6d08c2ec76c756f5b4ba0",
   "phase_register": "inputs/toya-phases.csv",
-  "phase_sha256": "db3c244bd24c9ec3d45ef41cdb70b5bf2b5030b202cc008ace69b9417744baa6",
-  "fitting_sha256": "d3bba2f5d05e32fca23551c5f9047359fc1e05d690b60689f8442330f62d4479",
-  "rows_fitted": 165,
+  "phase_sha256": "65b9c66e90be30a24172a6a2361780d9b2121d79ae75dc2814f0cddfd0b8d7be",
+  "fitting_sha256": "91c762a910c34a5760c3a2dd433c82a61b797f11379d65ff1360cdb4dfec078b",
+  "rows_fitted": 169,
   "reported_events": {
     "measurement": 78,
-    "lower_limit": 10,
+    "lower_limit": 11,
     "upper_limit": 18,
-    "interval": 59
+    "interval": 62
   },
-  "distinct_fitted_coordinates": 165,
-  "phase_rows": 165,
+  "distinct_fitted_coordinates": 169,
+  "phase_rows": 169,
   "section_counts": {
-    "complete": 151,
-    "partial": 14
+    "complete": 154,
+    "partial": 15
   },
-  "prior_phase_sha256": "3428a3553d4bff5cd46212edfe38ff2a37d9a1c72836827db91adfa4169a1b0a",
+  "prior_phase_sha256": "db3c244bd24c9ec3d45ef41cdb70b5bf2b5030b202cc008ace69b9417744baa6",
   "source_sha256": {
     "fall-points.zip": "c7aa01dea9ab742ea170ba36366ed72a24a1a34ffc024e895c91867e51c626e3",
     "ichinohe/field-119.png": "21903fb9eb335f3e591ba01376bdd1619b94a4b171e220479a96517063b2d3d6",
@@ -84,15 +84,16 @@
     "https://www.jstage.jst.go.jp/article/jaqua/56/2/56_51/_pdf": "e4279334eedb7d9d177571cb43c239945257cd251132867c005575d177f93db9",
     "https://www.jstage.jst.go.jp/article/jaqua1957/34/2/34_2_91/_pdf/-char/ja": "da5a3fc96021b333a435642eb29f3cb9163b07375cf23bd1bb0edc7c24f18162",
     "https://www.gsj.jp/data/bulletin/69_01_02.pdf": "2f8d4ad7cd850d928d9bac11200f855c74e9b9dacc62d4e2b530d49607a173dc",
-    "https://www.jstage.jst.go.jp/article/jaqua1957/31/1/31_1_21/_pdf/-char/ja": "91c3c850885cbcf47b5bf4bf0bb9534c4157302a102384661663239573dfc9c7"
+    "https://www.jstage.jst.go.jp/article/jaqua1957/31/1/31_1_21/_pdf/-char/ja": "91c3c850885cbcf47b5bf4bf0bb9534c4157302a102384661663239573dfc9c7",
+    "audits/toya/iwanai.csv": "83d1d976964c33cec13e10ff93b36f1e7aa45269b11d0aab3b24496c81121253"
   },
   "files": {
     "audits/toya/nopporo-provenance.json": "04e2ad2ee5fb27c5fee3cb1d9687d52b6e9ce60958f08c6c10d29b2688a19ae5",
     "audits/toya/iwanai-controls.png": "7db6ca1ab213817efc217ebea8c3fc188582dac1af1b9e526cd48d81005f9361",
     "audits/toya/iwanai.csv": "83d1d976964c33cec13e10ff93b36f1e7aa45269b11d0aab3b24496c81121253",
-    "inputs/toya-iwanai-reported.csv": "a79fa3d4837d8e6d483deb7ef9fee5c2f675d326119a9b5a23bb94c201c389d1",
-    "inputs/toya-iwanai-fitting.csv": "d3bba2f5d05e32fca23551c5f9047359fc1e05d690b60689f8442330f62d4479",
-    "inputs/toya-phases.csv": "db3c244bd24c9ec3d45ef41cdb70b5bf2b5030b202cc008ace69b9417744baa6",
+    "inputs/toya-iwanai-reported.csv": "5d4dfaa00fe5d869d2ece3f2e26c16a17171606a7c2a9596219127ce37bb3597",
+    "inputs/toya-iwanai-fitting.csv": "91c762a910c34a5760c3a2dd433c82a61b797f11379d65ff1360cdb4dfec078b",
+    "inputs/toya-phases.csv": "65b9c66e90be30a24172a6a2361780d9b2121d79ae75dc2814f0cddfd0b8d7be",
     "audits/toya/ottomo.csv": "1b231857fc98253cb979ab5ad269933e482922c93e0cdeea93b6de1d67c31ab4",
     "audits/toya/iwami.csv": "502af23b2a7de1525c61e8732c2eb1e6f51514e9142134e65b2ffa18f1b4e983",
     "audits/toya/hokkaido.csv": "9b76d863f691eb99096ab1df582f225131c101af0ea55b8335b9761a2a509e2b",
@@ -101,7 +102,9 @@
     "audits/toya/tokachi-loam.csv": "532eac336f6cf4fe59102af8d10e495943a7f1a729f19139c8fe242a2ad1f7a2",
     "audits/toya/README.md": "d9f61560d6c5d96d33b2627a84b45057f730a832f9eb797d98d261f8194ed995",
     "audits/toya/bansei.md": "16e55b9bb9f3e85c7e38699bbcfcca2ae90aa4b00b3ab32c08ce72f3b7800be4",
-    "audits/toya/archive-occurrences.json": "2958a90d0c9c1c79469093f5d92513236980e9b28c9b8a755f731f2b729da6ee"
+    "audits/toya/archive-occurrences.json": "1e10e0964f0b817c13464337df2b56700afcd726b155e4559c5d9d34ca888feb",
+    "audits/toya/hiroo.md": "3b4094f042317f81e1069575893aff780fe52bf229690a6bba464654bb044240",
+    "audits/toya/rankoshi.md": "bbd9fa4234ef19ca464878dbe98a903ec72b95c58c8bc919bbcc1c87a1e06e80"
   },
   "principal_limits": [
     {
@@ -195,12 +198,12 @@
   ],
   "section_completeness": {
     "sections": {
-      "complete": 148,
-      "partial": 14
+      "complete": 154,
+      "partial": 15
     },
     "phase_rows": {
-      "complete": 148,
-      "partial": 14
+      "complete": 154,
+      "partial": 15
     }
   },
   "field_review": "audits/toya/fault-cores.md",
@@ -259,5 +262,7 @@
     "inputs/toya-iwanai-reported.csv": "d2ee59e0344725dc7a4e9b2e92b7813b5f5bddce42b1408ec6f2043a1273277d",
     "inputs/toya-iwanai-fitting.csv": "118ccfeb6489bc70cd4e7d3f40d35c4adec6e05fda60774728cefedd5cec1462",
     "inputs/toya-phases.csv": "b78fe1ca99dab0734d570d3c5fd7450a30b2ce4052639f0fd6e913a44d2b768a"
-  }
+  },
+  "prior_reported_sha256": "a79fa3d4837d8e6d483deb7ef9fee5c2f675d326119a9b5a23bb94c201c389d1",
+  "prior_fitting_sha256": "d3bba2f5d05e32fca23551c5f9047359fc1e05d690b60689f8442330f62d4479"
 }

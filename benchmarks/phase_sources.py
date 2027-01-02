@@ -40,6 +40,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/oregon-mantles.csv",
     DATA / "sources/mazama/foit-1993.csv",
     DATA / "sources/mazama/alberta.csv",
+    DATA / "sources/mazama/montana-kettle.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -2451,7 +2452,8 @@ def preserved_survey(slug, phases):
         # continuous Fig. 8 B column contributes to the single-field minimum.
         # At GUIDE-3 only the A2 component is bounded. The 3 m composite
         # includes surge material and a truncated top.
-        phases = [r for r in phases if r["SectionID"] not in {"OPP-A", "OPP-F", "GUIDE-3"}]
+        # At Shimamatsu the photograph bounds only the mixed basal package.
+        phases = [r for r in phases if r["SectionID"] not in {"OPP-A", "OPP-F", "GUIDE-3", "A9"}]
         # These constraints apply to the local marker itself. Resolving possible
         # sources of its shards does not turn a core interval into a lower limit.
         return list(section_survey(phases, use_coverage=True, preserve_single=True,
@@ -2556,6 +2558,7 @@ def expanded_phase_bytes(slug, phases, survey):
                 "S2022-GOOSE", "D2025-LOST", "J1985-FLODELLE",
                 "M2014-CLELAND-F", "S2009-FOY-A", "R2006-CYP-T", "R2006-CYP-W",
                 "B2020-182", "B2020-183", "B2020-184", "B2020-247",
+                "BBS2021", "SP2006-FLAT",
                 "M2023-YL16-2C", "M2023-YL16-3A", "M2023-YL16-4C", "M2023-YL16-5A",
                 "M2023-YL92-1A", "M2023-YL92-2A", "M2023-YL92-3A"}:
             complete.add(key)
