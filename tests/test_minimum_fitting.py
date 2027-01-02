@@ -138,9 +138,9 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     # Require the new intervals to stay within the original field classes.
     with (data_directory() / "audits/oldoinyo-lengai-2007/a4-ledger.csv").open() as stream:
         ledger = {r["ID"]: r for r in csv.DictReader(stream)}
-    assert set(ledger) == marks | {"OL-A4-W1"}
+    assert set(ledger) == marks | {"OL-A4-W1", "OL-A4-NW1"}
     assert Counter(ledger[k]["D9_cm"] for k in marks) == {">10": 7, "<3": 5, "3–10": 12}
-    assert sum(item["decision"] == "Refine" for item in ledger.values()) == 20
+    assert sum(item["decision"] == "Refine" for item in ledger.values()) == 21
     for k, item in ledger.items():
         r = rows[k]
         assert not r["Thickness"] and r["Kind"] in {"interval", "upper_limit"}
@@ -150,12 +150,14 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
             assert 0 <= lo < hi <= 3
         elif item["D9_cm"] == "3–10":
             assert 3 <= lo < hi <= 10
+        elif k == "OL-A4-NW1":
+            assert (lo, hi) == (4, 8)
         else:
             assert (lo, hi) == (11.7, 34)
         if item["decision"] == "Refine":
             assert float(item["offset_px"]) <= 1.5
-    for key, upper in (("OL-D009", "3"), ("OL-D051", "1")):
-        assert (rows[key]["Lower_cm"], rows[key]["Upper_cm"]) == ("0.4", upper)
+    for key, limits in (("OL-D009", ("2", "3")), ("OL-D051", ("0.4", "1"))):
+        assert (rows[key]["Lower_cm"], rows[key]["Upper_cm"]) == limits
     assert rows["OL-066"]["Lon"] == "35.88070000"
     assert rows["OL-068"]["Thickness"] == "8.7"
     assert rows["OL-122"]["Limit_cm"] == "2.7"
@@ -169,7 +171,7 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     near = phases["OL-N"]
     assert (near["Lower_cm"], near["Upper_cm"]) == ("5", "6")
     assert (near["SequenceScope"], near["SectionCompleteness"]) == ("undifferentiated_distal", "complete")
-    for key in marks | {"OL-N", "OL-A4-W1"}:
+    for key in marks | {"OL-N", "OL-A4-W1", "OL-A4-NW1"}:
         assert phases[key]["SectionID"] == key
         for field in ("Lat", "Lon", "Kind", "Limit_cm", "Lower_cm", "Upper_cm"):
             assert rows[key][field] == phases[key][field]

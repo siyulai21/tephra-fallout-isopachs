@@ -13,7 +13,7 @@ Read by mark number on the [001–032](cards-1.png), [033–064](cards-2.png), [
 | 3–10 | Magenta diamond | 076 | One interval |
 | >10 | Red circle | 015, 033–038 | Seven lower limits at 10 |
 
-The circles and diamonds distinguish positive and negative vegetation recovery. Both encode measured ash thickness by colour. In particular the negative vegetation trend at 076 still accompanies a field observation. The purple ellipse, surrounding raster, summary scatter in panel d, vegetation analyses in a–c, assigned summit thickness and interpolation in Fig. 10 supply no field rows. The table records the initial legend readings. The [later check of the field sample](../README.md#lower-endpoints-at-two-field-stations) ties the published 4 mm lower endpoint to the plotted measurements, superseding the initial ceiling-only interpretation.
+The circles and diamonds distinguish positive and negative vegetation recovery. Both encode measured ash thickness by colour. In particular the negative vegetation trend at 076 still accompanies a field observation. The purple ellipse, surrounding raster, summary scatter in panel d, vegetation analyses in a–c, assigned summit thickness and interpolation in Fig. 10 supply no field rows. The table records the initial legend readings. The [northwest pair review](../LENGAI-A4.md#two-northwest-pairs-2-january-2027-utc) narrows 009 to 2–3 cm. The [later check of the field sample](../README.md#lower-endpoints-at-two-field-stations) ties the published 4 mm lower endpoint to the plotted measurements, superseding the initial ceiling-only interpretation.
 
 ## Survey history and coverage
 
