@@ -1,4 +1,4 @@
-Last-Updated-UTC: 2027-01-02T00:12Z
+Last-Updated-UTC: 2027-01-02T10:56Z
 Run one authorized dataset expansion, refinement and phase-attribute audit on siyulai21/tephra-fallout-isopachs.
 
 1. Update from `origin/main`. Read `AGENTS.md` and `docs/research/CHARTER.md`.
@@ -10,7 +10,7 @@ Run one authorized dataset expansion, refinement and phase-attribute audit on si
    - Subagents may work only in their assigned `data/sources/<slug>/`, `data/audits/<slug>/`, `data/inputs/<slug>-*.csv` and `eruptions/<slug>/` paths. Only you edit shared files, publish and commit.
 4. Use `data/datasets.json`, `data/inputs/*-phases.csv` and `data/audits/` to rank existing eruptions. Backfill any missing phase table first.
    - Prioritize spatial, distal and phase gaps and open leads across all airfall phases. Search by basin, site and core ID as well as eruption, including local-language field studies, recent work and marine/lake logs. Read originals yourself, including #563 deliveries. Check influential values, units and locations against primary records. Add missing observations and correct or remove verified errors with provenance. Record every tephra occurrence you encounter. Use detailed site descriptions to recover measurements or bounds. Favor fitting a bed if its thickness is plausible for the distance and the log suggests no reworking, even without an explicit “primary” label.
-   - Next, prioritize unresolved rows and bulk classifications. Check individual logs. Audit `SectionCompleteness` (`complete` or `partial`, always `partial` for minima), resolve `PhaseAttribution=unknown` to `certain` or `ambiguous` where supported, and refine `SequenceScope`, `ThicknessCompleteness`, coordinates and qualifiers.
+   - Next, check unresolved and bulk rows against logs. When revising a phase register, set `DepositType` for every row per [bed evidence](../NEW_ERUPTION.md#deposit-type). Audit `SectionCompleteness` (`complete` or `partial`, partial for minima), resolve `PhaseAttribution=unknown` to `certain` or `ambiguous` where supported and refine `SequenceScope`, `ThicknessCompleteness`, coordinates and qualifiers.
 5. Apply these rules across all sessions of the batch.
    - Use disjoint phase rows per `SectionID`. Never duplicate a total alongside its parts, sum non-coincident coordinates, enter zero thickness or `SectionCompleteness=unknown`, or sample contours. For separate phase maps in one study, match the same physical section within registration and symbol tolerance, share one ID and coordinate, and document offsets. Sum once in applicable `*-reported.csv` and `*-fitting.csv` tables. Preserve historical survey editions.
    - Keep the PR in draft (`gh pr create --draft`) until the batch has at least 20 verified additions, corrections, removals, resolutions or refinements to entries or attributes. A new distal or marine transect or a single-phase to multiphase upgrade also qualifies. Count source-verified changes once across outputs.
