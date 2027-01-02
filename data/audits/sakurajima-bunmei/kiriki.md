@@ -1,5 +1,61 @@
 # Bunmei pumice at Sōo and Miyakonojō
 
+## Five excavation walls in Sōo and Kirishima · 2 January 2027
+
+The [register](../../inputs/sakurajima-bunmei-phases.csv) adds 22 local sections, for 191 rows at 180 sections (160 complete, 20 partial). The [principal survey](../../inputs/sakurajima-bunmei-futamata-reported.csv) gains 12 intervals and ten conditional minima, for 176 positions. The [wall ledger](../../sources/sakurajima-bunmei/sekiyama.csv) preserves both endpoints even for partial beds. The [archive](archive-sites.json) records nine more finds or tentative locations separately.
+
+### Reading the sections
+
+The Kagoshima Prefectural Archaeological Center identifies II as yellow-white Sakurajima Bunmei pumice. This stratigraphic correlation cannot resolve pulses within 1471–1476. Read II between I and III (IIIa at Kunichiden and Odoriba). Use an interval where both boundaries persist through the reading and there is no local evidence of truncation. Use the lower endpoint only where the bed appears truncated, assuming survival without concentration. Test omitting those remnants and each excavation as a block. Several cuts in one survey share preservation and location errors.
+
+* [Report 36, Kunichiden](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0036.pdf#page=23) (KNC), pp. 11–14. Cultivated soil can contain II fragments. The E11 band below added soil narrows to a pinch. [Kuyōnomoto](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0036.pdf#page=76) (KYM), pp. 63–68, has thin interrupted bands. Pick D10 to the right of the ditch. Its 1 cm floor is particularly weak. GSJ 737 row 1A-03 (80 cm) cites Fukuyama municipal report 5 (2003) about 293 m west of the prefectural D7 proxy. No shared section has been established.
+* [Report 71, Kuyōoka](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0071.pdf#page=35) (KYO), pp. 14–17. II survives locally. Use one vertical per selected segment. D5–7 and D9 are isolated lenses. Avoid the root between D12 and D13, the trench between D14 and D15 and repeated readings of the continuous D16–17 band. The mixed road fill on p. 118 has no bed thickness.
+* [Odoriba](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0071.pdf#page=174) (ODS), pp. 146–148. Read the exposed wall bands on either side of the levelled centre. F9 is near a cut edge. The [p. 241 field account](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0071.pdf#page=269) describes removing I and II by machine before examining parallel strips of residual pumice at the top of III. The existing P3-ODOR floor of 2 cm applies to those furrows. Keep this separate plan observation at the site proxy. Never add it to a wall thickness.
+* [Takashino](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0071.pdf#page=287) (TKS), pp. 252–253. J8, J14 and J15 have legible contacts away from cuts. A narrow incision separates the two upper readings in Fig. 5. Use only a minimum at J10 under a disturbed cover. Isolated wedges at J9 and J13 and the pit fills on pp. 289, 293 remain in the archive. Two further reports cited on p. 401 concern mixed fill at 永磯 in Fukuyama and ash above Takaharu scoria at 前田 in Miyazaki. Their precise locations remain unresolved.
+
+### Reproduction
+
+Use PyMuPDF in grey at rotation zero, then rotate the image clockwise. Count right and down from zero. Read the centres of the dark contact lines beside the II label. For report 36 use 4 px per point, 3368 × 2380 after rotation, threshold 158. The 2.5 m bar spans 274.5 px at Kunichiden, the 1 m bars 275 and 275.5 px at Kuyōnomoto. For report 71 scale the long side to 2376 px (1680 px short), JPEG quality 78, threshold 175. The 5 m bars span 475 px at Kuyōoka and 500 at Odoriba. The 1 m bar spans 200 px at Takashino. Allow five pixels on the difference for line width and local picking uncertainty, three on each scale span. Round outward in centimetres. For example D5 gives 500 × (17 ± 5) / (475 ∓ 3), or 12–24 cm.
+
+| Section | Source | x | y top–base | Preserved cm | Survey cm |
+|---|---|---:|---:|---:|---:|
+| P3-KNCE11 | 36 p. 14, Fig. 7 | 1600 | 643–664.5 | 14–25 | ≥14 |
+| P3-KYMD7 | 36 p. 64, Fig. 7 | 1880 | 482.5–501.5 | 5–9 | ≥5 |
+| P3-KYMD10 | 36 p. 67, Fig. 10 | 1200 | 1164–1174.5 | 1–6 | ≥1 |
+| P3-KYMD11 | 36 p. 67, Fig. 10 | 1760 | 1717–1733.5 | 4–8 | ≥4 |
+| P3-KYOD5 | 71 p. 14, Fig. 6 | 1965 | 941.5–958.5 | 12–24 | ≥12 |
+| P3-KYOD6 | 71 p. 14, Fig. 6 | 696 | 1231–1250 | 14–26 | ≥14 |
+| P3-KYOD7 | 71 p. 14, Fig. 6 | 1678 | 1222.5–1239 | 12–23 | ≥12 |
+| P3-KYOD8 | 71 p. 15, Fig. 7 | 646 | 207–217 | 5–16 | interval |
+| P3-KYOD9 | 71 p. 15, Fig. 7 | 1990 | 198–211.5 | 8–20 | ≥8 |
+| P3-KYOD12 | 71 p. 15, Fig. 7 | 985 | 956–972 | 11–23 | interval |
+| P3-KYOD13 | 71 p. 15, Fig. 7 | 1895 | 978–1002 | 19–31 | interval |
+| P3-KYOD14 | 71 p. 16, Fig. 8 | 911 | 339.5–365.5 | 21–33 | interval |
+| P3-KYOD15 | 71 p. 16, Fig. 8 | 1698 | 315.5–334.5 | 14–26 | interval |
+| P3-KYOD17 | 71 p. 16, Fig. 8 | 1868 | 750.5–767 | 12–23 | interval |
+| P3-ODSF5 | 71 p. 146, Fig. 4 | 1310 | 1019.5–1042 | 17–28 | interval |
+| P3-ODSF6 | 71 p. 147, Fig. 5 | 986 | 366–391.5 | 20–31 | interval |
+| P3-ODSF9 | 71 p. 148, Fig. 6 | 1010 | 296.5–314 | 12–23 | ≥12 |
+| P3-ODSF10 | 71 p. 148, Fig. 6 | 840 | 1020.5–1042.5 | 16–28 | interval |
+| P3-TKSJ8 | 71 p. 253, Fig. 5 | 775 | 832–857 | 9–16 | interval |
+| P3-TKSJ10 | 71 p. 253, Fig. 5 | 1605 | 1036–1050.5 | 4–10 | ≥4 |
+| P3-TKSJ14 | 71 p. 253, Fig. 5 | 925 | 450.5–465.5 | 4–11 | interval |
+| P3-TKSJ15 | 71 p. 253, Fig. 5 | 1775 | 382.5–399.5 | 5–12 | interval |
+
+### Approximate positions
+
+Assume Tokyo datum for the early fieldwork, transformed from EPSG 4301 to 4326. Register to the site abstracts on PDF leaves 9 and 58 of report 36 and leaves 17, 166 and 276 of report 71. Use the following proxy cells and steps per increasing grid number. Convert east and north offsets by 94,900 and 110,900 m per degree. Allow at least 150 m common uncertainty per site and roughly 450 m if the datum is wrong. These are relative section positions within a site, not surveyed station fixes.
+
+| Site | Proxy cell | Longitude | Latitude | East, north step in m | Grid |
+|---|---|---:|---:|---:|---|
+| KNC | E11 | 130.93821568 | 31.68932107 | single cut | Fig. 5 |
+| KYM | D7 | 130.88321988 | 31.71542826 | −14.14214, +14.14214 | Fig. 11 |
+| KYO | D12 | 130.93599345 | 31.69765343 | −7.43145, +6.69131 | Fig. 4 |
+| ODS | F8 | 130.93904886 | 31.69237630 | 0, +10 | pp. 143, 147–148 |
+| TKS | J10 | 130.92349443 | 31.70237490 | −0.34878, +4.98782 | Fig. 2 |
+
+The [Haramura I pit](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0124.pdf#page=115), [Jōzuka and Inamura shared stratigraphy](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0153-1.pdf#page=44) and [Yamanokuchi samples](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0188.pdf#page=83) use modern site coordinates from their abstracts. The last two samples share one proxy. The reports give no separate primary thickness at those sites.
+
 ## Kōkotsuka and two neighbouring excavations · 2 January 2027
 
 The [phase register](../../inputs/sakurajima-bunmei-phases.csv) has 169 readings in 158 sections, 148 complete and ten partial. The [survey](../../inputs/sakurajima-bunmei-futamata-reported.csv) has 154 positions. One new section supplies **≥7 cm**. The [archive](archive-sites.json) retains three records without a primary bound.

@@ -10,7 +10,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 2 January 2027 UTC · Expansion
 
-[Fuseno and Flathead Lake](../../data/audits/fuseno-flathead.md). The Satsuma joint tail depends on several nearby western sections. Seek independent offshore control. For Moses Lake check the 2008 Parker Horn M log against the 1984 submerged sheet before using any later depth. At Flathead identify the single graded core before refining the lake proxy.
+[Kagoshima and the 1912 ice record](../../data/audits/takarabe-icefields.md). The Sankakuyama II–IV walls shift Kikai’s whole estimate by about 11 km³. Check independent Tanegashima airport logs for current admixture and tighter positions before interpreting that shift. P15 returns just one measured block prediction. Look for clean P15 and P17 contacts in nearby cuts. [Earlier sensitivity tests](../../data/audits/fuseno-flathead.md).
 
 ## Handover on 2 January 2027 UTC · Discovery
 

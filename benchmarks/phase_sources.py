@@ -2555,7 +2555,7 @@ def expanded_phase_bytes(slug, phases, survey):
     for key, beds in groups.items():
         if slug == "aira-osumi" and (
                 key.startswith(("AT-J96-", "AT-GSJ-", "AT-KYO-", "AT-MD179-", "AT-AB12-", "AT-T82-", "AT-HON-", "AT-HKE", "AT-GS-OC-", "AT-KR07-"))
-                or key.startswith(("AT-O92-", "AT-Y86-"))
+                or key.startswith(("AT-O92-", "AT-Y86-", "AT-SANK"))
                 or key in {"AT-OJI", "AT-P2", "AT-SEKI", "AT-MT8-2"}
                 or key in {"AT-AYA33", "AT-KASH94", "AT-NK7", "AT-HIKAMI", "AT-NEXCO20", "AT-OTSUBOBATA", "AT-KOZONO"}
                 or key in {"AT-NKM-2", "AT-FUSEDAME", "AT-NJ88", "AT-MD01-2421", "JMA-V35"}):

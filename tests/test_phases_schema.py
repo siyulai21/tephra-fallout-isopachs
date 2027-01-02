@@ -24,7 +24,7 @@ def read(path):
         return list(csv.DictReader(stream))
 
 
-# Only the unchanged phase files at 68c1311b (principal-volumes.csv,
+# Only the unchanged phase files at 74aaf369 (principal-volumes.csv,
 # section_sha256) may retain the old header. Retire this snapshot after backfill.
 LEGACY = {row["slug"]: row["sha256"]
           for row in read(ROOT / "tests/legacy_phase_registers.csv")}
@@ -1178,6 +1178,16 @@ def test_kikai_components_and_distal_markers():
     assert {r["SectionCompleteness"] for r in nakao} == {"complete"}
     assert endpoints(groups["KA-ICH5"][0]) == (8, 11)
     before.remove("KA-ICH5")
+    excavation = read(DATA / "audits/kikai-akahoya/takarabe.csv")
+    assert len(excavation) == 16
+    assert Counter(row["Kind"] for row in excavation) == {
+        "interval": 13, "lower_limit": 2, "upper_limit": 1,
+    }
+    for row in excavation:
+        key = row["SectionID"]
+        assert key not in original and groups[key] == [row]
+        assert row["SequenceScope"] == "undifferentiated_distal"
+        before.remove(key)
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
@@ -1275,7 +1285,8 @@ def test_kikai_components_and_distal_markers():
                     "KA-H14-Tf13", "KA-H14-Tf14", "KA-H14-Tf18", "JMA-V23", "JMA-V48",
                     "KA-NKW4", "KA-NKW5", "KA-KOK-K2", "KA-KSM3", "KA-NIH5", "KA-AYA33", "KA-NB3", "KA-MIK2",
                     "KA-T82-06", "KA-Y86-N3", "KA-OTSUBOBATA", "KA-KOZONO", "KA-ICH2",
-                    "KA-WRBK14", "KA-WRBH12"}
+                    "KA-WRBK14", "KA-WRBH12", "KA-SANKP5", "KA-SANKB2",
+                    "KA-KYOD7", "KA-KYOD8", "KA-ODOF6"}
             or key in {r["SectionID"] for r in karimata})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
@@ -6193,14 +6204,17 @@ def test_sakurajima_p11_sueyoshi_sections():
     assert {k for k, r in rows.items() if r["SectionCompleteness"] == "partial"} == (
         {"P11-129", "P11-KIRI-T1", "P11-SNE3", "P11-SKYH28", "P11-CH30", "P11-CH47", "P11-CH49"}
         | {r["SectionID"] for r in tateyama + karimata}
-        | {r["SectionID"] for r in walls if r["SectionID"].startswith(("P11-NHD", "P11-NOK", "P11-KKT", "P11-TJ"))})
+        | {r["SectionID"] for r in walls if r["SectionID"].startswith(("P11-NHD", "P11-NOK", "P11-KKT", "P11-TJ"))}
+        | {r["SectionID"] for r in walls
+           if r["SectionID"].startswith(("P11-KYO", "P11-ODO", "P11-INA", "P11-JZK"))
+           and r["SectionID"] not in {"P11-ODOF4", "P11-ODOF5"}})
     for key, widths in {"P11-43": [5, 2, 9], "P11-45": [6, 1, 14],
                         "P11-KIRI-T9": [5, 1, 7], "P11-KIRI-T10": [10, 1, 12]}.items():
         assert [int(r["Thickness"]) for r in beds if r["SectionID"] == key] == widths
     assert {k: r["Limit_cm"] for k, r in rows.items() if r["Limit_cm"]} == {
         "P11-65": "8", "P11-113": "29", "P11-129": "20", "P11-KIRI-T1": "5", "P11-SNE3": "17",
         "P11-HRJ12": "41", "P11-HRJ13": "52", "P11-HRJ16": "50",
-        "P11-HRJ17": "48", "P11-HRJ19": "51", "P11-HRJ20": "47",
+        "P11-HRJ17": "48", "P11-HRJ19": "51", "P11-HRJ20": "47", "P11-YANA": "40",
     }
     assert rows["P11-129"]["Kind"] == "lower_limit"
     opening = sections("kikai-akahoya")

@@ -57,7 +57,10 @@ def test_historical_reports_stay_out_of_thickness_inputs():
     reports = {r["id"]: r for r in inventory["sites"]}
     additions = nova.read_csv(nova.SOURCE / "occurrences.csv")
     added = {r["id"] for r in additions}
-    assert len(added) == len(additions) == 503
+    assert len(added) == len(additions) == 514
+    assert reports["NGRIP-QUB-1004"]["reading"] == "occurrence_only"
+    for key in ("GISP2-1912", "PS12-S2-435"):
+        assert reports[key]["reading"] == "attribution_uncertain"
     assert len(reports) == len(inventory["sites"]) == 14 + len(added)
     assert reports["PS12-H59"]["name"] == "Vancouver, British Columbia"
     assert reports["COOP-CLEARBROOK"]["reading"] == "attribution_uncertain"

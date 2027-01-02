@@ -1,18 +1,18 @@
 {
   "cases": {
     "principal": {
-      "definition": "Sakurajima Sueyoshi (P11), Kitadake, all primary fallout from basal orange pumice through mixed ash and lapilli to upper coarse fall. At Mimitori and Kiriki use the two 2004 wall totals once in the survey. Preserve the independent 2005 trenches in the section register. Include three separate Tateyama profiles. Use only the lower endpoints of preserved VIb lenses as minima. Include the scaled VIb Sueyoshi pumice intervals from Sekiyama-nishi. Add Nishiharadan I and Nokakura preserved lens minima. Add Kōkotsuka preserved lens minima. Include the remaining Sekiyama-nishi profiles and Karimata VIb lenses. Treat the open base at E3 and VIb below secondary VIa at Karimata as partial. At Haramura use conditional host ceilings for VI and VII at six explicit P11 marks. Include the eleven VIb minima at Takarabe Jōgao. Use whole intervals at Yamanoda B and Nakanosako D4 and preserved minima at Sekiyama H28 and three Chishanoki trenches.",
-      "sha256": "c234e704af331f59288fff1fe1f3508c632a4aa5cb6466a9b8c53ed5aa7c6648"
+      "definition": "Sakurajima Sueyoshi (P11), Kitadake, all primary fallout from basal orange pumice through mixed ash and lapilli to upper coarse fall. At Mimitori and Kiriki use the two 2004 wall totals once in the survey. Preserve the independent 2005 trenches in the section register. Include three separate Tateyama profiles. Use only the lower endpoints of preserved VIb lenses as minima. Include the scaled VIb Sueyoshi pumice intervals from Sekiyama-nishi. Add Nishiharadan I and Nokakura preserved lens minima. Add Kōkotsuka preserved lens minima. Include the remaining Sekiyama-nishi profiles and Karimata VIb lenses. Treat the open base at E3 and VIb below secondary VIa at Karimata as partial. At Haramura use conditional host ceilings for VI and VII at six explicit P11 marks. Include the eleven VIb minima at Takarabe Jōgao. Use whole intervals at Yamanoda B and Nakanosako D4 and preserved minima at Sekiyama H28 and three Chishanoki trenches. Add the continuous F4 and F5 intervals at Odoriba, fifteen VIb minima at Kuyōoka and Odoriba, and a conditional ceiling at Yanagisako. Add separate VIb minima from sixteen Jōzuka sections and two Inamura trenches.",
+      "sha256": "9619e59033a76b361a2dd54a73a6799fd1dc638001c98db5145722a59e3ec1e1"
     }
   },
-  "fitting_sha256": "0d257f8e02ffd09d34017da6f6dad6eaa9784483d1aad4f555866d3ebd45fb80",
-  "rows_fitted": 128,
-  "distinct_fitted_coordinates": 128,
+  "fitting_sha256": "62a47987edec6282876f3ecef5a4912088f3a77749c9d96bb5fa41669e796dde",
+  "rows_fitted": 164,
+  "distinct_fitted_coordinates": 164,
   "reported_events": {
     "measurement": 51,
-    "interval": 17,
-    "upper_limit": 8,
-    "lower_limit": 52
+    "interval": 19,
+    "upper_limit": 9,
+    "lower_limit": 85
   },
   "vent_lonlat": [
     130.65666667,
@@ -22,12 +22,12 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 78,
-      "partial": 53
+      "complete": 81,
+      "partial": 86
     },
     "phase_rows": {
-      "complete": 86,
-      "partial": 53
+      "complete": 89,
+      "partial": 86
     }
   },
   "phase_units": [
@@ -41,7 +41,8 @@
     "P11-HRJ16",
     "P11-HRJ17",
     "P11-HRJ19",
-    "P11-HRJ20"
+    "P11-HRJ20",
+    "P11-YANA"
   ],
   "source_sha256": {
     "10.3389/feart.2022.988373": "b738cea561c0a5f72d149bcedd2963a85bde0691427399969695aac323a42f0e",
@@ -65,54 +66,58 @@
     "sources/sakurajima-p11/kiriki.csv": "1b3c30c964390a390750714b0c6aad9feb7b6123eb2cd8e1335d0fdc2b36194a",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0139.pdf": "0c160b694a78e415c355c586fc6b7414170b1c14211894bda7aa98819f5dfe35",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0152.pdf": "775a258eaf00f3d7059744a757cc0315a7df0faeff5dbf435f3136e73fc34edf",
-    "sources/sakurajima-p11/osumi.csv": "619820696b28179d50f12d087c781eb70e36663e73f233306558f2fc6c386bb4",
+    "sources/sakurajima-p11/osumi.csv": "1ff92a17c458fc20df4d1a093fca24188dad893797a733c24135f0cf05715272",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0126.pdf": "739420e4f62e414316b3437901a0b7a0336ab4e95e4dffbebf2828cf3bd4d5dc",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0127.pdf": "f2b57d4f0c7dd2901a3b6f490d2c14a438b4f995b6a8f2e467905f8d98e534cb",
     "https://www.jomon-no-mori.jp/wp-content/uploads/2021/04/H46001-2-0208.pdf": "6e7cf72de60c1b3cb3deaed5088509907f0f2595be0dedb282e0838da8b086ba",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0090.pdf": "5827ab9f4c91cf4b7120fade1b98503c0a77c08913aca4e202b68cb6a1f86905",
     "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0109.pdf": "219f9b6e35e73d09e961c31777657aa8ec8d807de999ecbace75649e48328103",
-    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf": "f49e254e32b5d5a17e501e76254b24a18414b5d23bbbb80df09f89f9825f154e"
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf": "f49e254e32b5d5a17e501e76254b24a18414b5d23bbbb80df09f89f9825f154e",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0071.pdf": "ebac3fd1cab9fc4fe41f6d62c69123700c9f56d0753c36d54c4a712aabf23e53",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0153-1.pdf": "116305b9733affc5daa2c7dc9d60e367e697012ee8aec6bc831ec597662eb052",
+    "https://www.jomon-no-mori.jp/wp-content/uploads/2025/03/H46001-2-0227.pdf": "eb8791f79877d34fab50c70763b7b3d24b363c484ff46a38aa832db6add65b2f",
+    "https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0153-4.pdf": "54ef66d421c9e1e2377081c802f3d2b1d6598507742ec159705134dbc45d116a"
   },
   "files": {
-    "inputs/sakurajima-p11-reported.csv": "c234e704af331f59288fff1fe1f3508c632a4aa5cb6466a9b8c53ed5aa7c6648",
-    "inputs/sakurajima-p11-phases.csv": "03a7dcd973e93849023a0030746684e763d2046b6b3eab19ccfaf880c7804489",
+    "inputs/sakurajima-p11-reported.csv": "9619e59033a76b361a2dd54a73a6799fd1dc638001c98db5145722a59e3ec1e1",
+    "inputs/sakurajima-p11-phases.csv": "716c0ddea9bf9c4246ad00494e5fe3beed1a123b6963ccafeeb83a631d5eaa10",
     "audits/sakurajima-p11/stations.csv": "3963272a73accd668ac9100a6d854bd5765a816dbab2bd5a36701945a9d7b9c1",
     "audits/sakurajima-p11/cores.csv": "b5104ee7df5e7f61196c31a44bce80ca73bbd1712072a4146151e0206e791b9b",
     "audits/sakurajima-p11/stations.webp": "6f362eeed65cd1d86b6639b3dc30dfb406f0253cd573c3028fdba0f828fa4b25",
     "audits/sakurajima-p11/cards-1.webp": "da5ca6dbdb01bc97628db994a815e47a09b4bb7d528a42c55dd2b5bd174b84d7",
     "audits/sakurajima-p11/cards-2.webp": "352f7a1d4ab71e1ffebce3e75690afdba186f41c2dc99413c42bfa2530fd47b9",
     "audits/sakurajima-p11/cards-3.webp": "9637fac9297453857687b9b8deb8fcc755bf0b67f3b2556032c278340829eefb",
-    "inputs/sakurajima-p11-fitting.csv": "0d257f8e02ffd09d34017da6f6dad6eaa9784483d1aad4f555866d3ebd45fb80",
+    "inputs/sakurajima-p11-fitting.csv": "62a47987edec6282876f3ecef5a4912088f3a77749c9d96bb5fa41669e796dde",
     "audits/sakurajima-p11/kiriki.md": "059a5379d265030bc43056838731fdc4fb5e47d37e77deb39ecb49acf12a3f91",
     "sources/sakurajima-p11/kiriki.csv": "1b3c30c964390a390750714b0c6aad9feb7b6123eb2cd8e1335d0fdc2b36194a",
     "audits/sakurajima-p11/provenance.json": "295066149c7f97bd68cbc8b9962d7ac38fe8e5f5ab525fefcb0fbde8c91a3878",
-    "sources/sakurajima-p11/osumi.csv": "619820696b28179d50f12d087c781eb70e36663e73f233306558f2fc6c386bb4",
+    "sources/sakurajima-p11/osumi.csv": "1ff92a17c458fc20df4d1a093fca24188dad893797a733c24135f0cf05715272",
     "audits/sakurajima-p11/kiriki-provenance.json": "8af681b9ad56b9f0dbd6564c04f2e4e11cec26138812c71ded5ccaf98a5b193a",
-    "audits/sakurajima-p11/osumi.md": "30bcc2a4feb3dbff56e2a32ff1fdec6a1ebfb98ad402142dc7aaa0837c05b1c4",
+    "audits/sakurajima-p11/osumi.md": "3e669eff557b39607cd038148c2313c79231c654bdc5377c016ceee259210153",
     "audits/soo-trenches.md": "983025f21766221d8bf643a75cd40253b5d306092a5f4af8df4edc2838c69aa2",
     "audits/nishiharadan.md": "7bde4eba361ddbc1b9d1e527207b1b3905ca01ffe2248c69f45154b4552975ee",
     "audits/kokotsuka.md": "5aeda04c69f8ac42a5c45a6fe513ccc0706f6983d22b94c5f6a5fdddeeeeba38",
     "audits/kikai-akahoya/karimata.md": "f3bda804e6568789be8f7894130c9c1f99dd237eaa359529a1400b909464be98",
     "audits/kikai-akahoya/haramura.md": "fbc78aa474fb2ad561c6a48ae7890f14e25cb3ab8890aeaba129d25ff4185a74",
-    "audits/sakurajima-p11/archive-sites.json": "65e3f9629ddc85305106f4aa051b29a5d10f586a7f64614dedd93504ef62f0b8",
+    "audits/sakurajima-p11/archive-sites.json": "3c5c71da4be53056fb62245b9236750870d12d7d35ee714a3faa56adf3acb439",
     "audits/kikai-akahoya/nakatsuno.md": "f10c5c1218deaf8a846c12aae2d3e3833855199e5fb468ff751a0e43397250e2",
     "audits/kikai-akahoya/nakatsuno-sources.csv": "c001d678c741fa7cae9c5aaf3e666906fcba02cce5f89c5e6d446955c6152a53"
   },
-  "previous_revision": "8222b938992fa9ed31dc20b6117c24a15d72cf40",
+  "previous_revision": "68c1311b77f55e88cac6564187438a7dbb876aa8",
   "previous_audit": "audits/sakurajima-p11/osumi-provenance.json",
-  "prior_phase_sha256": "70d0297e2ab399885c26b87e26cf3e9dde6160abce9e19968e767d7807508af6",
-  "prior_reported_sha256": "c8d3b87e7500c4c323a880f921184d6835a858f3af8accd4bda330a54eacd31f",
-  "prior_fitting_sha256": "2a00bc214f20a61b7ab608f85da597e036ef5ca09e75e3fc635c12334498c1cf",
+  "prior_phase_sha256": "03a7dcd973e93849023a0030746684e763d2046b6b3eab19ccfaf880c7804489",
+  "prior_reported_sha256": "c234e704af331f59288fff1fe1f3508c632a4aa5cb6466a9b8c53ed5aa7c6648",
+  "prior_fitting_sha256": "0d257f8e02ffd09d34017da6f6dad6eaa9784483d1aad4f555866d3ebd45fb80",
   "phase_register": "inputs/sakurajima-p11-phases.csv",
-  "phase_sha256": "03a7dcd973e93849023a0030746684e763d2046b6b3eab19ccfaf880c7804489",
+  "phase_sha256": "716c0ddea9bf9c4246ad00494e5fe3beed1a123b6963ccafeeb83a631d5eaa10",
   "accounts": "audits/sakurajima-p11/osumi.md",
-  "phase_rows": 139,
+  "phase_rows": 175,
   "section_counts": {
-    "complete": 78,
-    "partial": 53
+    "complete": 81,
+    "partial": 86
   },
   "ledger": "sources/sakurajima-p11/osumi.csv",
-  "ledger_sha256": "619820696b28179d50f12d087c781eb70e36663e73f233306558f2fc6c386bb4",
+  "ledger_sha256": "1ff92a17c458fc20df4d1a093fca24188dad893797a733c24135f0cf05715272",
   "additional_sections": {
     "P11-KIRI-T1": {
       "representative": "P11-45",
@@ -160,6 +165,11 @@
       "evidence_id": "P11-HRJ20",
       "interpreted_upper_cm": 47,
       "derivation": "Kagoshima Prefectural Archaeological Center (2021), report 208, 原村遺跡, pp. 13–15, 18, Fig. 7, J20. P11 symbol in mixed VII. Conditional ceiling on retained fall in VI and VII. Mixed indices in sample 4, pp. 167, 170. Grid proxy, x=607 px. H46001-2-0208."
+    },
+    {
+      "evidence_id": "P11-YANA",
+      "interpreted_upper_cm": 40,
+      "derivation": "Kagoshima Prefectural Archaeological Center (2024), report 227, pp. 10–11, Table 2, photo 4. IX and X each contain P11 in 20 cm of soil. Conditional ceiling for retained pumice in the combined host. Longitude corrected by 1′ west per Figs. 1–2 and GSI. doi:10.24484/sitereports.142176."
     }
   ],
   "kyushu_review": "audits/kikai-akahoya/nakatsuno.md"

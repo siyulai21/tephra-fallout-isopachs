@@ -1,5 +1,7 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
+[Sankakuyama II and IV](../kikai-akahoya/takarabe.md) add two AT contact ranges and four exposed minima in report 63. The walls test local variability in one cluster. The 368 survey positions now represent 391 sections.
+
 [Hikami and Mikata NEXCO20](hikami.md) add two undivided borehole beds after the [Itai and Biwa review](itai.md). The [survey](../../inputs/aira-osumi-iyo-reported.csv) has **357 sites**. The [phase register](../../inputs/aira-osumi-phases.csv) has **445 readings at 380 sections** including 150 inferred complete sections.
 
 ## Kyoto excavations and the western Ulleung Basin
