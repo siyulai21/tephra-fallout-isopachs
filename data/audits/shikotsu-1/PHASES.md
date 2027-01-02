@@ -1,5 +1,7 @@
 # Shikotsu · separating fall beds from flow deposits
 
+[Shōei, Kamishihoro and Numanosawa](tokachi-1972.md#frost-disturbed-sections-and-the-yūbari-terrace) · Three occurrences bring the inventory to 17 sites without usable thickness. The fitted survey is unchanged.
+
 [Fujino, Sapporo](fujino.md) · Trench OKP1 adds a 20 cm Spfa1 minimum. The 480-site survey has 492 phase readings at 484 sections, 399 complete and 85 partial.
 
 [Nitapporo, Shinkawa and four Kasugai columns](kasugai.md) · The revised 479-site survey includes both basal ashes at S091. The register contains 491 readings at 483 sections, 399 complete and 84 partial.

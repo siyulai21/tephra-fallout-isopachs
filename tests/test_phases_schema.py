@@ -643,13 +643,20 @@ def test_satsuma_fall_only_and_profile_bounds():
         assert (survey[key]["Kind"], survey[key]["Limit_cm"]) == ("lower_limit", floor)
     for key, limits in (("P14-NISC3", (15, 25)), ("P14-MNUC5", (34, 43)), ("P14-NHBG8", (0, 63))):
         assert endpoints(groups[key][0]) == endpoints(survey[key]) == limits
+    assert "P14-MAKIY" not in groups and "P14-MAKIY" not in survey
+    for t, span in enumerate(((23, 41), (19, 37), (17, 35), (13, 31), (26, 44)), start=1):
+        key = f"P14-MAKIY-T{t}"
+        assert [r["Phases"] for r in groups[key]] == ["P14_Makiy_VIIIb", "P14_Makiy_VIIIa"]
+        assert endpoints(survey[key]) == span
+    assert endpoints(survey["P14-INZ-C6"]) == (0, 30)
+    assert endpoints(survey["P14-INZ-B48"]) == (0, 36)
     bunmei = expanded_rows("sakurajima-bunmei")
     assert endpoints(sections("sakurajima-bunmei")["P3-MW8T"][0]) == (10, 17)
     assert (bunmei["P3-MW8T"]["Kind"], bunmei["P3-MW8T"]["Limit_cm"]) == ("lower_limit", "10")
     assert endpoints(bunmei["P3-TAKADA"]) == (10, 10)
     for key, cm in (("GSJ-1A-23", 30), ("GSJ-1B-28", 15)):
         assert endpoints(survey[key]) == (0, cm)
-    for site, widths in (("KIMO", [15, 20]), ("MAKIY", [10, 15]), ("MIKA", [10, 30])):
+    for site, widths in (("KIMO", [15, 20]), ("MIKA", [10, 30])):
         beds = groups["P14-" + site]
         assert [int(r["Thickness"]) for r in beds] == widths
         assert survey["P14-" + site]["Thickness"] == str(sum(widths))
@@ -1002,6 +1009,17 @@ def test_kikai_components_and_distal_markers():
                    for r in pair)
     assert expanded_rows("sakurajima-satsuma")["P14-NT2-32"]["Limit_cm"] == "7"
     osumi.extend(ichiki)
+    new = read(DATA / "audits/kikai-akahoya/inarizako.csv")
+    assert "KA-MAKIY" not in groups
+    osumi.extend(new)
+    assert len(new) == 20 and len({r["SectionID"] for r in new}) == 19
+    assert [endpoints(b) for b in groups["KA-AZ1"]] == [(10, 10), (20, 40)]
+    assert groups["KA-YJYB4"][0]["Limit_cm"] == "10"
+    for bed in new:
+        if bed["SectionID"].startswith("KA-MAKIY-"):
+            assert bed["SectionCompleteness"] == "partial"
+            other = p14[bed["SectionID"].replace("KA-", "P14-")]
+            assert {(r["Lon"], r["Lat"]) for r in other} == {(bed["Lon"], bed["Lat"])}
     revised = {r["SectionID"] for r in osumi}
     for key in revised:
         assert groups[key] == [bed for bed in osumi if bed["SectionID"] == key]
@@ -1029,6 +1047,7 @@ def test_kikai_components_and_distal_markers():
     # The site summary is superseded by individually located wall pairs.
     assert "KA-MINB" in added and "KA-MINB" not in groups
     added.remove("KA-MINB")
+    added.remove("KA-MAKIY")
     for key in added:
         assert groups[key] == [r for r in logs if r["SectionID"] == key]
     pairs = read(DATA / "audits/kikai-akahoya/minamimizugasako.csv")
@@ -1168,7 +1187,9 @@ def test_kikai_components_and_distal_markers():
     a2 = [r for beds in groups.values() for r in beds if r["Phases"] == "A2"]
     assert len(a2) == 10 and all(r["Kind"] == "upper_limit" and r["PhaseAttribution"] == "ambiguous" for r in a2)
     marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
-    covered = {"KA-NAGA1", "KA-NAGA2", "KA-ICHIKI-B"} | {
+    covered = {"KA-KFD", "KA-AZ1"} | {
+        "KA-INZ-" + c for c in ("C3", "C4", "C5", "C6", "A3", "B3", "E16", "B48")
+    } | {"KA-NAGA1", "KA-NAGA2", "KA-ICHIKI-B"} | {
         f"KA-NT2-{cell}" for cell in (28, 29, 30, 31, 35, 36, 37, 38)
     } | {
         "KA-UTU" + code for code in ("FG5", "GH10", "GH15", "GH16", "GH17", "GH18", "GH19")
@@ -1773,7 +1794,11 @@ def test_novarupta_buried_sections_keep_their_distal_scope():
     groups = sections("novarupta-1912")
     soils = {key for key in groups if key.startswith("P-")} - {"P-SHUYAK", "P-YUKUK"}
     assert len(soils) == 14
-    sampled = {"S57", "S58", "S59", "S60", "S63", "S65"}
+    sampled = {"S57", "S58", "S63", "S65"}
+    for key in ("S59", "S60"):
+        bed, = groups[key]
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("cumulative_all", "certain")
+        assert (bed["Phases"], bed["SectionCompleteness"]) == ("ALL", "complete")
     islands = {"KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC", "FKB-IST"}
     buried = {"KAL", "DR43", "DR47", "DR49", "525G1", "537G2", "539G3", "640G1", "662K1"}
     for key in soils | sampled | islands | buried:
@@ -6662,6 +6687,12 @@ def test_tokachi_field_log_intervals():
                 assert key not in beds
                 continue
             bed, = beds[key]
+            if slug == "toya" and key == "Y95-M":
+                # The type section text supersedes the later drawing.
+                assert bed["Kind"] == "measurement" and bed["SectionCompleteness"] == "complete"
+                assert endpoints(bed) == (25, 25)
+                assert (log["Lower_cm"], log["Upper_cm"]) == ("9", "20")
+                continue
             assert bed["Kind"] == "interval" and bed["SectionCompleteness"] == "complete"
             assert endpoints(bed) == (Decimal(log["Lower_cm"]), Decimal(log["Upper_cm"]))
     sp = sections("shikotsu-1")

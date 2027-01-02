@@ -1,5 +1,7 @@
 # June 1912 · Novarupta source record
 
+[Falling Mountain contacts](falling-mountain.csv) · [Attribution review](phase-review.csv) · [Source checks and scale](../../audits/novarupta-1912/NORTH-PACIFIC.md#falling-mountain-and-three-phase-decisions) · 2 January 2027. Eleven additional thickness readings at three forks include two new sections. Use the published polar coordinates and vertical pixel spans. The existing direct Fall 3 at 97-11 takes precedence. These partial logs extend the phase register only. The two island totals and the Three Forks package retain their thicknesses.
+
 [Field decisions](../../audits/novarupta-1912/README.md) · [Log reading cards](../../audits/novarupta-1912/PLATE.md) · [Localities](../../audits/novarupta-1912/localities.csv) · [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/#novarupta-1912)
 
 [Additional occurrences](occurrences.csv) · 1 January 2027. The [North Pacific audit](../../audits/novarupta-1912/NORTH-PACIFIC.md) explains all 503 additions, the Vancouver reports and the approximate map positions. The replay appends these reports to the original 14 archive records. They do not change the survey, phase table or fitting inputs.

@@ -579,7 +579,8 @@ def build():
         path.write_bytes(reported)
         fitting = fitting_bytes(path)
     hashes = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(SOURCE.glob("*.csv"))
-              if p.name not in {"katmai-raws.csv", "katmai-vegetation.csv"}}
+              if p.name not in {"katmai-raws.csv", "katmai-vegetation.csv",
+                                "falling-mountain.csv", "phase-review.csv"}}
     audit = dict(cases=dict(principal=dict(definition=DEFINITION, sha256=sha256(reported).hexdigest())),
                  principal_limits=[], fitting_sha256=sha256(fitting).hexdigest(), rows_reviewed=len(ledger),
                  rows_fitted=len(obs), vent_lonlat=VENT, reported_events=Counter(o["Kind"] for o in obs),
@@ -639,6 +640,27 @@ def build():
     current_parts.append(dict(phase(observation(lethe, lethe["reported_cm"]), "PP117",
                                     "undifferentiated", scope="phase_subset"),
                               SectionCompleteness="partial"))
+    reviewed = {r["EvidenceID"]: r for r in current_parts}
+    for r in read_csv(SOURCE / "phase-review.csv"):
+        reviewed[r["EvidenceID"]].update(r)
+    # The three forks share one scale. Keep the direct Fall 3 at 97-11.
+    for r in read_csv(SOURCE / "falling-mountain.csv"):
+        key, unit = r["section"], r["unit"]
+        xy = GEOD.fwd(*VENT, float(r["bearing"]), float(r["metres"]))[:2]
+        pixels = 0
+        for span in r["spans"].split("+"):
+            top, bottom = map(int, span.split("-"))
+            if bottom <= top:
+                raise ValueError("Reversed Falling Mountain contact")
+            pixels += bottom - top
+        cm = str(round(200 * pixels / 218))
+        if cm != r["cm"]:
+            raise ValueError("Check Fig. 50 scale")
+        ref = (f"Hildreth and Fierstein (2012), PP1791 Fig. 50 p. 79, {key}, "
+               f"{r['fall']}. Scaled from {pixels} px at 218 px per 2 m. Exclude PDCs and cap.")
+        rec = record(key + "-" + unit.replace("+", ""), "Novarupta " + key,
+                     xy, ref, cm, "Partial section")
+        current_parts.append(dict(phase(observation(rec, cm), key, unit), SectionCompleteness="partial"))
     current = phase_bytes(current_parts,
                           complete=complete | recovered | {r["SectionID"] for r in swan},
                           partial=partial - recovered)
