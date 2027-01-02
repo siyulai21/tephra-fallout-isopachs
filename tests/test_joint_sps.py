@@ -343,25 +343,31 @@ def test_geometry_uses_intact_limits_and_ranges_without_inventing_zeroes():
     np.testing.assert_allclose(np.exp(obs.log_value), [5., 5., 2., 8., 4.])
 
 
-@pytest.mark.parametrize("montana, status", [(False, "retained"), (True, "updated")])
-def test_intact_pressure_changes_reach_but_not_named_shapes_or_the_seed_set(montana, status):
+@pytest.mark.parametrize("omit, status", [
+    pytest.param({"BBS2021", "SP2006-FLAT", "M2015-NOB-I"}, "retained", id="without-both"),
+    pytest.param({"M2015-NOB-I"}, "updated", id="montana"),
+    pytest.param({"BBS2021", "SP2006-FLAT"}, "retained", id="little-lake"),
+    pytest.param(set(), "retained", id="all-sections"),
+])
+def test_intact_pressure_changes_reach_but_not_named_shapes_or_the_seed_set(omit, status):
     from src.empirical_isopach.joint_sps import section_geometry as geo
 
     t = case("mazama")
-    if not montana:
-        t = t.select(np.array([r.section not in {"BBS2021", "SP2006-FLAT"} for r in t.readings]))
+    if omit:
+        assert omit <= {r.section for r in t.readings}
+        t = t.select(np.array([r.section not in omit for r in t.readings]))
     args = templates.prepare(t, resolution=(161, 240), **scenarios("mazama")["split"])
     sections, mesh, _, named, _ = args
     fixed = tuple(c.segmented() for c in named)
     initial = fit.calibrate(t, sections, fixed)
     seeds = templates.excess_support(t, sections, fixed, initial)
     original = mesh.one(templates.EXCESS, seeds).segmented()
-    # The two Montana sections change the sign of the gain after sharing.
+    # Montana makes the gain positive after sharing. Little Lake reverses it.
     _, result = fit.assemble(t, *args)
     assert 0. < result.sharing["applied"] <= 1.
     assert result.prior_km3 == pytest.approx(args[2].segmented().volume())
     assert result.reach["status"] == status
-    if montana:
+    if status == "updated":
         assert result.reach["gain"] > 0.
     else:
         assert result.reach["gain"] < 0.
