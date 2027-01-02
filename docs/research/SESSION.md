@@ -8,13 +8,13 @@ Read the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) for 
 
 No shared first reading is open here. If authorized, check `results/research/READINGS.md` alone. Give an unexposed reader only the neutral question, units, permitted inputs, exposure limits, criteria and budget. Preserve the first answer and prior exposure separately. Keep restricted requests private. Informed review cannot establish independent validation.
 
+## Handover on 2 January 2027 UTC · Expansion
+
+[Fuseno and Flathead Lake](../../data/audits/fuseno-flathead.md). The Satsuma joint tail depends on several nearby western sections. Seek independent offshore control. For Moses Lake check the 2008 Parker Horn M log against the 1984 submerged sheet before using any later depth. At Flathead identify the single graded core before refining the lake proxy.
+
 ## Handover on 2 January 2027 UTC · Discovery
 
 [Isongole Pumice](../../data/audits/isongole-pumice/README.md) at Rungwe has 14 cumulative sections. The two eastern minima exceed predictions and western holdout error is high. Seek the KF key, the KF033 base and independent flank logs. Check the pending Ghent thesis and the Lithos sample tables before assigning anonymous stars or separating the two stages.
-
-## Handover on 2 January 2027 UTC · Expansion
-
-[Maeyama, Moses Lake and Lengai](../../data/audits/maeyama-moses-lake.md). Dōzono A changes the joint Satsuma volume when two or more profiles are included. Seek independent sections to the southeast. P11 depends on Yamanoda B. Check the position and slope of the Moses Lake slip face against Edgett (1994b) before refining the regional proxy. The western photograph gives no depth.
 
 ## Session cadence
 

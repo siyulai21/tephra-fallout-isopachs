@@ -50,7 +50,7 @@ RIVER_BEDS = {"B2020-089", "B1991-KD", "S1987-PALMER"}
 RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
            "VS2022-BUCK", "VS2022-MEADOW", "VS2022-RICKSECKER"}
 BTM_EXTRA = {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}
-MAZAMA_ADDED_TOTALS = ({"B2020-247"} | FOIT_CORES | OREGON_MANTLES | PAIRED | THESIS_CORES |
+MAZAMA_ADDED_TOTALS = ({"B2020-247", "BBS2021", "SP2006-FLAT"} | FOIT_CORES | OREGON_MANTLES | PAIRED | THESIS_CORES |
                        NORTHERN_SECTIONS | WASHINGTON_SECTIONS | KACHESS_KLAMATH)
 MAZAMA_SHARED = (MAZAMA_ADDED_TOTALS | set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
                  SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES | CORE_LOGS |
@@ -59,8 +59,8 @@ MAZAMA_SHARED = (MAZAMA_ADDED_TOTALS | set(inv.MAZAMA_ADDITIONS) | RAINIER | ORE
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 180, BTM_EXTRA, 20, 40, 16),
-    ("mazama", 692, MAZAMA_SHARED | CAMP_CREEK.keys() |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 41, 213),
+    ("mazama", 694, MAZAMA_SHARED | CAMP_CREEK.keys() |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 42, 213),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -163,7 +163,7 @@ def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", BTM_EXTRA, 172),
-                               ("mazama", MAZAMA_SHARED | {"W1993-CC-1B", "W1993-CC-5", "W1993-CC-6B"}, 479)):
+                               ("mazama", MAZAMA_SHARED | {"W1993-CC-1B", "W1993-CC-5", "W1993-CC-6B"}, 481)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
