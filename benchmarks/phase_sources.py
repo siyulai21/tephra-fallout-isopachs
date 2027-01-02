@@ -84,9 +84,20 @@ def reported_bed(row, vent, reference, phases="undifferentiated", *, attribution
     kind = row["Kind"]
     value = {"measurement": "Thickness", "interval": "Lower_cm"}.get(kind, "Limit_cm")
     key = row["EvidenceID"]
-    return phase_row(key, key, row["Site"], row["Lon"], row["Lat"], vent, phases,
-                     row[value], reference, kind=kind, upper=row["Upper_cm"] or None, scope=scope,
-                     attribution=attribution or ("unknown" if phases == "undifferentiated" else "certain"))
+    bed = phase_row(key, key, row["Site"], row["Lon"], row["Lat"], vent, phases,
+                    row[value], reference, kind=kind, upper=row["Upper_cm"] or None, scope=scope,
+                    attribution=attribution or ("unknown" if phases == "undifferentiated" else "certain"))
+    if "DepositType" in row:
+        bed["DepositType"] = row["DepositType"]
+    return bed
+
+
+def phase_columns(*, typed):
+    """Keep byte-exact historical replays when the source predates DepositType."""
+    header = (ROOT / "templates/phases.csv").read_text(encoding="utf-8").strip().split(",")
+    if not typed:
+        header.remove("DepositType")
+    return header
 
 
 def phase_bytes(records, *, complete=(), partial=()):
@@ -111,7 +122,14 @@ def phase_bytes(records, *, complete=(), partial=()):
         raise ValueError(f"Conflicting or missing sections: {sorted(invalid)}")
     coverage = dict.fromkeys(complete, "complete") | dict.fromkeys(partial, "partial")
     stream = io.StringIO(newline="")
-    columns = (ROOT / "templates/phases.csv").read_text(encoding="utf-8").strip().split(",")
+    typed = any("DepositType" in row for row in records)
+    if typed:
+        from src.empirical_isopach.core.phases import DEPOSIT_TYPES
+
+        for row in records:
+            if row.get("DepositType") not in DEPOSIT_TYPES:
+                raise ValueError(f"{row['EvidenceID']}: missing or invalid DepositType")
+    columns = phase_columns(typed=typed)
     writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
     for row in records:
@@ -859,8 +877,9 @@ def locality_bed(site, vent, suffix, phases, cm, reference, **kwargs):
 
 def observer_beds(path):
     """Keep the accepted station rows and leave search metadata in the audit."""
-    columns = (ROOT / "templates/phases.csv").read_text(encoding="utf-8").strip().split(",")
-    for r in rows(path):
+    source = rows(path)
+    columns = phase_columns(typed=bool(source and "DepositType" in source[0]))
+    for r in source:
         if r["EvidenceID"]:
             yield {k: r[k] for k in columns}
 
