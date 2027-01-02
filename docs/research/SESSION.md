@@ -10,7 +10,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 2 January 2027 UTC · Expansion
 
-[Moses Lake and Upper Cold Lake](../../data/audits/moses-lake-deposits.md) begins the [deposit type backfill](https://github.com/siyulai21/tephra-fallout-isopachs/issues/559#issuecomment-8304120166). Six registers reviewed, 118 remain. Check the next group by bed, retaining uncertainty where a time interval or core marker cannot identify the cloud. Mount St. Helens’ joint estimate responds to including core M even with a much weaker minimum. Seek independent profiles at Parker Horn and an undisturbed contact at Upper Cold Lake. [Prior field leads](../../data/audits/takarabe-icefields.md) include the Tanegashima airport logs.
+[Brown Bear cores and six registers](../../data/audits/brown-bear-cores.md) brings the [deposit type review](https://github.com/siyulai21/tephra-fallout-isopachs/issues/559#issuecomment-8304120166) to 12 of 124, with 112 remaining. For Novarupta, check the disputed latitude of UW 110-22 and the bed descriptions at both Gulf stations. BB25 drives the larger volume change and both cores are poorly predicted in the distal test. For Katla, seek independent northern depths to test the shared footprint calibration. [Previous field leads](../../data/audits/moses-lake-deposits.md) include Parker Horn and Upper Cold Lake.
 
 ## Handover on 2 January 2027 UTC · Discovery
 
