@@ -1,28 +1,28 @@
 {
   "cases": {
     "principal": {
-      "sha256": "274026d78c0d29f881bf6b517a22cbc10a5f7e358e5217834d8d579587d9fa5c",
-      "definition": "June 1912 airborne fall across Episodes I–III, including eight undivided ashfall records from the 1919 Katmai district map. Exclude mapped contours and unresolved flow or duplicate records. Add Nanwalek and the conditional June 12–13 minimum off Naknek. Include conditional minima from six Kodiak engineering profiles and the upper Sharatin horizon. Include seven local depths reported by Martin (1913) across the peninsula and islands."
+      "sha256": "4f4bd63ea2449ab7962c59e675093b737d58746cb17060c64c5282ff4b4e326c",
+      "definition": "June 1912 airborne fall across Episodes I–III, including eight undivided ashfall records from the 1919 Katmai district map. Exclude mapped contours and unresolved flow or duplicate records. Add Nanwalek and the conditional June 12–13 minimum off Naknek. Include conditional minima from six Kodiak engineering profiles and the upper Sharatin horizon. Include seven local depths reported by Martin (1913) across the peninsula and islands. Include the reported 2 cm Katmai layers in Brown Bear cores 110-22 and 110-23, with uncertain admixture and positions."
     }
   },
   "accounts": "audits/novarupta-1912/NORTH-PACIFIC.md",
   "previous_audit": "audits/novarupta-1912/griggs-provenance.json",
   "previous_revision": "d9b2fd7a97667dd0424d68138be385a6cad6041d",
   "phase_register": "inputs/novarupta-1912-phases.csv",
-  "phase_sha256": "0213b9cb1b52dd014f984db422b56a77ea095228d6d2e7421301605b1ee9d264",
-  "fitting_sha256": "dfb53aa92ca8fa9bbefdecb969b0068ec6cb0099b3acf38a045285eb84cf993e",
-  "rows_fitted": 124,
+  "phase_sha256": "e70671fda134d4d1f3f05e7ec182e5e47f8841e005d14a3e304ae44c4d81e4cc",
+  "fitting_sha256": "6497a1529817793069b38e9cf2ee2797e21fd3d0964229b43c4f6a569cf25f74",
+  "rows_fitted": 126,
   "reported_events": {
     "lower_limit": 25,
-    "measurement": 88,
+    "measurement": 90,
     "interval": 9,
     "upper_limit": 2
   },
-  "distinct_fitted_coordinates": 124,
-  "phase_rows": 282,
+  "distinct_fitted_coordinates": 126,
+  "phase_rows": 284,
   "section_counts": {
     "partial": 62,
-    "complete": 93
+    "complete": 95
   },
   "prior_phase_sha256": "5b20afb55fa40fae6e670de2bdd1e43d30febf352c6f88ce270832aa344d3aef",
   "source_sha256": {
@@ -49,14 +49,23 @@
     "Martin (1913), p. 180, National Geographic 24, Internet Archive n201.jpg": "6a477ebcc91fa90ab15e27f0a3a1dec4fec5efca719a303d71ba31611b318fb2",
     "Houghton et al. (2004), Fig. 8, s00445-003-0297-7flb8.gif": "3ac859f733b92069af31f41ed0fee264cc31edaa4186ac723f1cbb609d430b5c",
     "Houghton et al. (2004), Fig. 9, caption HTML": "a3e48a8dd6d1694f585095761cbf0fe550ee7fa5a20c4d2c335921d402b22704",
-    "Fierstein and Hildreth (1992), public indexed article HTML": "e10c8af42dc5fbd8a50e55164e71efda34aa9bdcf5b47f90ecab7ea5f9ac5ba9"
+    "Fierstein and Hildreth (1992), public indexed article HTML": "e10c8af42dc5fbd8a50e55164e71efda34aa9bdcf5b47f90ecab7ea5f9ac5ba9",
+    "AVO sample 166671 HTML": "dd2dc37e3cfa4fe9d931550516fec21e5ee794c2aa692e1f8aaf6d3f8545ab66",
+    "AVO sample 166681 HTML": "f741c17656a3d32a0b9792ab20a65582409742f03324dbd28469c96282ac66fb",
+    "AVO station 5969041 HTML": "1b3429252fc373e8699a104d44b939ca3f31fffec20e5fd8793ea1b07cf0dfd4",
+    "AVO station 5969051 HTML": "a86ad54fa38ab8aa213f96ee4542586c71622d14e114e010813cbaf70b68c302",
+    "Nayudu and Enbysk (1964), UW M66-2.pdf": "992b888879adf02ba0bc70658feb5f9aea01d7ac08add7e81615516690a6c03d",
+    "Payne and Symeonakis Online Resource 1 XLSX": "b1c8fceafae93e1e8b243099eb46a97ea48e37c53edf0ac5ae1a50b520ab9bdb",
+    "ETOPO 2022 15s N60W165 surface": "2dd12c7c67a5889889f0b23acc7cc7a7aa9f8b7df1021d664e85a314bbf087c0",
+    "ETOPO 2022 15s N60W150 surface": "5aab8a985ed43cd4c0cdc626dc095afc25a6595dfd86be719bc997ce99bed220",
+    "Houghton et al. (2004), Fig. 12 caption HTML": "99463b060aec2b1e522758f30cec4551e205270317f152ef2069313607a4b70f"
   },
   "files": {
     "audits/novarupta-1912/griggs-provenance.json": "8c64bac368c39016d19d34e12f3dd23f707a546d613ce25c692b172d2b01912b",
     "audits/novarupta-1912/kashvik.csv": "ddacf4a27de0740ecf50d4bec3a90e266d5e0b602fdcdc771658e15eb2e7f611",
-    "inputs/novarupta-1912-kashvik-reported.csv": "274026d78c0d29f881bf6b517a22cbc10a5f7e358e5217834d8d579587d9fa5c",
-    "inputs/novarupta-1912-kashvik-fitting.csv": "dfb53aa92ca8fa9bbefdecb969b0068ec6cb0099b3acf38a045285eb84cf993e",
-    "inputs/novarupta-1912-phases.csv": "0213b9cb1b52dd014f984db422b56a77ea095228d6d2e7421301605b1ee9d264",
+    "inputs/novarupta-1912-kashvik-reported.csv": "4f4bd63ea2449ab7962c59e675093b737d58746cb17060c64c5282ff4b4e326c",
+    "inputs/novarupta-1912-kashvik-fitting.csv": "6497a1529817793069b38e9cf2ee2797e21fd3d0964229b43c4f6a569cf25f74",
+    "inputs/novarupta-1912-phases.csv": "e70671fda134d4d1f3f05e7ec182e5e47f8841e005d14a3e304ae44c4d81e4cc",
     "audits/novarupta-1912/kashvik/checks-1.png": "e1ffb52adc6acf55d16e3fa5f05c19b0792feb000a967b1c3a22d53510c1adb7",
     "audits/novarupta-1912/kashvik/checks-2.png": "abe5184fba7532de4c123e906b66286e9274b68ae73cc1d8ecb833529fab68f2",
     "audits/novarupta-1912/kashvik/checks-3.png": "b6c529e83807d3bdbba1dee8bc41326b8fb3bd4376bf22ed89865cd4893c2862",
@@ -70,7 +79,10 @@
     "sources/novarupta-1912/occurrences.csv": "153a68c1be22331b9888b25d4575763e33566dd75ecf4586389c6b45f7b9906a",
     "sources/novarupta-1912/falling-mountain.csv": "771b94572cbd56a530470a01022dd6b20551febacabcfebe0d8e61a1327affb3",
     "sources/novarupta-1912/phase-review.csv": "f7ba9f538d39b747088c75f1a03bc9e3febd88f804d025c35cfe4ac978bd7791",
-    "audits/novarupta-1912/falling-mountain.svg": "926f081114078f22ff805ff04a357c419b89af5d923136f8c83106ad16b1b979"
+    "audits/novarupta-1912/falling-mountain.svg": "926f081114078f22ff805ff04a357c419b89af5d923136f8c83106ad16b1b979",
+    "sources/novarupta-1912/bed-review/deposit-types.csv": "238fe06897ba62ed03c9b0dccd4d8b5e79ad18f575dd6306ef9e1e73ff3f3f29",
+    "sources/novarupta-1912/bed-review/gulf.csv": "a2e15767808ed84600eab17f2fcd819bcee71019c139832a51e417f954d2cffa",
+    "audits/novarupta-1912/archive-sites.json": "307566ddec8eba95c23773280d6df92d1e960f7dd31e039e841bbb1b8c33ad63"
   },
   "phase_review": "audits/novarupta-1912/KASHVIK.md",
   "glacier_review": {
@@ -87,11 +99,11 @@
   "section_completeness": {
     "sections": {
       "partial": 62,
-      "complete": 93
+      "complete": 95
     },
     "phase_rows": {
       "partial": 148,
-      "complete": 134
+      "complete": 136
     }
   },
   "interpreted_intervals": [
@@ -161,5 +173,26 @@
       "S60",
       "PP67-undifferentiated"
     ]
+  },
+  "before_bed_review": {
+    "revision": "7f8277d81a48d2cd480dce751d9620314485231c",
+    "phase_sha256": "0213b9cb1b52dd014f984db422b56a77ea095228d6d2e7421301605b1ee9d264",
+    "reported_sha256": "274026d78c0d29f881bf6b517a22cbc10a5f7e358e5217834d8d579587d9fa5c",
+    "fitting_sha256": "dfb53aa92ca8fa9bbefdecb969b0068ec6cb0099b3acf38a045285eb84cf993e",
+    "archive_sha256": "1e7d7c8f2577fbd78ef9df8c25fa85a3e9c1e2bdef7a37c5251114c38f77e7c7"
+  },
+  "bed_review": {
+    "accounts": "audits/novarupta-1912/NORTH-PACIFIC.md",
+    "types": {
+      "main_fall": 56,
+      "associated_fall": 35,
+      "unknown": 173,
+      "combined": 20
+    },
+    "new_sections": [
+      "BB24",
+      "BB25"
+    ],
+    "archived_sites": 526
   }
 }

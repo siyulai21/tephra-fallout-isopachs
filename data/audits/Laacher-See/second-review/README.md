@@ -2,7 +2,9 @@
 
 [Northeast German profiles](greifswald.md) · [Profile changes](greifswald.csv) · [Peat and lake cores](pollen.md) · [Current contact log](pollen-contacts.csv) · [Swiss and Brandenburg profiles](lotter.md) · [Swiss and Brandenburg ledger](lotter.csv) · [Buchholz and Meerfelder Maar](buchholz.md) · [Earlier ledger](buchholz.csv) · [Provenance](buchholz-provenance.json)
 
-The survey uses 183 observations. The 191-row phase register covers 188 sections and has SHA-256 `fbff6ba0fb94bc085618f2e580ac0facecf1736ce7fa95f02eb2e342dd301472`. Earlier counts and hashes below refer to their respective editions.
+[Lake positions, local coverage and deposit types](../../../sources/laacher-see/README.md#lake-positions-and-deposit-types) · [Four position changes](positions.csv)
+
+The survey uses 183 observations. The phase records cover 78 complete and 110 partial sections. The 191-row phase register covers 188 sections and has SHA-256 `50db2c11564a7d6ae6df24da877b9d07aeb97f3ad020cf6c6e48ad1fdc24db67`. Earlier counts and hashes below refer to their respective editions.
 
 ## Current field review
 

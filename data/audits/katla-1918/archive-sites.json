@@ -3,7 +3,7 @@
   "target": "Katla 1918 · reported fall and preserved tephra",
   "location_notes": [
     "Coordinates are WGS84. Map pixel positions are measured from the top left of the native images. Invert the ISN93 Lambert grid (EPSG:3057) after applying the following offsets.",
-    "Part I Fig. 5 (2553 × 2101), first panel. Eight named or identified settlement controls from GeoNames, including Reykjavík and Vík, give east and north offsets from (500000, 500000) in metres of 412.366337x + 7.815825y − 255609.345 and 4.097381x − 415.463276y + 181084.776. The largest control residual is 4.24 km. Retain the GeoNames proxy for named places. Reykjavík and Vík already have timing constraints.",
+    "Part I Fig. 5 (2553 × 2101), first panel. Eight named or identified settlement controls from GeoNames, including Reykjavík and Vík, give east and north offsets from (500000, 500000) in metres of 412.366337x + 7.815825y − 255609.345 and 4.097381x − 415.463276y + 181084.776. The largest control residual is 4.24 km. Retain the GeoNames proxy for named places. Reykjavík, Vík, Akureyri and Húsavík have dated constraints in the phase table. The separate Vík entry below documents only the 22 October report.",
     "Part I Fig. 8 (2750 × 2800). Use pixel (1023, 1355) for 19° W, 63°40′ N by the meridian and parallel ticks. Add 10000/471.5 metres per pixel east and subtract it south. The Vík symbol back-projects within 0.2 km of the town proxy. Only the red farm dots are used.",
     "Part II Fig. 1 (2074 × 2190). Approximate north-up origin 19° W, 64°30′ N at pixel (698.5, 645), from opposite ticks allowing for curvature. The scale bar spans 230 pixels per 20 km. Against the Part II Fig. 4a emergence marks for Sléttjökull the location discrepancy is about 1 km. Only coloured and black detection symbols count. Separate distinct centres where visible. For overlapped marks count one location within a symbol radius, about 1.1 km. The six corresponding ice stations in FIELD.md are already represented at reconstructed fall positions.",
     "Screened 263 map centres. Omitted 6 ice matches, 27 within 1.05 km of registered observations and 10 overlapping centres. The published map cannot resolve every underlying station identity. Surviving overlap with other surveys is possible."
@@ -87,25 +87,14 @@
       "reported_fallout_limit_cm": null
     },
     {
-      "id": "K18-GN2633274",
-      "name": "Akureyri",
-      "latitude": 65.68353,
-      "longitude": -18.0878,
+      "id": "VI22",
+      "name": "Vík í Mýrdal · 22 October",
+      "latitude": 63.41944,
+      "longitude": -19.00972,
       "reading": "occurrence_only",
       "confidence": "historical report",
-      "inspection": "Fall was reported on 14 and 26 October. Footprints on the 26th show accumulation without a directly measured bed. GeoNames settlement proxy. The exact reporting point is unknown.",
-      "reference": "Larsen, Janebo & Gudmundsson (2021), Jökull 71, https://doi.org/10.33799/jokull2021.71.001, pp. 5, 7–10, Fig. 5 · GeoNames (CC BY 4.0), https://www.geonames.org/2633274/",
-      "reported_fallout_limit_cm": null
-    },
-    {
-      "id": "K18-GN2629833",
-      "name": "Húsavík",
-      "latitude": 66.04148,
-      "longitude": -17.33834,
-      "reading": "occurrence_only",
-      "confidence": "historical report",
-      "inspection": "Footprints were visible in the ash on 26 October. The inferred loading does not measure the full sequence. GeoNames settlement proxy. The exact reporting point is unknown.",
-      "reference": "Larsen, Janebo & Gudmundsson (2021), Jökull 71, https://doi.org/10.33799/jokull2021.71.001, pp. 5, 7–10, Fig. 5 · GeoNames (CC BY 4.0), https://www.geonames.org/2629833/",
+      "inspection": "Jóhannsson reports about 2 mm (0.2 cm) on 22 October, 16:30–20:30. The 24–25 October observation VI uses the same village proxy. No verified common measuring spot or independent position. Rain intervened. Keep the earlier layer separate from the fitted minimum.",
+      "reference": "Larsen & Högnadóttir (2021), Jökull 71, p. 103 Fig. 7 and p. 114, https://jokull.jorfi.is/articles/jokull2021.71/jokull2021.71.095o.pdf · GeoNames (CC BY 4.0), https://www.geonames.org/2625252/",
       "reported_fallout_limit_cm": null
     },
     {
@@ -808,8 +797,8 @@
       "longitude": -18.635899,
       "reading": "occurrence_only",
       "confidence": "approximate mapped detection",
-      "inspection": "The authors report the 1918 layer at this 2012–2014 survey location. The map gives no individual thickness. Approximate sampling position, with about 1–2 km uncertainty.",
-      "reference": "Gudmundsson et al. (2021), Jökull 71, pp. 22–23, Fig. 1, https://doi.org/10.33799/jokull2021.71.021, red symbol at source pixel (904, 1390).",
+      "inspection": "The authors report the 1918 layer at this 2012–2014 survey location. The map gives no individual thickness. Approximate sampling position, with about 1–2 km uncertainty. Possible match to Ty_1 within map uncertainty. No independent thickness.",
+      "reference": "Gudmundsson et al. (2021), Jökull 71, pp. 22–23, Fig. 1, https://doi.org/10.33799/jokull2021.71.021, red symbol at source pixel (904, 1390). Jónsdóttir (2015), Appendix A, https://hdl.handle.net/1946/20443.",
       "reported_fallout_limit_cm": null
     },
     {
@@ -819,8 +808,8 @@
       "longitude": -18.604096,
       "reading": "occurrence_only",
       "confidence": "approximate mapped detection",
-      "inspection": "The authors report the 1918 layer at this 2012–2014 survey location. The map gives no individual thickness. Approximate sampling position, with about 1–2 km uncertainty.",
-      "reference": "Gudmundsson et al. (2021), Jökull 71, pp. 22–23, Fig. 1, https://doi.org/10.33799/jokull2021.71.021, red symbol at source pixel (922, 1398).",
+      "inspection": "The authors report the 1918 layer at this 2012–2014 survey location. The map gives no individual thickness. Approximate sampling position, with about 1–2 km uncertainty. Possible match to Hola_2a–c within map uncertainty. No independent thickness.",
+      "reference": "Gudmundsson et al. (2021), Jökull 71, pp. 22–23, Fig. 1, https://doi.org/10.33799/jokull2021.71.021, red symbol at source pixel (922, 1398). Jónsdóttir (2015), Appendix A, https://hdl.handle.net/1946/20443.",
       "reported_fallout_limit_cm": null
     },
     {
@@ -1721,8 +1710,8 @@
       "longitude": -18.265085,
       "reading": "occurrence_only",
       "confidence": "approximate mapped detection",
-      "inspection": "The authors report the 1918 layer at this 2012–2016 survey location. The map gives no individual thickness. Approximate sampling position, with about 1–2 km uncertainty.",
-      "reference": "Gudmundsson et al. (2021), Jökull 71, pp. 22–23, Fig. 1, https://doi.org/10.33799/jokull2021.71.021, black symbol at source pixel (1114, 1450).",
+      "inspection": "The authors report the 1918 layer at this 2012–2016 survey location. The map gives no individual thickness. Approximate sampling position, with about 1–2 km uncertainty. Possible match to Geir_3a–b within map uncertainty. No independent thickness.",
+      "reference": "Gudmundsson et al. (2021), Jökull 71, pp. 22–23, Fig. 1, https://doi.org/10.33799/jokull2021.71.021, black symbol at source pixel (1114, 1450). Jónsdóttir (2015), Appendix A, https://hdl.handle.net/1946/20443.",
       "reported_fallout_limit_cm": null
     },
     {
@@ -2889,6 +2878,17 @@
       "confidence": "approximate mapped detection",
       "inspection": "The authors report the 1918 layer at this 2012–2018 survey location. The map gives no individual thickness. Approximate sampling position, with about 1–2 km uncertainty. The exposure may have moved with the glacier.",
       "reference": "Gudmundsson et al. (2021), Jökull 71, pp. 22–23, Fig. 1, https://doi.org/10.33799/jokull2021.71.021, magenta symbol at source pixel (790, 1668).",
+      "reported_fallout_limit_cm": null
+    },
+    {
+      "id": "K18-Tung-1",
+      "name": "Tungnaárjökull · Tung_1",
+      "latitude": 64.344,
+      "longitude": -17.950317,
+      "reading": "occurrence_only",
+      "confidence": "sampled tephra",
+      "inspection": "K1918 surface sample from September 1994. The reported ISN93 position locates the sample on moving ice. Neither original fallout position nor bed thickness is resolved.",
+      "reference": "Jónsdóttir (2015), pp. 46, 52, 82, Fig. 32a and Appendix A, https://hdl.handle.net/1946/20443",
       "reported_fallout_limit_cm": null
     }
   ],

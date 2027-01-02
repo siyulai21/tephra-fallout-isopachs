@@ -40,7 +40,7 @@ def test_ledger_and_episode_sums():
 def test_martin_sections_preserve_the_original_depth_once():
     expected = {"DOU": 27.94, "TAK": 91.44, "UGA": 30.48, "MID": 29.21,
                 "WOM": 22.225, "SPR": 17.78, "IZH": 12.065}
-    phases = [{k: str(v) for k, v in r.items()} for r in nova.martin_beds()]
+    phases = [dict({k: str(v) for k, v in r.items()}, DepositType="unknown") for r in nova.martin_beds()]
     assert [r for r in nova.read_csv(nova.PHASES) if r["EvidenceID"].startswith("M13-")] == phases
     for path in (nova.PHASES, *(nova.PHASES.parent / f"{nova.SLUG}-kashvik-{role}.csv"
                                 for role in ("reported", "fitting"))):
@@ -61,7 +61,7 @@ def test_historical_reports_stay_out_of_thickness_inputs():
     assert reports["NGRIP-QUB-1004"]["reading"] == "occurrence_only"
     for key in ("GISP2-1912", "PS12-S2-435"):
         assert reports[key]["reading"] == "attribution_uncertain"
-    assert len(reports) == len(inventory["sites"]) == 14 + len(added)
+    assert len(reports) == len(inventory["sites"]) == 12 + len(added)
     assert reports["PS12-H59"]["name"] == "Vancouver, British Columbia"
     assert reports["COOP-CLEARBROOK"]["reading"] == "attribution_uncertain"
     assert all(reports[k]["reported_fallout_limit_cm"] is None for k in added)
@@ -137,8 +137,12 @@ def test_island_logs_and_lower_mageik_revision():
         "RW-KD", "RW-SA", "RW-CH", "RW-PA", "RW-ST", "RW-OL", "RW-PY",
         "GR-CHIN", "GR-KAL", "G19-02", "G19-11", "G19-12", "G19-13", "G19-14",
         "G19-15", "G19-16", "G19-20", "EB-1912", "APA-NAK",
-        "M13-DOU", "M13-TAK", "M13-UGA", "M13-MID", "M13-WOM", "M13-SPR", "M13-IZH",
+        "BB24", "BB25", "M13-DOU", "M13-TAK", "M13-UGA", "M13-MID", "M13-WOM", "M13-SPR", "M13-IZH",
         "RW-S31512", "RW-S31514", "RW-S31516", "RW-S31520", "RW-S31530", "RW-S31533", "RW-SH"}
+    archived = {r["id"] for r in json.loads((nova.AUDIT / "archive-sites.json").read_text())["sites"]}
+    assert "BB20" in archived and {"BB24", "BB25"}.isdisjoint(archived)
+    for key in ("BB24", "BB25"):
+        assert (rows[key]["Kind"], rows[key]["Thickness"]) == ("measurement", "2")
     for key, inches in {"RW-S31512": 4, "RW-S31514": 7, "RW-S31516": 4, "RW-S31520": 6,
                         "RW-S31530": 3, "RW-S31533": 3, "RW-SH": 1}.items():
         bed, = (r for r in phases if r["SectionID"] == key)

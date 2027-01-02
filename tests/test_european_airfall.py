@@ -74,6 +74,12 @@ def test_buchholz_and_meerfelder_sections_extend_the_previous_survey():
             else:
                 assert item == "LST-460" and item not in survey
             survey[item] = {k: core.get(k, "") for k in prior[0]}
+        positions = read_csv(ROOT / "data/audits/Laacher-See/second-review/positions.csv")
+        assert {r["EvidenceID"] for r in positions} == {"LST-155", "LST-208", "LST-220", "LST-231"}
+        for core in positions:
+            station = survey[core["EvidenceID"]]
+            assert (station["Lon"], station["Lat"]) == (core["Prior_lon"], core["Prior_lat"])
+            station.update({k: core[k] for k in ("Lon", "Lat", "Reference")})
         assert read_csv(ROOT / "data" / current[key]) == list(survey.values())
 
 

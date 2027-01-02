@@ -2,22 +2,23 @@
   "cases": {
     "principal": {
       "definition": "Katla, 12 October–4 November 1918. All primary fallout including the intervening and final weaker activity. Preserved soil beds, locally restored ice deposits and dated falls. Excludes floods, drift piles and interpolated values.",
-      "sha256": "54a73f2158557497b093ea0e99fbdd2f51938f4bdc246132533f7d7057f0f32a"
+      "sha256": "d00ce6216de573ed06b40bb0d1fa4ea412c53ebffcaa209c94b0d25cd92fcf6c"
     }
   },
-  "fitting_sha256": "be266619029a9f529f87628104045c2241c944bff765960c5c3e6488026a7df7",
-  "rows_fitted": 265,
-  "distinct_fitted_coordinates": 249,
+  "fitting_sha256": "fe048365cbe540d1ad39528600a3be5d7ed236903c4afe3987e0bf0eafbe64ce",
+  "rows_fitted": 268,
+  "distinct_fitted_coordinates": 252,
   "phase_units": [
     "ALL",
     "OCT13",
-    "OCT24"
+    "OCT24",
+    "OCT26"
   ],
   "ambiguous_phase_rows": [],
   "reported_events": {
     "measurement": 239,
-    "interval": 5,
-    "lower_limit": 4,
+    "interval": 6,
+    "lower_limit": 6,
     "upper_limit": 17
   },
   "vent_lonlat": [
@@ -28,12 +29,12 @@
   "unit": "cm",
   "section_completeness": {
     "sections": {
-      "complete": 261,
-      "partial": 4
+      "complete": 262,
+      "partial": 6
     },
     "phase_rows": {
-      "complete": 261,
-      "partial": 4
+      "complete": 262,
+      "partial": 6
     }
   },
   "source_sha256": {
@@ -49,12 +50,21 @@
     "Copernicus GLO-90 N63 W019": "a33042a2c0ba4ebe55fe6daa3edc16d941416996deb467dd21d866b29238d9ca",
     "Copernicus GLO-90 N63 W020": "fe6e62ab33a2a7afbd3366c890e2b5c4bc2f97461ff2759df0d05ad32a8487c8",
     "Tephrabase K1918 station response, 2026-12-30": "737cac144030f34dc48360827525f533864968308fb71a8883478f4991a6818f",
-    "Tephrabase K1918 normalized profile digest": "9f10f2cddaba4f29867b43f0af935e6eaec151b311bf1c31458ba5aa2c901113"
+    "Tephrabase K1918 normalized profile digest": "9f10f2cddaba4f29867b43f0af935e6eaec151b311bf1c31458ba5aa2c901113",
+    "10.1002/jqs.70100 (file 70198065)": "4d69517e1cf79719be94c7d7b863fb1d2440a83ab69e8a09a0590c07d894a1ea",
+    "10.33799/jokull2021.71.095o": "0a16cfd3478dc6b2819c21c328a66feec629388fad70c271cc1e8aada29714a8",
+    "GeoNames IS.zip, 2027-01-02": "408a105df878b98740a16762abed74375650b01732e2653d441e37bdabe13aa7",
+    "hdl:1842/4905": "fc97b8db3eecfa6e393619733f20d2854880124d159ce737b4c25a58eaf1e2cd",
+    "10.1017/aog.2022.1": "0fba85962b50a477bec6404cf80eae53f7a21552804be8b3e4214e897caa1f1d"
   },
   "files": {
-    "inputs/katla-1918-reported.csv": "54a73f2158557497b093ea0e99fbdd2f51938f4bdc246132533f7d7057f0f32a",
-    "inputs/katla-1918-phases.csv": "586970187b334387b256e48e00f1ecc48ecf420e29a59e3533630b66278cc0eb",
+    "inputs/katla-1918-reported.csv": "d00ce6216de573ed06b40bb0d1fa4ea412c53ebffcaa209c94b0d25cd92fcf6c",
+    "inputs/katla-1918-phases.csv": "dd713f37b7c984729027b21682a49433238fb8bb06480e1333a6ae276c1ea882",
     "audits/katla-1918/stations.csv": "05550701ca43540dd9d46cd45003b3c15f2856943bbcacda4d054c7e14a83f16",
-    "audits/katla-1918/profiles.csv": "6e61b8a06e6e7366b41992d482b5718bb142debabbd739795524100c8d251638"
+    "audits/katla-1918/profiles.csv": "6e61b8a06e6e7366b41992d482b5718bb142debabbd739795524100c8d251638",
+    "audits/katla-1918/archive-sites.json": "37c2c7461500a68f29638af9cf5df10f69943e7bc50dde9ddb8d84415c099c29"
+  },
+  "deposit_types": {
+    "main_fall": 268
   }
 }
