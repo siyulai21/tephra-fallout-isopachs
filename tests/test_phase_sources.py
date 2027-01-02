@@ -53,11 +53,11 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 180, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1", *inv.JAPAN_SECTIONS}, 20, 40, 16),
-    ("mazama", 691, FOIT_CORES | OREGON_MANTLES | {"M1991-WIG-EX4", "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"} |
+    ("mazama", 692, {"B2020-247"} | FOIT_CORES | OREGON_MANTLES | {"M1991-WIG-EX4", "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"} |
      CAMP_CREEK.keys() | set(inv.MAZAMA_ADDITIONS) | RAINIER | OREGON | PEAT | RIVER_BEDS |
      SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES |
      CORE_LOGS | MARKERS | PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS | KACHESS_KLAMATH |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 41, 212),
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 41, 213),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -164,7 +164,7 @@ def test_expanded_field_editions():
                                 SYCAN_AND_SICAMOUS | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES |
                                 CORE_LOGS | MARKERS | PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS | KACHESS_KLAMATH |
                                 {"W1993-CC-1B", "W1993-CC-5", "W1993-CC-6B", "M1991-WIG-EX4",
-                                 "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER"}, 478)):
+                                 "NRCS-HENKLE", "NRCS-FRYREAR", "NRCS-VESTER", "B2020-247"}, 479)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -198,6 +198,7 @@ def test_expanded_field_editions():
                 assert "MSc thesis, doi:10.11575/PRISM/13885" in current[key]["Reference"]
                 assert current[key] == dict(base[key], Reference=current[key]["Reference"])
             assert changed == beierle | {
+                "B2020-177",
                 "Y1990-A104", "B2020-104", "B2020-106", "D2008-EFFINGHAM", "HER2014-DIS",
                 "BRILES2005-BOLAN", "N2004-CASTOR", "W1993-CC-1A", "W1993-CC-9", "W1993-CC-11"}
             assert current["B2020-066"]["Thickness"] == "0.2"
@@ -270,7 +271,7 @@ def test_serialization_requires_a_binary_section_decision():
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
     # Kawai adds 10/22/23 direct beds after the KS-13 match. Tatsumi
     # leaves the undivided pool and 12 complete markers enter it.
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (211, 40, 41), 381, 134, 358),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (213, 40, 41), 385, 136, 362),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 46, 2), 65, 6, 65),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -1117,7 +1118,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 118, 1]
     assert (OREGON | LAKE_TRANSECT | BANFF | GLACIER_PEAK | WESTERN_LAKES).issubset(fields.assumed_totals)
-    assert len(fields.assumed_totals) == 320 + len(FOIT_CORES | OREGON_MANTLES | PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS | KACHESS_KLAMATH)
+    assert len(fields.assumed_totals) == 320 + len({"B2020-247"} | FOIT_CORES | OREGON_MANTLES | PAIRED | THESIS_CORES | NORTHERN_SECTIONS | WASHINGTON_SECTIONS | KACHESS_KLAMATH)
     assert len(fields.unresolved) == 23
     assert CAMP_CREEK.keys() <= set(fields.unresolved)
     assert "C2014-SEC5" not in fields.unresolved

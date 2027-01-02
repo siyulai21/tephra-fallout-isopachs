@@ -39,6 +39,7 @@ MAZAMA_FIELD_TABLES = (
     DATA / "sources/mazama/crowsnest.csv",
     DATA / "sources/mazama/oregon-mantles.csv",
     DATA / "sources/mazama/foit-1993.csv",
+    DATA / "sources/mazama/alberta.csv",
 )
 BTM = DATA / "audits/B-Tm/two-phase"
 PIN = DATA / "audits/Pinatubo-1991"
@@ -451,7 +452,8 @@ def mazama_retained(reported):
     # eroded Plinian contact. The basal 53 cm cannot bound primary fall.
     # Saban's LU4 is at Paisley Cave 2. Like P13-C2, the sheltered
     # deposit cannot bound local open-air fallout.
-    omitted = {"W2015-RM-30M", "S2023-CONNLEY2"}
+    # Landals documents a mixed band at Maple Leaf. Replace the S1 midpoint in alberta.csv.
+    omitted = {"W2015-RM-30M", "S2023-CONNLEY2", "B2020-177"}
     retained = [r.copy() for r in reported if r["EvidenceID"] not in omitted]
     # The live edition cites the degree and DOI on the original thesis record.
     for station in retained:
@@ -1163,6 +1165,7 @@ def _aira_readings(reported):
         yield reported_bed(r, vent, r["Reference"])
     yield from rows(DATA / "audits/aira-osumi/hikami.csv")
     yield from rows(DATA / "audits/aira-osumi/hayama.csv")
+    yield from rows(DATA / "audits/aira-osumi/tanegashima.csv")
 
 
 def ulleung_at(path, vent):
@@ -2533,7 +2536,7 @@ def expanded_phase_bytes(slug, phases, survey):
                 key.startswith(("AT-J96-", "AT-GSJ-", "AT-KYO-", "AT-MD179-", "AT-AB12-", "AT-T82-", "AT-HON-", "AT-HKE", "AT-GS-OC-", "AT-KR07-"))
                 or key.startswith(("AT-O92-", "AT-Y86-"))
                 or key in {"AT-OJI", "AT-P2", "AT-SEKI", "AT-MT8-2"}
-                or key in {"AT-AYA33", "AT-KASH94", "AT-NK7", "AT-HIKAMI", "AT-NEXCO20"}
+                or key in {"AT-AYA33", "AT-KASH94", "AT-NK7", "AT-HIKAMI", "AT-NEXCO20", "AT-OTSUBOBATA", "AT-KOZONO"}
                 or key in {"AT-NKM-2", "AT-FUSEDAME", "AT-NJ88", "AT-MD01-2421", "JMA-V35"}):
             {"complete": complete, "partial": partial}[beds[0]["SectionCompleteness"]].add(key)
             continue
@@ -2552,7 +2555,7 @@ def expanded_phase_bytes(slug, phases, survey):
                 "NRCS-FREMKLE", "NRCS-WANOGA", "NRCS-SISTERS",
                 "S2022-GOOSE", "D2025-LOST", "J1985-FLODELLE",
                 "M2014-CLELAND-F", "S2009-FOY-A", "R2006-CYP-T", "R2006-CYP-W",
-                "B2020-182", "B2020-183", "B2020-184",
+                "B2020-182", "B2020-183", "B2020-184", "B2020-247",
                 "M2023-YL16-2C", "M2023-YL16-3A", "M2023-YL16-4C", "M2023-YL16-5A",
                 "M2023-YL92-1A", "M2023-YL92-2A", "M2023-YL92-3A"}:
             complete.add(key)

@@ -10,11 +10,11 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 2 January 2027 UTC · Expansion
 
+[Kyushu, Alberta and western US evidence](../../data/audits/kanoya-alberta-west.md). The Tanegashima pair drives most of the Aira joint change. Seek independent island logs and cross-check the Makiyama and Nakao clusters. For Kikai, combinations of the new minima and the 40 cm bed shift the whole volume by about 11 km³. For Mazama, look for independent Tuscany profiles off the terrace depression. Burmester still needs paired Bishop contacts at 96 m.
+
+## Handover on 2 January 2027 UTC · Expansion
+
 [Falling Mountain and Japanese field sections](../../data/audits/falling-mountain-kyushu.md). D now has eight direct stations at Novarupta. The whole estimate depends on 95-4. Seek more D profiles away from the three forks. The joint Satsuma estimate varies by about 2 km³ with individual omissions around Makiyama and Inarizako. Look for independent controls southeast of Kanoya. Resolve the Tōya width at each Tanabu terrace separately if field logs surface.
-
-## Handover on 1 January 2027 UTC · Discovery
-
-[Rungwe Pumice](../../data/audits/rungwe-pumice/README.md) adds 86 mapped sections across the graded opening and sustained fall. Whole field 2.368 km³, with no firm distal anchor. Seek the 101-locality register, a key to the plus signs and logged contacts in A3 cores. Check RP048 against original notes. Both maps read 10 cm. The field predicts 92 cm. Keep the M96-B range and M98-2P sample span separate from primary measurements.
 
 ## Session cadence
 

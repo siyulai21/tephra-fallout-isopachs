@@ -50,13 +50,19 @@ def test_interval_score_in_mixture_and_normal_likelihood():
     )
 
 def _assert_mazama_retained(current, archived):
-    """Replay revised lake and Camp Creek logs and the Effingham description."""
+    """Replay revised lake, Alberta and Camp Creek logs and the Effingham description."""
     from benchmarks.phase_sources import DATA, index, rows
 
     revised = index([*rows(DATA / "sources/mazama/dismal.csv"),
                      *rows(DATA / "sources/mazama/core-revisions.csv")], "EvidenceID")
+    alberta = index(rows(DATA / "sources/mazama/alberta.csv"), "EvidenceID")
     creek = index(rows(DATA / "sources/mazama/camp-creek.csv"), "EvidenceID")
     for row, old in zip(current, archived, strict=True):
+        if old["EvidenceID"] == "B2020-177":
+            assert (old["Kind"], old["Thickness"]) == ("measurement", "15")
+            assert (row["Kind"], row["Limit_cm"]) == ("upper_limit", "20")
+            assert row == dict(old, **alberta["B2020-177"])
+            continue
         if old["EvidenceID"] in creek:
             log = creek[old["EvidenceID"]]
             assert log["Kind"] == "lower_limit"
