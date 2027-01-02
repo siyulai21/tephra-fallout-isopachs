@@ -11,6 +11,7 @@ from .observations import Observations, read_observations
 
 _COMPLETENESS = {"measurement": "complete", "lower_limit": "minimum",
                  "upper_limit": "upper_limit", "interval": "range"}
+DEPOSIT_TYPES = frozenset({"main_fall", "associated_fall", "combined", "unknown"})
 _SCOPES = {"single_phase", "phase_subset", "cumulative_all", "undifferentiated_distal"}
 
 
@@ -23,6 +24,7 @@ class Reading:
     attribution: str
     reported_cm: tuple[float, ...]  # Source values for reports, before log transformation.
     section_completeness: str | None = None  # None for pre-SectionCompleteness files.
+    deposit_type: str | None = None  # A missing legacy column differs from an explicit "unknown".
 
     def alternatives(self, names):
         """Return competing sets of indices. An empty tuple needs further interpretation."""
@@ -80,6 +82,8 @@ def read_phases(path):
                     "SequenceScope", "ThicknessCompleteness", "Kind"}
         if not required <= set(reader.fieldnames or ()):
             raise ValueError("Expected the phase register columns from templates/phases.csv")
+        if reader.fieldnames.count("DepositType") > 1:
+            raise ValueError("Duplicate DepositType column")
         rows = list(reader)
     seen, sections, readings, coverage = set(), {}, [], {}
     for idx, xy in zip(data.row_ids, data.xy, strict=True):
@@ -93,6 +97,9 @@ def read_phases(path):
         seen.add(rid)
         if not np.array_equal(sections.setdefault(section, xy), xy):
             raise ValueError(f"{section}: one SectionID cannot span multiple positions")
+        deposit_type = row.get("DepositType")
+        if "DepositType" in row and deposit_type not in DEPOSIT_TYPES:
+            raise ValueError(f"{rid}: invalid DepositType {deposit_type!r}")
         state = row.get("SectionCompleteness")
         if ("SectionCompleteness" in row and state not in {"complete", "partial"}
                 or coverage.setdefault(section, state) != state):
@@ -110,7 +117,7 @@ def read_phases(path):
             reported = (float(row["Lower_cm"]), float(row["Upper_cm"]))
         else:
             reported = (float(row["Thickness"] if row["Kind"] == "measurement" else row["Limit_cm"]),)
-        readings.append(Reading(rid, section, label, scope, attribution, reported, state))
+        readings.append(Reading(rid, section, label, scope, attribution, reported, state, deposit_type))
     minimum = data.lower_censored & ~data.interval
     data = replace(data, censored=data.censored & ~minimum, lower_censored=data.interval,
                    reported_minimum=minimum)

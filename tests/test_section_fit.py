@@ -34,6 +34,52 @@ def table(tmp_path, rows):
     return read_phases(path)
 
 
+def test_deposit_types_round_trip_without_changing_section_evidence(tmp_path):
+    from benchmarks.phase_sources import phase_bytes, phase_row
+
+    rows = [
+        phase_row("a", "pair", "Pair", 1, 0, (0, 0), "P1", 10, "pumice"),
+        phase_row("b", "pair", "Pair", 1, 0, (0, 0), "G", 3, "associated ash"),
+        phase_row("c", "stack", "Stack", 2, 0, (0, 0), "P1+G", 13, "both",
+                  scope="phase_subset"),
+        phase_row("d", "core", "Core", 3, 0, (0, 0), "undifferentiated", 4, "open base",
+                  kind="lower_limit", scope="undifferentiated_distal", attribution="unknown"),
+    ]
+    path = tmp_path / "phases.csv"
+    complete = {"pair", "stack"}
+    path.write_bytes(phase_bytes(rows, complete=complete))
+    old = read_phases(path)
+    assert all(r.deposit_type is None for r in old.readings)
+
+    types = {"a": "main_fall", "b": "associated_fall", "c": "combined", "d": "unknown"}
+    for row in rows:
+        row["DepositType"] = types[row["EvidenceID"]]
+    path.write_bytes(phase_bytes(rows, complete=complete))
+    new = read_phases(path)
+    assert {r.evidence: r.deposit_type for r in new.readings} == types
+    assert tuple(replace(r, deposit_type=None) for r in new.readings) == old.readings
+    assert new.sha256 != old.sha256
+    assert reduce_sections(new).exact_totals() == pytest.approx({"pair": np.log(13), "stack": np.log(13)})
+    assert new.data.reported_minimum.tolist() == old.data.reported_minimum.tolist()
+    subset = new.select([r.evidence == "b" for r in new.readings])
+    assert subset.readings[0].deposit_type == "associated_fall"
+    assert subset.readings[0].section_completeness == "partial"
+
+    del rows[-1]["DepositType"]
+    with pytest.raises(ValueError, match="DepositType"):
+        phase_bytes(rows, complete=complete)
+
+
+@pytest.mark.parametrize("text", ["", "mixed", "fine_ash", "Unknown"])
+def test_present_deposit_type_requires_a_standard_value(tmp_path, text):
+    table(tmp_path, [("section", "complete", "G", 4)])
+    path = tmp_path / "layers.csv"
+    header, row = path.read_text().splitlines()
+    path.write_text(f"{header},DepositType\n{row},{text}\n")
+    with pytest.raises(ValueError, match="DepositType"):
+        read_phases(path)
+
+
 def test_proportions_use_intact_stack_not_smoothed_prediction(tmp_path):
     t = table(tmp_path, [("log", "complete", "A", 10), ("log", "complete", "B", 5)])
     q = reduce_sections(t)

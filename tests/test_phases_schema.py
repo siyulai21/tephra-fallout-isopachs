@@ -24,16 +24,31 @@ def read(path):
         return list(csv.DictReader(stream))
 
 
+# Only the unchanged phase files at 68c1311b (principal-volumes.csv,
+# section_sha256) may retain the old header. Retire this snapshot after backfill.
+LEGACY = {row["slug"]: row["sha256"]
+          for row in read(ROOT / "tests/legacy_phase_registers.csv")}
+
+
 def sections(slug):
     groups = defaultdict(list)
-    rows = read(DATA / TABLES[slug]["phases_file"])
-    assert rows and list(rows[0]) == HEADER
+    path = DATA / TABLES[slug]["phases_file"]
+    rows = read(path)
+    assert rows
+    if "DepositType" not in rows[0]:
+        assert list(rows[0]) == [key for key in HEADER if key != "DepositType"]
+        assert LEGACY.get(slug) == sha256(path.read_bytes()).hexdigest(), (
+            f"{slug}: new and revised phase registers require DepositType")
+    else:
+        assert list(rows[0]) == HEADER
     for row in rows:
         groups[row["SectionID"]].append(row)
     return groups
 
 
 def test_phase_template_and_registration():
+    assert HEADER.count("DepositType") == 1
+    assert HEADER[-3:] == ["SectionCompleteness", "DepositType", "Reference"]
     assert HEADER.count("SectionCompleteness") == 1
     assert HEADER[HEADER.index("ThicknessCompleteness") + 1] == "SectionCompleteness"
     paths = [DATA / c["phases_file"] for c in TABLES.values()]
@@ -54,6 +69,8 @@ def test_registered_sections(slug):
         for row in beds:
             assert row["SectionCompleteness"] == coverage, key
             evidence = row["EvidenceID"]
+            if "DepositType" in row:
+                assert row["DepositType"] in {"main_fall", "associated_fall", "combined", "unknown"}, evidence
             assert evidence.strip() and evidence not in seen, evidence
             seen.add(evidence)
             assert row["ThicknessCompleteness"] == QUALIFIERS[row["Kind"]], evidence

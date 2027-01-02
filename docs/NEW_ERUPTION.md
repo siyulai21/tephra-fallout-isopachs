@@ -13,6 +13,24 @@ In [published SPS](methods/section-evidence.md), `undifferentiated` describes at
 - `PhaseAttribution`: One of `certain`, `ambiguous`, `unknown`.
 - `ThicknessCompleteness` describes the individual bed or package. Use `complete`, `minimum`, `upper_limit` or `range`.
 - `SectionCompleteness` follows `ThicknessCompleteness` in the CSV. Repeat the same value (`complete` or `partial`) on every row of a physical `SectionID` within that eruption.
+- `DepositType` describes the deposit represented by this reading. Put it between `SectionCompleteness` and `Reference`.
+
+### Deposit type
+
+Use one value per `EvidenceID`, including for limits and intervals. Classify the **bed or package actually measured**. Geological evidence for other deposits produced during the same eruptive phase cannot establish what this measurement includes.
+
+| Value | What the thickness covers |
+|---|---|
+| `main_fall` | The main pumice, scoria or equivalent primary fallout bed or beds. |
+| `associated_fall` | Associated co-Plinian or co-ignimbrite fallout, including an inseparable mixture of those two. |
+| `combined` | One thickness demonstrably spanning both the main and associated fallout. |
+| `unknown` | The evidence leaves the deposit type unresolved. Use this explicitly for an undivided bed of uncertain origin. |
+
+For example, a Millennium P1 or P2 measurement confined to the main pumice fall is `main_fall` even if the same phase generated ignimbrite. A separately identified co-ignimbrite ash bed is `associated_fall`. Two resolved beds retain their own rows and types. If a source reports only their joint thickness, use one `combined` row. An intact distal core with uncertain contributions can be `complete` and `unknown`.
+
+Cite the field description or correlation in `Reference` or the linked case audit. Grain size, distance, a phase name or a model residual alone cannot establish deposit type. Preserve `Phases`, `PhaseAttribution`, scope, bounds and section coverage independently. Exclude flow deposits. This field adds no thickness, creates no model component and does not establish that two beds share a dispersal pattern.
+
+Use the [phase template](../templates/phases.csv) for every new or revised register. Pre-transition files remain readable until backfilled. For a backfill, check every row against its sources, update any source reconstruction and hashes, then follow the normal publication and verification steps. Never split an observation just to assign a type.
 
 ### Section completeness
 

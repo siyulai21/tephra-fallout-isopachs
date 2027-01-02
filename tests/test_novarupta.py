@@ -68,7 +68,10 @@ def test_historical_reports_stay_out_of_thickness_inputs():
 
 def test_phase_register_distinguishes_sections_components_and_wholes():
     table = nova.read_csv(nova.PHASES)
-    assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
+    columns = (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
+    if "DepositType" not in table[0]:  # Legacy bytes checked in test_phases_schema.
+        columns.remove("DepositType")
+    assert list(table[0]) == columns
     rows = {r["EvidenceID"]: r for r in table}
     current = next(r for r in datasets() if r["slug"] == "novarupta-1912")
     receipt = json.loads((nova.ROOT / "data" / current["audit"]).read_text())
