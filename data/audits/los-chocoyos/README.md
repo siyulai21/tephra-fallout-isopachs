@@ -4,6 +4,23 @@
 
 The Guatemalan field survey resolves the opening **H Plinian fall**. Across both oceans and Lake Petén Itzá the correlated **LCY** bed can also include ash lofted from pyroclastic currents and fallout from renewed high columns. The distal glass ties the bed to the eruption without resolving how much came from each stage. Treat the mapped H volume as one component. The large unassigned volume cannot be identified with a single late phase.
 
+## Which bed each reading represents
+
+The [register](../../inputs/los-chocoyos-phases.csv) has **26 `main_fall` and 76 `unknown`** readings. No single thickness demonstrably isolates associated ash or spans both types of fallout. The whole-section totals below retain their existing bounds.
+
+* **H01–H26** measure the opening pumice fall. Rose et al. (1987), p. 62 and Fig. 4a, distinguish the doubly graded bed from the overlying current deposits. Its sandy base and finer top belong to the same bed. All 26 [field labels](stations.csv) agree after multiplying metres by 100, including ten minima. Even the 16 measured beds leave the section partial.
+* **G17-37a and the three CP10 holes** record LCY fallout. [Cisneros de León et al. (2025)](https://doi.org/10.1029/2024GC011953), §§2.2, 3 and Fig. 2c, put the 15 cm road exposure below younger ashes but give no tie to the base of H or to a particular ash cloud. [Kutterolf et al. (2016)](https://doi.org/10.1016/j.quascirev.2016.08.023), §3.4 and Table 1, identify CP10 by glass chemistry and shard form. The three contact differences of 9, 8 and 1 cm each measure an undivided bed.
+* The **72 marine readings** lack a unique link to a fallout mechanism. [Drexler et al. (1980)](https://doi.org/10.1016/0033-5894%2880%2990061-7), p. 343, explain why high-K glass can accompany both H and ash elutriated from flows. Rose et al., p. 62, offer tentative regional interpretations of Y8 and D. Neither identifies both contributions in a measured interval. The 49 D6 readings, five additional Lamont beds and V19 pair retain that ambiguity. Even the primary grading at TR163-10 and TR163-7 ([Ledbetter and Sparks, 1979](https://doi.org/10.1130/0091-7613%281979%297%3C240%3ADOLEED%3E2.0.CO%3B2), pp. 243–244) and V19-30 glass match (Innes et al., Fig. 2) leave the fallout mechanism open. The [25 split logs](split-positions.csv) constrain preservation. The dispersed V19-29 horizon still gives only a conditional ceiling.
+* The remaining marine readings comprise **seven C21 cores, four K11 map points and five drill sites**. Kutterolf et al. (2008), §26 and Table 1, and the 2016 Fig. 11 correlate or plot LCY as one marker. C10 at 487, Y8 at 619 and U1319A, and E at 844B and 1241A likewise identify the eruption. At 619 the two remnants separated by mud do not establish two eruptive stages. Direct review of [Schindlbeck et al. (2016)](https://doi.org/10.1002/2016GC006503), §4.4 and Table 2, confirms the E windows below. At 1039A the same 121–130 cm sample interval yields 77.52 wt% SiO₂ under E and 57.66 under C2. Neither analysis fixes the fraction of the black bed attributable to LCY.
+
+### Occurrences checked against the logs
+
+* Cisneros de León et al. (2021), pp. 170–173, Fig. 2 and Table 1, report G17-26 and G17-4 as dated fallout samples without individual thicknesses. G17-23 is ignimbrite. No site thickness accompanies the late lapilli west of the caldera.
+* Kutterolf et al. (2008), Table 1, list 496-5-3 for C21. The [Leg 67 correlation](https://www.deepseadrilling.org/67/volume/dsdp67_16.pdf), Fig. 1 and Table 2, instead tentatively identifies **496-5-4**, 134–146 cm. The [core log](https://www.deepseadrilling.org/67/volume/dsdp67_04.pdf#page=16), p. 158, places a void directly above the section 4 ash. The conflicting sections and the separate core 6 assignment below preclude a secure thickness. At [568-5-7](https://www.deepseadrilling.org/84/volume/dsdp84_05.pdf#page=24), p. 190, the upper edge also meets a void.
+* [U1320A Fig. F6](https://iodp.tamu.edu/publications/exp308/104/104_f6.htm) resolves the stray U1319A in the Unit III text. The 65–78 cm close-up shows a disrupted lens in **U1320A-17X-6**. Its 13 cm field of view cannot bound the deposit.
+
+Searches for “pómez H caída Los Chocoyos Patzún”, “capa D ceniza Los Chocoyos Golfo de México”, “G17-37a”, “M66-230”, “Petén Itzá CP10”, “Worzel layer D” and “Y8 Rudder U1319A” yielded no additional located bed with a defensible thickness. OpenAlex and Crossref rate limits and DataCite timeouts curtailed the index searches. I checked the E and C10 samples in the original 2016 and 2018 tables. A section key for 496 and measured late-fall logs remain priorities.
+
 ## Where the cores were taken
 
 The [25 split logs](split-positions.csv) give shipboard positions in the page 1
@@ -50,13 +67,13 @@ provide no new division between H, co-ignimbrite ash and later fallout.
 | ODP | 2 | 0 | 844B and 1241A |
 | **Total** | **69** | **33** | **102 sections at 101 positions** |
 
-Each section contributes once. Only PI-1 has shared coordinates. It supplies two separate holes held together in validation. A complete section means that the local fall is represented, subject to the preservation assumptions below. The word “unknown” refers only to phase attribution. None of the maps depicts different complementary thicknesses at a proven common section. The repeated observations are cross-checks. No noncoincident sites are summed.
+Each section contributes once. Only PI-1 has shared coordinates. It supplies two separate holes held together in validation. A complete section means that the local fall is represented, subject to the preservation assumptions below. Phase attribution and deposit type are assessed independently. None of the maps depicts different complementary thicknesses at a proven common section. The repeated observations are cross-checks. No noncoincident sites are summed.
 
 ## Pacific drill cores · 31 December 2026
 
 Add **ODP-844B** and **ODP-1241A** to the 100 sections at `e6842e21`. The 102 sections now give 64 measurements, 33 minima, four ranges and one upper limit. Both additions record undivided distal fallout. The phase register SHA-256 is `3695a56b731014f8398845579c0629a1817eabb718e4a256499a3dc48e1cc093`. [Receipts](lamont-provenance.json) preserve the prior and current input hashes and the shipboard sources.
 
-For the eruption ties I used the [paper desk’s report on #506](https://github.com/siyulai21/tephra-fallout-isopachs/issues/506) of [Schindlbeck et al. (2016), Part 1, §4.4 and Table 2](https://doi.org/10.1002/2016GC006503). They assign E to LCY. The sample windows and estimated ages below come from that report. Neither window length nor assigned age measures a deposit. I checked the drilling chapters, hole registers, descriptions and photographs independently. The photographs check recovery and disturbance. All thicknesses come from written intervals.
+[Schindlbeck et al. (2016), Part 1, §4.4 and Table 2](https://doi.org/10.1002/2016GC006503) assign E to LCY. I checked the nine E sample intervals and their estimated ages directly against Table 2. The drilling chapters, registers, descriptions and photographs constrain recovery and disturbance. The bed widths come from written contacts.
 
 ### Guatemala Basin
 
@@ -260,7 +277,7 @@ M66-230 shows pods and lacks a secure isolated thickness for C21. Its 269–273 
 
 ### Drilling records
 
-I checked the site reports when the consolidated hole list was inaccessible. For the Pacific, [Schindlbeck et al. (2018)](https://doi.org/10.1029/2018GC007832), §3 and Table 3, provide C10 correlations. Rotary disruption can move ash across section boundaries. A sampled depth range alone does not determine local bed thickness.
+[Schindlbeck et al. (2018)](https://doi.org/10.1029/2018GC007832), §4.2.2.1, p. 4156, identify C10 at eight sites. I checked all 13 C10 entries in Table 3, p. 4151, in the [NTU copy](https://hdl.handle.net/10356/82974). Its PDF matches the [recorded hash](lamont-provenance.json). Three entries are explicitly reworked. The authors sampled disturbed horizons at multiple depths to identify a single layer (§4.1). Table 3 reports sample intervals. Only the independent log at 487 ties a C10 interval to a secure bed width in this set.
 
 * [DSDP 487](https://www.deepseadrilling.org/66/volume/dsdp66_03.pdf), 15°51.21′ N, 99°10.52′ W. The core 3 log on p. 42 gives a discrete **11 cm** ash in section 4 coinciding with the 40–51 cm C10 sample. Take that intact unit. The 145–147 cm section 3 sample does not establish a tie to the higher 8 cm unit. I tested 8 as a replacement.
 * [DSDP 619](https://www.deepseadrilling.org/96/volume/dsdp96_16.pdf), Pigmy Basin, 27°11.61′ N, 91°24.54′ W. The lithology description identifies Y8 at 141.35–141.37 and 141.38–141.41 m. Count 2 + 3 = **5 cm minimum** in the same core, excluding intervening mud. [Ledbetter (1986)](https://doi.org/10.2973/dsdp.proc.96.139.1986), pp. 685–686, documents bioturbation and dispersion. The 16,CC sample at 2–6 cm gives a 4 cm alternative. It adds no independent thickness.

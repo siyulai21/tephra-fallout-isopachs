@@ -10,7 +10,7 @@ No shared first reading is open here. If authorized, check `results/research/REA
 
 ## Handover on 2 January 2027 UTC · Expansion
 
-[Kagoshima and the 1912 ice record](../../data/audits/takarabe-icefields.md). The Sankakuyama II–IV walls shift Kikai’s whole estimate by about 11 km³. Check independent Tanegashima airport logs for current admixture and tighter positions before interpreting that shift. P15 returns just one measured block prediction. Look for clean P15 and P17 contacts in nearby cuts. [Earlier sensitivity tests](../../data/audits/fuseno-flathead.md).
+[Moses Lake and Upper Cold Lake](../../data/audits/moses-lake-deposits.md) begins the [deposit type backfill](https://github.com/siyulai21/tephra-fallout-isopachs/issues/559#issuecomment-8304120166). Six registers reviewed, 118 remain. Check the next group by bed, retaining uncertainty where a time interval or core marker cannot identify the cloud. Mount St. Helens’ joint estimate responds to including core M even with a much weaker minimum. Seek independent profiles at Parker Horn and an undisturbed contact at Upper Cold Lake. [Prior field leads](../../data/audits/takarabe-icefields.md) include the Tanegashima airport logs.
 
 ## Handover on 2 January 2027 UTC · Discovery
 
