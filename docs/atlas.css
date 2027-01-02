@@ -172,10 +172,10 @@ summary { cursor: pointer; font-weight: 640; }
 #base { right: 58px; top: 14px; border: 0; width: auto; margin: 0; }
 #drawer { display: none; }
 #key { max-width: 212px; max-height: 48%; overflow: auto; }
-#key > div:first-of-type, #shapes > span { display: flex; align-items: center; gap: 6px; }
+#key > div:first-of-type, :is(#shapes, #uses) > span { display: flex; align-items: center; gap: 6px; }
 #key > div:first-of-type { margin-top: 8px; }
-#shapes { display: grid; grid-template-columns: auto auto; gap: 5px; margin: 6px 0 10px; font-size: 12px; }
-#shapes svg { display: block; color: #76b4b2; }
+:is(#shapes, #uses) { display: grid; grid-template-columns: auto auto; gap: 5px; margin: 6px 0 10px; font-size: 12px; }
+:is(#shapes, #uses) svg { display: block; color: #76b4b2; }
 .station svg { display: block; margin: auto; width: 8px; height: 8px; filter: drop-shadow(0 0 1px white); }
 #thickness-bands { font-size: 12px; }
 .hover-tip { white-space: normal; width: max-content; max-width: min(260px, 63vw); }
