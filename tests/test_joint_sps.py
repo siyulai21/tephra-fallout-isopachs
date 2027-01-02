@@ -163,6 +163,18 @@ def test_real_partitions_no_double_count_or_spatial_leakage():
     for slug in ("ilopango-tbj", "shikotsu-1"):
         table = case(slug)
         alternatives = [set(templates.packages(table, **cfg)) for cfg in scenarios(slug).values()]
+        if slug == "shikotsu-1":
+            # A11–13 now constrain the broader package. Only seven basal rows
+            # remain, below the eight positions required for their own map.
+            assert alternatives == [{"Spfa1_package"}, set()]
+            assert sum(r.phases == "basal_fall" for r in table.readings) == 7
+            # Replay the previous attribution to exercise both alternatives.
+            earlier = table.select(np.array([r.section != "A9" for r in table.readings]))
+            earlier = replace(earlier, readings=tuple(
+                replace(r, phases="basal_fall", section_completeness="partial")
+                if r.section in {"A11", "A12", "A13"} else r for r in earlier.readings))
+            alternatives = [set(templates.packages(earlier, **cfg)) for cfg in scenarios(slug).values()]
+            assert alternatives == [{"Spfa1_package"}, {"basal_fall"}]
         assert all(alternatives) and not alternatives[0] & alternatives[1]
         for _, ix in folds(table):
             train, test = table.select(~ix), table.select(ix)
@@ -331,22 +343,28 @@ def test_geometry_uses_intact_limits_and_ranges_without_inventing_zeroes():
     np.testing.assert_allclose(np.exp(obs.log_value), [5., 5., 2., 8., 4.])
 
 
-def test_intact_pressure_changes_reach_but_not_named_shapes_or_the_seed_set():
+@pytest.mark.parametrize("montana, status", [(False, "retained"), (True, "updated")])
+def test_intact_pressure_changes_reach_but_not_named_shapes_or_the_seed_set(montana, status):
     from src.empirical_isopach.joint_sps import section_geometry as geo
 
     t = case("mazama")
+    if not montana:
+        t = t.select(np.array([r.section not in {"BBS2021", "SP2006-FLAT"} for r in t.readings]))
     args = templates.prepare(t, resolution=(161, 240), **scenarios("mazama")["split"])
     sections, mesh, _, named, _ = args
     fixed = tuple(c.segmented() for c in named)
     initial = fit.calibrate(t, sections, fixed)
     seeds = templates.excess_support(t, sections, fixed, initial)
     original = mesh.one(templates.EXCESS, seeds).segmented()
-    # In the shared fit all intact sections are evaluated. The second
-    # proposal can now lose on cost after borrowing whole-section shape.
+    # The two Montana sections change the sign of the gain after sharing.
     _, result = fit.assemble(t, *args)
     assert 0. < result.sharing["applied"] <= 1.
     assert result.prior_km3 == pytest.approx(args[2].segmented().volume())
-    assert result.reach["status"] == "retained" and result.reach["gain"] < 0.
+    assert result.reach["status"] == status
+    if montana:
+        assert result.reach["gain"] > 0.
+    else:
+        assert result.reach["gain"] < 0.
     # Isolate the intact-section step on the original unshared seed too.
     parts = fixed + (original,)
     offsets = fit.calibrate(t, sections, parts, result.prior_km3)
