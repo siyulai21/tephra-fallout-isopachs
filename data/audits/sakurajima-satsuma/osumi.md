@@ -1,6 +1,8 @@
 # Satsuma ash in the Kagoshima excavations
 
-[Fuseno and Ichinohara](../kikai-akahoya/fuseno.md) bring the register to 388 readings in 307 sections (255 complete and 52 partial) with 305 survey positions. The four local bands in Nitao cut ③ sum to 50–85 cm. Retain the open top at 御仮屋跡 as a minimum.
+[Tanegashima and Kagoshima excavations](../kikai-akahoya/takarabe.md) add five intervals, four minima and three conditional ceilings across 12 independent walls. The register now has 400 readings at 319 sections with 317 survey positions. Nine other localities stay in the occurrence archive.
+
+[Fuseno and Ichinohara](../kikai-akahoya/fuseno.md) brought the register to 388 readings in 307 sections (255 complete and 52 partial) with 305 survey positions. The four local bands in Nitao cut ③ sum to 50–85 cm. Retain the open top at 御仮屋跡 as a minimum.
 
 [Maeyama and the southern excavations](../kikai-akahoya/maeyama.md) brought the register to 378 readings in 300 sections (249 complete and 51 partial) and the survey to 298 positions. Count the six Maeyama beds once at 69 cm. At Dōzono A, within-site variability and common survey registration limit the independence of the three VI widths. At Uomigahara the C4 trench stops in VIII, so 32 cm is a lower bound.
 

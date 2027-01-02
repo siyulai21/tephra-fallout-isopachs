@@ -270,7 +270,7 @@ def test_serialization_requires_a_binary_section_decision():
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
     # Kawai adds 10/22/23 direct beds after the KS-13 match. Tatsumi
     # leaves the undivided pool and 12 complete markers enter it.
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (213, 40, 41), 385, 136, 362),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (213, 40, 41), 391, 142, 368),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 46, 2), 65, 6, 65),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):

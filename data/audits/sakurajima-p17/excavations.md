@@ -2,7 +2,35 @@
 
 [Changed records](../../sources/sakurajima-p17/excavations.csv) · [Survey](../../inputs/sakurajima-p17-reported.csv) · [Phase register](../../inputs/sakurajima-p17-phases.csv) · [Source hashes and counts](excavations-provenance.json) · [Original station audit](README.md)
 
-The survey now has **51 sections** and **53 phase rows**. The [Sōo wall audit](../soo-deep-walls.md) adds 15 conditional ceilings from four excavations. See the [sensitivity and holdout checks](../soo-deep-checks.md).
+The current inventory has **59 sections** and **61 phase rows**. Eight new conditional limits cover the full local fall. No new section separates eruptive phases. The preceding 51 sections include 15 conditional ceilings from the [Sōo wall audit](../soo-deep-walls.md) with [sensitivity and holdout checks](../soo-deep-checks.md).
+
+## Takarabe and Ōsumi · 2 January 2027
+
+I checked the Kagoshima Prefectural Archaeological Center reports by locality, 高峠6, P17, P-17, 赤褐色パミス, 軽石, XVI層 and 土層断面. The [archive](archive-sites.json) retains two new occurrences without bounds. I found no numerical fall thickness table for these five excavations. The measured walls support the conditional [host limits](#what-the-limits-mean) below. Both bounding contacts survive with neighbouring soils at these cuts. The contacts enclose mixed soil. They supply no independent scoria, ash, pumice or lithic thickness. Omit a whole excavation if its local retention or key fails. For sensitivity omit the additions together, omit individual excavations, retain just D12, trench 3 and trench 8 among the new walls, and double all eight limits to test weaker retention.
+
+* [Report 71 (2004), pp. 14–18](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0071.pdf#page=35) places scattered red-brown P17 pumice in Kuyōoka hard soil XVI. XV separates it from P15 in XIV. Read one vertical per continuous deep wall, below the root damage. Fig. 6 and most strips of Figs. 7–8 stop too high. The two strips in Fig. 9 continue the same traverse. Use E15 once.
+* [Page 5](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0071.pdf#page=26) lists Sz-Tk6 for all three sites, though the stated count of six conflicts with nine named markers. [Odoriba, pp. 146–148](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0071.pdf#page=174) has red pumice near both ends of XIV. Neither the P17 assignment within XIV nor confinement to it is secure. XVI here is possible secondary Shirasu. [Takashino, pp. 252–253](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0071.pdf#page=287) identifies scattered red P17 in XVI near J14. Its standard column has no scale and the measured walls are shallow. The F/G15–16 trial trench reached XVIII (p. 248) without a separate XVI width.
+* [Report 153-1 (2010), p. 27](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0153-1.pdf#page=44) assigns **lower XV as well as XVI** to P17 in the shared Jōzuka and Inamura key. Upper XV contains P15. Use all of XV for each separate ceiling because the boundary is unmeasured. Never add the two limits. [Jōzuka Fig. 24](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0153-1.pdf#page=69) shows trench 3 below B15–16, away from overturned ground. The XVI top at x=1121 lies inside the selected interval. Fig. 25 stops too high. In [Fig. 26, wall 10](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0153-1.pdf#page=71), trace XV from the left under XIV into the deeper step at F/G12. The upper contact continues over the step. The XVI label is in the next band, starting at x=1147 above XVII. Exclude displaced soil blocks in [153-2 PDF 107 and 275](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0153-2.pdf#page=275). No additional P17 thickness emerged in 153-3 or from [153-5, plate 3](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0153-5.pdf#page=6), which labels XVI.
+* [Inamura, 153-4 pp. 1–3](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0153-4.pdf#page=4) reports levelling and variable survival. Read below the shallower disrupted ash in 8 north and 10 and 11 east. The tops of XVI are y=883, 458 and 844. Trench 8 west at x=320 gives y=1163–1202, a 44 cm check on the same trench. Trenches 7 and 12 end too high. The phytolith study (PDF 26) stops at Jōzuka XIV.
+
+### Wall readings
+
+Render whole PDF pages with PyMuPDF in grey. For 71 set rotation zero, scale the long side to 2376 pixels and turn clockwise. For 153-1 use the original orientation at 1470 × 2080, for 153-4 at 1080 × 1528. Count right and down from zero. Use y contacts except at Jōzuka, where depth increases with x. Round ink centres to pixels, allowing five pixels on the difference as in the [Bunmei wall audit](../sakurajima-bunmei/kiriki.md). Subtract three pixels from each scale bar span to get L. Round up (base − top + 5) × S / L cm.
+
+| P17 suffix | Report · PDF · Fig. | Line | Top–base px | S cm / L px | Ceiling cm |
+|---|---|---|---|---|---|
+| KYOD12 | 71 · 36 · 7 | x=705 | 1225–1238 | 500 / 472 | 20 |
+| KYOD17 | 71 · 37 · 8 | x=1930 | 1072–1089 | 500 / 472 | 24 |
+| KYOE15 | 71 · 38 · 9 | x=1280 | 1141–1154 | 500 / 472 | 20 |
+| JZK3 | 153-1 · 69 · 24 | y=1080 | 1108–1142 | 500 / 347 | 57 |
+| JZKFG12 | 153-1 · 71 · 26 | y=1301 | 1131–1157 | 500 / 347 | 45 |
+| INA08 | 153-4 · 5 · 2 | x=380 | 864–902 | 200 / 202 | 43 |
+| INA10 | 153-4 · 6 · 3 | x=690 | 443–477 | 200 / 168 | 47 |
+| INA11 | 153-4 · 6 · 3 | x=454 | 828–870 | 200 / 168 | 56 |
+
+Use the [report 71 grid proxies](../sakurajima-bunmei/kiriki.md) based on PDF 17, 166 and 276, assuming Tokyo datum. E15 is one step (+6.69131 m east, +7.43145 m north) from D15. Allow at least 150 m shared uncertainty or about 450 m if the datum is wrong. [Report 153-1 PDF 11](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0153-1.pdf#page=11) gives Jōzuka 63-2 and Inamura 63-63. Assume modern coordinates. Use the first for B15–16. Place F/G12 at grid (12, 6.5), relative to (15.5, 2) for trench 3, using the Figs. 24 and 26 insets and the same 10 m steps as Inamura. Anchor D30 approximately at the second (130.960278° E, 31.610000° N). In 153-4 Fig. 1 take G28, B34 and C32 for 8, 10 and 11. Each number step moves 7.071 m east and south, each letter step 7.071 m west and south. Use 94,900 and 110,900 m per degree east and north. Treat cuts as dependent within each excavation. Absolute grid accuracy is untested.
+
+The closest earlier quantitative sites to D12 and Jōzuka are Mimitori (1.71 km) and station 72 (2.18 km), respectively. The nearest prior record to Odoriba is [Takarabe Jōgao](../kikai-akahoya/nakatsuno.md#takarabe-jōgao), about 260 m north-northwest and named separately on report 71 p. 5. In [report 90, Figs. 5–9](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0090.pdf#page=20), XVI pinches out over Shirasu at E14 and the slope exposure lacks a clear lower neighbour. Keep P17-TJ as an occurrence. The regional text screen also recovered [report 75-1 PDF 7 and 32](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0075-1.pdf#page=32). Kiriki and Mimitori share the report title. The cultural horizon in lower XVI supplies no additional P17 width beyond the existing records P17-26 and P17-27. Reopen if trench-specific correlations or independent bed widths emerge.
 
 ### Earlier inventory at 0858c0e55
 
