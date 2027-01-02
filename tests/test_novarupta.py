@@ -78,7 +78,7 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     assert len({(r["Lon"], r["Lat"]) for r in table}) == len(sections) - 2
     principal = by_id("principal")
     assert principal.keys() <= sections
-    assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
+    assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9", "S59", "S60"}
     assert rows["S82"]["Phases"] == "F+G+H|ALL" and rows["S82"]["PhaseAttribution"] == "ambiguous"
     tentative = rows["S1-FG"]
     assert (tentative["Phases"], tentative["Thickness"], tentative["PhaseAttribution"]) == (
@@ -102,6 +102,7 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
         "phase_subset", "unknown", "partial")
     assert (gorge["Lon"], gorge["Lat"]) == ("-155.1079881", "58.2653898")
     partial = rows["PP67-undifferentiated"]
+    assert (partial["Phases"], partial["PhaseAttribution"]) == ("C+D+E+F+G|C+D+E+F+G+H", "ambiguous")
     assert partial["Thickness"] == "50" and partial["SequenceScope"] == "phase_subset"
     assert rows["656K2"]["Limit_cm"] == "1" and rows["S58"]["Upper_cm"] == "13.5"
     for r in table:
@@ -197,6 +198,16 @@ def test_phase_contacts_close_within_each_exposure():
             assert cm == pytest.approx(float(totals[column] or 0), abs=.003)
     for key, total in (("PP25", 244), ("PP45", 96)):
         assert sum(float(r["Thickness"]) for r in parts if r["SectionID"] == key) == total
+
+
+def test_falling_mountain_fall_only_subtotals():
+    rows = nova.read_csv(nova.PHASES)
+    for key, cm in (("95-4", 967), ("97-11", 690), ("95-5", 768)):
+        beds = [r for r in rows if r["SectionID"] == key]
+        assert len(beds) == 4 and {r["SectionCompleteness"] for r in beds} == {"partial"}
+        assert len({(r["Lon"], r["Lat"]) for r in beds}) == 1
+        assert sum(int(r["Thickness"]) for r in beds) == cm
+        assert [r["Phases"] for r in beds].count("F") == 1
 
 
 def test_houghton_photo_scales_and_station_bearings():

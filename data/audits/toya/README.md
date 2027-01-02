@@ -1,5 +1,31 @@
 # Tōya ash field audit
 
+## Monbetsu and the Tanabu Plain · 2 January 2027 UTC
+
+The [register](../../inputs/toya-phases.csv) has **165 sections**, 151 complete and 14 partial. [Receipts and preceding hashes](iwanai-provenance.json) · [Prior register](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6e3cb6e42ec931d7383bc021ef08095f25052164/data/inputs/toya-phases.csv)
+
+**Y95-M.** [Ono & Hirakawa (1974), pp. 38–39, Fig. 2](https://www.jstage.jst.go.jp/article/jaqua1957/13/2/13_2_35/_pdf/-char/ja#page=4) print **25 cm ±** for the fine, pale HP IV between 30–40 cm of weathered ash below and 40 cm above. The patchy designation belongs to HP III farther up. The type section is the **cross** Loc. 2 on the Monbetsu right bank. Number 2 without the Loc. prefix on the same map is Aiboshima. Retain the [existing M crosswalk](tokachi-loam.md) and [proxy OH74-L2](../shikotsu-1/ono.csv). The printed approximate field value takes precedence over the later diagram. The earlier [9–20 cm reading](tokachi-loam.csv) and roughly 14 cm in the detail remain evidence of possible lateral variation, different contact choices or redrawing. The authors give no numerical uncertainty for “±”. Compare reinstating the range and omitting this section. Preserve a single complete bed conditional on retention. Deformation of younger loam and Spfa1 does not establish truncation here.
+
+**K05-T04, K05-T06 and K05-T08.** [Kuwabara (2005), pp. 132, 134, 136–139, Figs. 2, 6–7, Table 1](https://www.jstage.jst.go.jp/article/jaqua1957/44/3/44_3_131/_pdf/-char/ja#page=6) describes the local marker as **about 5–10 cm** of vitric ash with pumice-type glass of index 1.493–1.497. The basal 2 mm is maximum pumice size. Use the shared approximate range conditionally at the three separately logged bands. Treat them as dependent for sensitivity and omit together. The identical graphical widths exaggerate thin horizons and supply no independent measurements.
+
+* **4**, Kanayagawa, Mutsu. The short black bar is within loam on the Kabayama terrace. The 3.5 m beneath is intervening loam. The bar stops within the column. This could represent a local lens. Retain the visible bed assuming neither erosion nor concentration.
+* **6**, Tonamigaoka surface, Mutsu. Both margins lie within loam above rooted sand. About 0.3 m below the bed is loam.
+* **8**, Ishimochinaya, Higashidōri. The ash lies at the foot of the thin loam cover on the Mitukegawa terrace. The text places less than 0.3 m loam below it. Fig. 7 repeats 8 along the sea cliff. The separate T027 at No-ushi lies about 4.9 km east near another river and reports 20 cm.
+
+Infer local completeness from the enclosed ash or overlying soil and underlying loam at each cut. None gives a specific phase. The pumice in the lower part does not isolate the fine basal Tpfa. Figs. 6 and 7 supply no additional labelled Tōya width for 1, 2, the type sections 3, 5 and 7 or the two cliff insets.
+
+### Replaying the positions
+
+Use the publisher's numbered plates. No reproduction licence was established. Render PDF pages 2 and 6 with Poppler `pdftoppm -singlefile -f PAGE -scale-to SIZE -gray -png` at 1050 and 1150 px long edge respectively. For detail take ±35 px about the map circles (130,375), (234,364), (386,230) in order, and ±30 px horizontally, ±55 px vertically at the three bars (332,194), (410,214), (490,229). All coordinates count right and down from the upper left.
+
+On the [GSI standard map](https://maps.gsi.go.jp/#12/41.30463/141.23268/), join 256 px tiles x3653–3656, y1530–1532 at zoom 12. Use X = 1.33x + 179 and Y = 1.33y − 204 from the 3 km bar (79 px) and coastal alignment. Round to nearby land pixels (352,295), (490,280), (693,103) respectively. Approximate checks at the Deto, No-ushi and Tanabu mouths (186,175), (490,202), (132,440) project to (426,29), (831,65), (355,381) against about (425,12), (845,50), (319,374). Shoreline simplification and port works affect this comparison. Invert Web Mercator at tile coordinates (3653 + X/256, 1530 + Y/256). Allow 2 km for each terrace proxy. The Kanaya district point at 141.198059° E, 41.296227° N is within 1.2 km of 4. GSI name searches for 石持納屋 and 斗南丘 returned only municipalities. Use the labelled coast and terrace on the mosaic.
+
+### Other logs
+
+CiNii Research searches included 下北半島 テフラ, 上北平野 テフラ 段丘, 洞爺火山灰, 十勝 HP-IV and Toya tephra core. [Chuenpee et al. (2017), pp. 52–53, Figs. 1–2](https://www.jstage.jst.go.jp/article/jaqua/56/2/56_51/_pdf#page=3) show a discontinuous Tōya symbol above OrP and below To-CP at Kacchi, Matsu’ura et al. (2014) locality 4. Near the west shore of Lake Ogawara this may repeat T030. The apparent 11 cm (11 px against 207 px for 2 m at 1850 px page height) agrees with the 10 cm reading. Seek a precise field tie before adding it. No Tōya symbol appears at Shichihyaku. [Kudo (2018), pp. 32–36](https://www.gsj.jp/data/bulletin/69_01_02.pdf) confirms the four Towada logs and 8 cm mixed top at 4 without assigning a Tōya pulse. The [1992 Oga study](https://doi.org/10.4116/jaqua.31.21) revisits Anden and the Katanishi type area. [Tarukawa](bansei.md) and [Kōma-Shinden](ichinohe.md) still give no independent measurement. The Akita offshore search returned the known RC1408 study.
+
+Ono & Hirakawa Fig. 3 also labels HP IV at 1 (possible NH01-03 or -04 repeat), 3, 6 and 8. The western inland readings need verification against the local Kpfa correlation and a larger rendering of the contacts. Hold those separate from the type section. The nearby lettering in the sketches uses distinct numbering.
+
 ## Chūrui-Bansei excavation
 
 The [current occurrence inventory](archive-occurrences.json) retains the [earlier records](archive-sites.json) and adds H19-3.

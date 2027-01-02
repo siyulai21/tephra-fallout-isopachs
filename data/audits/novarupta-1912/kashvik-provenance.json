@@ -9,7 +9,7 @@
   "previous_audit": "audits/novarupta-1912/griggs-provenance.json",
   "previous_revision": "d9b2fd7a97667dd0424d68138be385a6cad6041d",
   "phase_register": "inputs/novarupta-1912-phases.csv",
-  "phase_sha256": "f8dd8acc8e41d772529c208a507ec7d17d09452e8e16ba7213c9b3572c138468",
+  "phase_sha256": "0213b9cb1b52dd014f984db422b56a77ea095228d6d2e7421301605b1ee9d264",
   "fitting_sha256": "dfb53aa92ca8fa9bbefdecb969b0068ec6cb0099b3acf38a045285eb84cf993e",
   "rows_fitted": 124,
   "reported_events": {
@@ -19,9 +19,9 @@
     "upper_limit": 2
   },
   "distinct_fitted_coordinates": 124,
-  "phase_rows": 271,
+  "phase_rows": 282,
   "section_counts": {
-    "partial": 60,
+    "partial": 62,
     "complete": 93
   },
   "prior_phase_sha256": "5b20afb55fa40fae6e670de2bdd1e43d30febf352c6f88ce270832aa344d3aef",
@@ -46,14 +46,17 @@
     "Martin (1913), p. 168, National Geographic 24, Internet Archive n189.jpg": "48f899ecdf2177f23036460dcf8b7296256c896e9d1de2c095ed7ae6e7b72ead",
     "Martin (1913), p. 174, National Geographic 24, Internet Archive n195.jpg": "126c0bebf7b4b61c94957c0d4014d8525cea01e6f85e6086b09dbb53c19464f2",
     "Martin (1913), p. 176, National Geographic 24, Internet Archive n197.jpg": "b364cdd420d3167d84b9432f12fbe75392863d1012148615ff2b648a5b576f02",
-    "Martin (1913), p. 180, National Geographic 24, Internet Archive n201.jpg": "6a477ebcc91fa90ab15e27f0a3a1dec4fec5efca719a303d71ba31611b318fb2"
+    "Martin (1913), p. 180, National Geographic 24, Internet Archive n201.jpg": "6a477ebcc91fa90ab15e27f0a3a1dec4fec5efca719a303d71ba31611b318fb2",
+    "Houghton et al. (2004), Fig. 8, s00445-003-0297-7flb8.gif": "3ac859f733b92069af31f41ed0fee264cc31edaa4186ac723f1cbb609d430b5c",
+    "Houghton et al. (2004), Fig. 9, caption HTML": "a3e48a8dd6d1694f585095761cbf0fe550ee7fa5a20c4d2c335921d402b22704",
+    "Fierstein and Hildreth (1992), public indexed article HTML": "e10c8af42dc5fbd8a50e55164e71efda34aa9bdcf5b47f90ecab7ea5f9ac5ba9"
   },
   "files": {
     "audits/novarupta-1912/griggs-provenance.json": "8c64bac368c39016d19d34e12f3dd23f707a546d613ce25c692b172d2b01912b",
     "audits/novarupta-1912/kashvik.csv": "ddacf4a27de0740ecf50d4bec3a90e266d5e0b602fdcdc771658e15eb2e7f611",
     "inputs/novarupta-1912-kashvik-reported.csv": "274026d78c0d29f881bf6b517a22cbc10a5f7e358e5217834d8d579587d9fa5c",
     "inputs/novarupta-1912-kashvik-fitting.csv": "dfb53aa92ca8fa9bbefdecb969b0068ec6cb0099b3acf38a045285eb84cf993e",
-    "inputs/novarupta-1912-phases.csv": "f8dd8acc8e41d772529c208a507ec7d17d09452e8e16ba7213c9b3572c138468",
+    "inputs/novarupta-1912-phases.csv": "0213b9cb1b52dd014f984db422b56a77ea095228d6d2e7421301605b1ee9d264",
     "audits/novarupta-1912/kashvik/checks-1.png": "e1ffb52adc6acf55d16e3fa5f05c19b0792feb000a967b1c3a22d53510c1adb7",
     "audits/novarupta-1912/kashvik/checks-2.png": "abe5184fba7532de4c123e906b66286e9274b68ae73cc1d8ecb833529fab68f2",
     "audits/novarupta-1912/kashvik/checks-3.png": "b6c529e83807d3bdbba1dee8bc41326b8fb3bd4376bf22ed89865cd4893c2862",
@@ -64,7 +67,10 @@
     "audits/novarupta-1912/road-soils.csv": "873c9499910da3113daa287b08a0450e2feeeaf1bb696257eaf2983e7b0519d4",
     "sources/novarupta-1912/relief.npz": "bcea85f39bdd3b5101d1454c9f897ad962fcef79edb79982e677fd519a112b44",
     "audits/novarupta-1912/martin.csv": "3e5fe569e79401179cdea08fc87c5083f0d0f348dca9ec3b79a65549062642f1",
-    "sources/novarupta-1912/occurrences.csv": "710341a8a62b82e7a941f8a4088a2c019f029c263e2f20b0d44406e7b5ebfbeb"
+    "sources/novarupta-1912/occurrences.csv": "710341a8a62b82e7a941f8a4088a2c019f029c263e2f20b0d44406e7b5ebfbeb",
+    "sources/novarupta-1912/falling-mountain.csv": "771b94572cbd56a530470a01022dd6b20551febacabcfebe0d8e61a1327affb3",
+    "sources/novarupta-1912/phase-review.csv": "f7ba9f538d39b747088c75f1a03bc9e3febd88f804d025c35cfe4ac978bd7791",
+    "audits/novarupta-1912/falling-mountain.svg": "926f081114078f22ff805ff04a357c419b89af5d923136f8c83106ad16b1b979"
   },
   "phase_review": "audits/novarupta-1912/KASHVIK.md",
   "glacier_review": {
@@ -80,11 +86,11 @@
   },
   "section_completeness": {
     "sections": {
-      "partial": 60,
+      "partial": 62,
       "complete": 93
     },
     "phase_rows": {
-      "partial": 137,
+      "partial": 148,
       "complete": 134
     }
   },
@@ -118,5 +124,42 @@
     "phase_sha256": "9ae81487ce646ff22ed614e51fed66f38ec644ec2e7f461d56f3cda5f09cb122",
     "reported_sha256": "9fda15dbb5b8282fb7099d13a07dca4ce0201635300bd7015e7e563f1b8fa27c",
     "fitting_sha256": "33b7c268b6c7756e39664b3984142a07808c1b0ab68907fccce5269ca1ed0744"
+  },
+  "before_falling_mountain": {
+    "revision": "6e3cb6e42ec931d7383bc021ef08095f25052164",
+    "phase_sha256": "f8dd8acc8e41d772529c208a507ec7d17d09452e8e16ba7213c9b3572c138468"
+  },
+  "falling_mountain": {
+    "accounts": "audits/novarupta-1912/NORTH-PACIFIC.md",
+    "plate": "PP1791 p. 79 Fig. 50, PDF 95",
+    "crop_pt": [
+      86,
+      72,
+      532,
+      730
+    ],
+    "dpi": 288,
+    "crop_sha256": "266402f6d62a6fa2f7f4fcc02660296579ec0b4c68e524a6cb7bff7d127d31ee",
+    "scale_y_px": [
+      1317,
+      1426,
+      1535
+    ],
+    "scale_m": [
+      0,
+      1,
+      2
+    ],
+    "existing_reading": "97-11-Fall3",
+    "new_phase_readings": 11,
+    "new_partial_sections": [
+      "95-4",
+      "95-5"
+    ],
+    "attribution_review": [
+      "S59",
+      "S60",
+      "PP67-undifferentiated"
+    ]
   }
 }

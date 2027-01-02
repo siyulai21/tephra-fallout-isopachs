@@ -2,7 +2,9 @@
 
 [The June 1912 *Camosun* voyage](CAMOSUN.md) provides evidence of renewed fallout after sweeping. An [illustrated route estimate](CAMOSUN.md#where-could-camosun-have-been) brackets possible positions. The [ship comparison](CAMOSUN.md#ship-observations-from-alaska-to-british-columbia) separates the *Dora* captain’s 4–6 inches from banked ash, the *Admiral Sampson* report and the shore records.
 
-**Current survey.** The [Washington and North Pacific review](NORTH-PACIFIC.md) adds two coastal constraints to the [108-site Katmai survey](KASHVIK.md). The survey now covers 110 locations. The [phase register](../../inputs/novarupta-1912-phases.csv) contains 255 readings at 138 sections. See the [offshore checks](NORTH-PACIFIC.md#marine-and-core-checks) before using the older marine leads below.
+**Current register.** The [Falling Mountain review](NORTH-PACIFIC.md#falling-mountain-and-three-phase-decisions) brings the phase register to 282 readings at 155 sections. The 124-position source survey includes the [Kodiak soil profiles](NORTH-PACIFIC.md#kodiak-engineering-profiles-and-sharatin-terrace) and [Martin’s seven depths](NORTH-PACIFIC.md#martins-1912-field-observations).
+
+**Coastal edition.** The [Washington and North Pacific review](NORTH-PACIFIC.md) adds two coastal constraints to the [108-site Katmai survey](KASHVIK.md). The survey now covers 110 locations. The [phase register](../../inputs/novarupta-1912-phases.csv) contains 255 readings at 138 sections. See the [offshore checks](NORTH-PACIFIC.md#marine-and-core-checks) before using the older marine leads below.
 
 **Earlier survey.** The [expedition sections](FENNER.md) add seven positions to the [Pike Lake survey](PIKE.md), bringing the reconstruction to 91 locations. The [phase register](../../inputs/novarupta-1912-phases.csv) has 235 readings at 118 sections. The original survey and subsequent extensions follow.
 

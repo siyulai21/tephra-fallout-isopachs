@@ -707,6 +707,7 @@ def build():
                 ("utoue", "54ace44767f1ae45f7cba44c45bf1378f611014d"),
                 ("nakatsuno", "69d90302a4a205a2841348cbec8792aaa290406c"),
                 ("ichiki", "089b76367bad07b7ac1077dc459d3c5aa90ce4ce"),
+                ("inarizako", "6e3cb6e42ec931d7383bc021ef08095f25052164"),
             ):
                 previous_receipt = sha256(json_bytes(current)).hexdigest()
                 if batch != "futagozuka":
@@ -716,11 +717,14 @@ def build():
                 extra = audit / f"{batch}.csv"
                 reports = audit / f"{batch}-sources.csv"
                 additions = read_csv(extra)
-                if batch in {"minamimizugasako", "kajikibori"}:
+                if batch in {"minamimizugasako", "kajikibori", "inarizako"}:
                     # Individual walls supersede each excavation's standard column.
                     prior = list(csv.DictReader(io.StringIO(register.decode())))
-                    key = "KA-MINB" if batch == "minamimizugasako" else "KA-KAJI"
+                    key = {"minamimizugasako": "KA-MINB", "kajikibori": "KA-KAJI",
+                           "inarizako": "KA-MAKIY"}[batch]
                     summary, = (r for r in prior if r["SectionID"] == key)
+                    if key == "KA-MAKIY" and (summary["Thickness"], summary["SectionCompleteness"]) != ("5", "partial"):
+                        raise ValueError("Check the Makiyama Vb summary")
                     if key == "KA-KAJI" and (summary["Thickness"], summary["SectionCompleteness"]) != ("10", "partial"):
                         raise ValueError("Check the Kajikibori VIb summary")
                     if key == "KA-MINB" and (summary["Lower_cm"], summary["Upper_cm"]) != ("20", "40"):
@@ -748,11 +752,11 @@ def build():
                                shibushi_audit_sha256=sha256((audit.parent / "shibushi-walls.md").read_bytes()).hexdigest(),
                                wall_audit="audits/soo-trenches.md",
                                wall_audit_sha256=sha256((audit.parent / "soo-trenches.md").read_bytes()).hexdigest())
-                if batch in {"kajikibori", "haramura", "utoue", "nakatsuno", "ichiki"}:
+                if batch in {"kajikibori", "haramura", "utoue", "nakatsuno", "ichiki", "inarizako"}:
                     account = audit.parent / "kajikibori.md" if batch == "kajikibori" else audit / f"{batch}.md"
                     current.update(accounts=str(account.relative_to(audit.parent.parent)),
                                    accounts_sha256=sha256(account.read_bytes()).hexdigest())
-                if batch in {"karimata", "utoue", "nakatsuno", "ichiki"}:
+                if batch in {"karimata", "utoue", "nakatsuno", "ichiki", "inarizako"}:
                     # Keep the occurrence-only localities outside the Unit A survey.
                     if "occurrence_ledger" in current:
                         current.setdefault("prior_occurrence_ledgers", {})[
