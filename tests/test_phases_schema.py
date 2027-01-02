@@ -178,6 +178,10 @@ def test_phase_constraints_trace_to_their_own_logs(slug):
     ("campanian-ignimbrite", "U1599A", "measurement", 12),
     ("mazama", "B2020-089", "lower_limit", 116 - 110),
     ("mazama", "B1991-KD", "lower_limit", 2.1),
+    ("mazama", "B2020-177", "upper_limit", 20),
+    ("mazama", "B2020-247", "measurement", 111 - 94),
+    ("aira-osumi", "AT-OTSUBOBATA", "measurement", 8),
+    ("aira-osumi", "AT-KOZONO", "measurement", 4),
 ])
 def test_distal_beds_keep_original_bounds(slug, site, kind, cm):
     bed, = sections(slug)[site]
@@ -494,6 +498,16 @@ def test_kyushu_excavations_share_grid_ties_across_eruptions():
             ash, = kika["KA-" + cell]
             pumice, = beds[key + cell]
             assert (ash["Lon"], ash["Lat"]) == (pumice["Lon"], pumice["Lat"])
+    for key, span in (("OTSUBOBATA", (3, 12)), ("KOZONO", (5, 14))):
+        ash, = kika["KA-" + key]
+        at, = aira["AT-" + key]
+        assert (ash["Lon"], ash["Lat"]) == (at["Lon"], at["Lat"])
+        assert endpoints(ash) == span
+        assert ash["SectionCompleteness"] == "partial"
+    for key, minimum in (("WASHIGASAKO", 15), ("KITAHARANAKA", 30)):
+        exposure, = aira["AT-" + key]
+        assert (exposure["Phases"], exposure["Kind"]) == ("AT1", "lower_limit")
+        assert float(exposure["Limit_cm"]) == minimum
     top, = kika["KA-FRHAYA"]
     base, = aira["AT-HAYA"]
     assert (base["Phases"], base["Kind"], base["Limit_cm"], base["SectionCompleteness"]) == (
@@ -1116,6 +1130,11 @@ def test_kikai_components_and_distal_markers():
     assert groups.keys().isdisjoint(r["id"] for r in occurrences)
     before = (groups.keys() - sites - {r["SectionID"] for r in pollen + kinki + karimata}
               - (revised - {"KA-1A-20"}) - added - walls - tenjindan - minb)
+    kanoya = read(DATA / "audits/kikai-akahoya/kanoya.csv")
+    assert {r["SectionID"] for r in kanoya} == {"KA-ABM", "KA-ICH2", "KA-OTSUBOBATA", "KA-KOZONO"}
+    for bed in kanoya:
+        assert groups[bed["SectionID"]] == [bed]
+        before.remove(bed["SectionID"])
     assert "KA-MIK2" not in original and len(before - original - stations - fuse.keys()) == 125
     for bed in read(DATA / "audits/kikai-akahoya/okinawa.csv"):
         key = bed["SectionID"]
@@ -1209,7 +1228,8 @@ def test_kikai_components_and_distal_markers():
                     "KA-TAG-F6", "KA-TAG-H16", "KA-TAG-G16", "KA-TAG-E8",
                     "KA-H14-Tf13", "KA-H14-Tf14", "KA-H14-Tf18", "JMA-V23", "JMA-V48",
                     "KA-NKW4", "KA-NKW5", "KA-KOK-K2", "KA-KSM3", "KA-NIH5", "KA-AYA33", "KA-NB3", "KA-MIK2",
-                    "KA-T82-06", "KA-Y86-N3"} or key in {r["SectionID"] for r in karimata})
+                    "KA-T82-06", "KA-Y86-N3", "KA-OTSUBOBATA", "KA-KOZONO", "KA-ICH2"}
+            or key in {r["SectionID"] for r in karimata})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
