@@ -69,6 +69,10 @@ SERIES = {
         "nisyros-lower-pumice",
         "nisyros-upper-pumice",
     ),
+    "Rungwe": (
+        "rungwe-pumice",
+        "isongole-pumice",
+    ),
     "Sakurajima": (
         "sakurajima-anei",
         "sakurajima-bunmei",
@@ -148,7 +152,6 @@ SINGLETONS = (
     "raluan-scoria",
     "reclus-r1",
     "reventador-2002",
-    "rungwe-pumice",
     "salak-orange-tuff",
     "santa-maria-1902",
     "shikotsu-1",

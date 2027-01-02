@@ -1,6 +1,6 @@
 # Field audits
 
-[Vent locations](vent-locations.md) · [Source decisions for 123 eruptions](vent-locations.csv)
+[Vent locations](vent-locations.md) · [Source decisions for 124 eruptions](vent-locations.csv)
 
 Large review plates open directly from their archived revisions. The [source release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) lists their original paths and SHA-256 hashes. For pixel checks, [restore the originals](../../scripts/README.md#regional-grids-and-historic-review-plates) before running an individual audit.
 
@@ -57,6 +57,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Hudson Ho | [Eleven sections](hudson-ho/README.md) · [Mallín Pollux and La Trapananda](hudson-ho/POLLUX.md) · [Composite lake profiles](hudson-ho/core-review.md) |
 | Hudson | [Glass correlations](hudson-1991/PHASES.md#glass-chemistry-and-the-two-august-falls) · [Río Ibáñez](hudson-1991/IBANEZ.md) · Phase II sections, Argentine transects, lake cores and settlement reports. [Field audit](hudson-1991/README.md) · [Both August falls](hudson-1991/PHASES.md) · [Aysén Fjord](hudson-1991/AYSEN.md) |
 | Ilopango TBJ | Field logs, phase totals and the reviewed Petapilla position. [Coordinate audit](Ilopango-TBJ/petapilla/README.md) · [Field logs](Ilopango-TBJ/field-logs/README.md) · [Earlier Unit G selection](Ilopango-TBJ/reaudit/README.md) |
+| Isongole Pumice | [Field and lake audit](isongole-pumice/README.md) · [Station readings](isongole-pumice/marks.csv) · [Sensitivity](isongole-pumice/sensitivity.csv) |
 | Katla | [1918 airfall](katla-1918/README.md). Ice transport, historical falls, buried profiles and the 2019 sampling study. |
 | Kelud, February 2014 | [Full airfall sequence](kelud-2014/README.md), [UGM field data](kelud-2014/field.csv), [station marks and columns](kelud-2014/marks.csv) and [dune sites](kelud-2014/dunes.csv). |
 | Kīlauea, May 1924 | [Halemaʻumaʻu ash and lapilli](kilauea-1924/README.md). [Profile classes, ring labels and four historical readings](kilauea-1924/field-marks.csv). |

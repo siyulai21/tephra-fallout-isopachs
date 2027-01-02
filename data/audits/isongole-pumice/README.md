@@ -1,0 +1,24 @@
+# Isongole Pumice · Rungwe, Tanzania
+
+[Case](../../../eruptions/isongole-pumice/README.md) · [Phase register](../../inputs/isongole-pumice-phases.csv) · [Station readings](marks.csv) · [Source hashes](provenance.json)
+
+The ~2 ka sub-Plinian eruption left a thick western deposit and a thinner northern band. Thirteen flank stars and a summit trench support **14 whole-deposit constraints**. The 11 reported thicknesses and three minima each occupy a distinct section. The south and the distal tail lack quantitative control.
+
+## What fell
+
+[Fontijn et al. (2010)](https://doi.org/10.1016/j.jvolgeores.2010.07.021), §5.3, Figs. 8c, 9c and 10 and Table 3, describe a cream, normally graded, phenocryst-poor trachytic lapilli fall. The massive lower fall contains up to 30% lithics, including obsidian chips consistent with opening through a dome. A sustained column dispersed that material toward WNW. Lithics decrease upwards. Repeated primary changes in grain size occupy the upper half to two thirds. The authors distinguish this variability from local avalanching of the entire bed. The [2012 synthesis](https://doi.org/10.1016/j.jafrearsci.2011.11.005), Fig. 7 and §3.2, repeats the logs and gives **0.25 km³ for the lower massive fall alone**. The prose in both papers resolves the volume units.
+
+Include opening, sustained and variable upper fallout once as ALL, cumulative_all. Fig. 9c gives total thicknesses and the logs corroborate this scale. Internal laminae have no common measured break across the network. Splitting every log at a constant fraction would invent phase data. There is no separately mappable package. The older Rungwe Pumice has similar chemistry but contains free haüyne. Two unnamed intervening falls at KF153 and overlying Ngumbulu and Aphyric deposits remain separate.
+
+Table 2 dates soil KF024D below the fall to 2080 ± 85 radiocarbon yr BP (1.77–2.23 ka cal BP). The authors use ~2 ka as an approximate maximum age. They reject the inconsistent underlying soil ages at KF155C and KF173E (10.54–11.74 and 4.82–5.63 ka cal BP) on stratigraphic grounds. The similar soil age at KF068B cannot by itself identify the overlying ash.
+
+## Reading decisions
+
+Fig. 9c, p. 101, supplies centimetre labels for 13 stars. Exclude dashed lines, their 25, 50, 100 and 200 cm labels and the vent symbol. The 11 unqualified readings are complete by survey context. The authors map total local deposits, mark incomplete exposures separately and illustrate bounded beds at seven of the 11 plus the inclined KF171 section. Coverage at the three anonymous unqualified stars is inferred. Individual contact descriptions are unavailable there. Use the two leading plus signs as minima by analogy with the open base at KF033. Test alternative preservation assumptions in the [fixed design](design.json).
+
+* **West, marks 1–4.** Fig. 8c shows the primary variations at KF173. KF171 has inclined internal boundaries and a drawn width near 185 cm. Use the direct 160 cm at 7.53 km, consistent with the authors’ account of over 150 cm at 7.5 km. Slope redistribution is possible. No particular measured thickness is identified as an avalanche accumulation. Test omission and the larger log span. KF155 reads 87 cm against an approximately 86 cm log.
+* **North, 5–9.** Separate KF153 and KF152Bis by their positions and 40 and 30 cm logs. The two intervening stars toward KF149 each read 46. At IP08 the dash crosses the first digit. Its descending right stem below the crossbar matches the 4 above. Test the initial reading of 36. The two stations are about 496 m apart.
+* **East, 10–13.** KF046's 27 cm repeats in both log panels. IP11 has +105, IP12 has 60. At KF033 the small +120 sits between large contour labels. The position, truncated log and supplement distinguish it from neighbouring KF036.
+* **Summit, 14.** Fig. 4 marks a 5 m trench through summit pumice on a dome. The field description on p. 105 reports the characteristic lithic transition within the exposure. Use 500 cm as a minimum on the assumption that the trench depth represents exposed fall. No basal contact is specified. The largest clast is 40 cm across. The italic 1000 beside the proposed vent in Fig. 9c has no verified section to that depth. Test it at the same site only as an alternative. The triangle, 72 m from the independently located trench, approximates a source near the trench. No crater was confirmed. A half-cut cone to the southwest is another possible source.
+
+Fig. 10 (pp. 102–103) supplies checks, with panel, x, top and bottom in [marks.csv](marks.csv). Subtract the two y picks and multiply by 100/132 for panel a (scale y 764–896) or 100/140 for b (1728–1868), in cm. For example KF024 gives (411 − 229) × 100/132 ≈ 138 cm. The printed boundaries support only approximate checks. Use the embedded image resized proportionally to 1880 px high. Fig. 7 of the synthesis shows the two sets in reverse panel order. Count each once.

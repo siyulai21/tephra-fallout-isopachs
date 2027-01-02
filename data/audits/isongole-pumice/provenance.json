@@ -1,0 +1,92 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "All primary Isongole Pumice fallout, lower massive through variable upper lapilli.",
+      "sha256": "cd3705e7d98befdd3423fe85ad4f1ee027c0ba3da4aff0de2c525f1059cbc988"
+    }
+  },
+  "fitting_sha256": "762e285c3979fa9209321503c2c0b936634afba3d15b83f12c871b14265283eb",
+  "rows_fitted": 14,
+  "distinct_fitted_coordinates": 14,
+  "phase_units": [],
+  "ambiguous_phase_rows": [],
+  "reported_events": {
+    "measurement": 11,
+    "lower_limit": 3
+  },
+  "vent_lonlat": [
+    33.64146,
+    -9.10077
+  ],
+  "vent_basis": "Fig. 9c triangle near summit trench",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 11,
+      "partial": 3
+    },
+    "phase_rows": {
+      "complete": 11,
+      "partial": 3
+    }
+  },
+  "source_sha256": {
+    "10.1016/j.jvolgeores.2010.07.021": "38a493045692a487e072562893647736628fbb394d76fef7dc91f659a9aebcce",
+    "10.1016/j.jvolgeores.2010.07.021 supplement 1": "405bee8586a80c0d78e5ad425a14d1640a470574e3ec887bc3b6262a00d788c8",
+    "10.1016/j.jvolgeores.2010.07.021 supplement 2": "da89eafdae855de463cf0796f69f43450d6143c12c1834d80977dcc2062d3d7a",
+    "10.1016/j.jafrearsci.2011.11.005": "59bbea844bccc7c76b67cc72a18ec95237abaf7af1116427bc5241610c465cbf",
+    "masoko2006-noaa.txt": "7d070b09a8a6e947d8a9a7ae1c2e7a8a5e5b83911f2e9d621a1d1eb154540045"
+  },
+  "registration": {
+    "matrices": {
+      "9c": [
+        [
+          0.0006501790578471132,
+          1.9350564849085483e-07,
+          33.42771618764609
+        ],
+        [
+          1.068750508350915e-06,
+          -0.0006458306644063511,
+          -8.554421334310417
+        ]
+      ],
+      "2b": [
+        [
+          0.0006751619368035857,
+          1.5679990316812276e-06,
+          33.332150654962824
+        ],
+        [
+          1.2125400895930369e-06,
+          -0.000671140939597306,
+          -8.310437848226362
+        ]
+      ],
+      "4": [
+        [
+          0.00017761989343540057,
+          1.7534045465561476e-07,
+          33.518027893161516
+        ],
+        [
+          4.8185029639862e-07,
+          -0.00017667844519909243,
+          -9.067845968519116
+        ]
+      ]
+    },
+    "triangle": [
+      328.5,
+      846.5
+    ]
+  },
+  "files": {
+    "inputs/isongole-pumice-reported.csv": "cd3705e7d98befdd3423fe85ad4f1ee027c0ba3da4aff0de2c525f1059cbc988",
+    "inputs/isongole-pumice-phases.csv": "aebfc11c132ba6450400a600b74ea851f253675593a2dc2609534feb23956a45",
+    "inputs/isongole-pumice-fitting.csv": "762e285c3979fa9209321503c2c0b936634afba3d15b83f12c871b14265283eb",
+    "audits/isongole-pumice/marks.csv": "6751a2f4362c48f4d53e45c054e381f4ca8140d2f3f8afb531e7b3380edb8efb",
+    "audits/isongole-pumice/controls.csv": "9fec276a32257554a5e01f67d3d572bf1a91901a8c68fdf87501fba68d694398",
+    "audits/isongole-pumice/archive-sites.json": "57f6f865919182bf147f162dfbcd7b98957b13c269be0d55051495dc7946e385"
+  }
+}
