@@ -2,9 +2,37 @@
 
 [Changed records](../../sources/sakurajima-p13/excavations.csv) · [Survey](../../inputs/sakurajima-p13-reported.csv) · [Phase register](../../inputs/sakurajima-p13-phases.csv) · [Source hashes and counts](excavations-provenance.json) · [Original station audit](README.md)
 
+## Kōkotsuka and the eastern occurrences
+
+The register now contains **106 rows in 101 sections**. Four sections at Kōkotsuka add conditional ceilings for local P13 fallout. The [archive inventory](archive-sites.json) also records three new sites with no defensible thickness. These reports do not distinguish P13a, P13b and P13c. The order and explicit P numbers identify the eruption, even where older age estimates differ.
+
+### Kōkotsuka 高古塚 · site 63-255
+
+[Report 127, pp. 103–107](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0127.pdf#page=115) places scattered orange and speckled P13 pumice in black-brown VIII. The authors describe good preservation between volcanic markers on p. 106. The overlying soil VII lies below Sueyoshi VIb, and Satsuma IX directly underlies VIII. Use the full soil span under the [retention assumption](#what-the-limits-mean) below. This transfers the site description of VIII to each continuous section. No separate clast count or thickness was reported at the four verticals. Exclude the three pit fills cutting IX, including the material logged on pp. 112–114.
+
+Use the [existing wall registration](../kokotsuka.md#positions-and-checks) and the same verticals as for VIb or IX. The 10 m grid is anchored near F10 at 130°56′44″ E, 31°37′30″ N. Allow at least 100 m of common position uncertainty. The nearest earlier P13 observation, article station 137, is about 6.7 km away. For the [actual walls](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0127.pdf#page=116), render PDF pages 116–117 at 4 px/point in grayscale with page rotation set to zero. Rotate clockwise 90° to 3368 × 2380 px and threshold at 158. Count right and down from top left. The 2 m bars span 227–228 px. For a centre-to-centre span d allow five pixels for both contacts and use the short end of the 225–231 px scale range. Round 200(d + 5)/225 up to cm.
+
+| Section | Figure | x px | VII/VIII to VIII/IX, y px | Conditional ceiling |
+|---|---|---:|---:|---:|
+| P13-KKTC7 | 8 | 1410 | 531.5–570.5 | 40 cm |
+| P13-KKTC8 | 8 | 2145 | 495.5–542 | 46 cm |
+| P13-KKTC14 | 8 | 1900 | 1705–1730.5 | 28 cm |
+| P13-KKTC16 | 9 | 1030 | 369.5–394.5 | 27 cm |
+
+C7 and C8 show the solid upper contact of IX above the dash-dot excavation edge. Use the undisturbed parts of the deeper windows at C14 and C16 away from the overturned section and root channel. Avoid C15 at the disruption. The other shallow cuts in Figs. 7–9 lack a reliable solid base to VIII at the registered verticals. Fig. 6 is schematic. Treat these four sections as one cluster when omitting or doubling the ceilings.
+
+### Occurrences outside the fit
+
+[Chishanoki, report 125, p. 151, Fig. 6](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf#page=168) marks P13 particles below VII in the 47 south profile. The lower limit of VIII is missing here. Use the [P11 trench proxy](../sakurajima-p11/osumi.md), without deriving a thickness from the size or spread of the clasts.
+
+* **P13-YMDB, Yamanoda B 山ノ田遺跡Ｂ地点**. [Report 109, abstract](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0109.pdf#page=7), 67-26-0, gives 131°03′00″ E and 31°35′17″ N. [Pages 9–10, Fig. 2](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0109.pdf#page=22) locate P13 in the lower part of VI on the E1–4 west wall, beneath P11-bearing V. The 0.3–0.4 m interval describes VI. Its bottom is the limit of excavation and the drawing lacks VII. An exposed host span cannot cap all the fallout. At about 37 km east of Kitadake this extends the documented eastern occurrence.
+* **P13-SKY, Sekiyama 関山**. [Report 125, abstract](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf#page=15), 66-168, gives 130°56′16″ E and 31°40′13″ N. [Page 44](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf#page=60) describes 19 pits from D19 to H27 with P13-bearing VIII in the upper fills. See also pp. 54–70 and [p. 131](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0125.pdf#page=147) on possible deliberate infilling in pits 14 and 16. The 10–30 mm figure in Fig. 30 measures clasts. The normal succession on p. 24 gives no separate P13 observation at the [wall verticals](../soo-trenches.md). Keep the fill group once at the site proxy.
+
+Both abstract locations retain the printed coordinates as approximate modern positions. Datum uncertainty could move them several hundred metres. Search terms in the available prefectural report extracts included P-13, P13, 桜島, 高峠 and パミス. Some text is poorly encoded, including the Yamanoda description read from the page image. Neither [Sekiyama-nishi, report 126, p. 5](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0126.pdf#page=18) nor [Karao, report 127, pp. 7–8](https://www.jomon-no-mori.jp/old/pdf_data/H46001-2-0127.pdf#page=18) identifies P13 in its VIII description. Do not transfer the assignment across excavations.
+
 ## [Kajikibori sections](../kajikibori.md)
 
-The register now has 102 rows in 97 sections. Fourteen bounded exposures replace the general occurrence marker. [Model checks](../kajikibori-checks.md)
+The previous register had 102 rows in 97 sections. Fourteen bounded exposures replace the general occurrence marker. [Model checks](../kajikibori-checks.md)
 
 ### Earlier inventory
 

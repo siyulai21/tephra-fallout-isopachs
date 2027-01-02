@@ -2,6 +2,24 @@
 
 [Station ledger](a4-ledger.csv) · [De Schutter marks and source pixels](fieldmarks/README.md) · [Earlier field and GIS search](README.md#checking-the-january-2009-reports-against-the-usgs-field-files) · [Stadlin (2015), ETH thesis 22259](https://doi.org/10.3929/ethz-a-010474108)
 
+## Two northwest pairs, 2 January 2027 UTC
+
+**OL-A4-NW1 adds 4–8 cm. OL-D009 narrows from 0.4–3 to 2–3 cm.** The [ledger](a4-ledger.csv) now contains 26 sites, including 21 cross-map refinements. All coordinates below use the native plates and transforms in [Matching the plates](#matching-the-plates) and the [Fig. 9e registration](fieldmarks/README.md#registration). For private replay use [the ETH copy, PDF pp. 177–178](https://www.research-collection.ethz.ch/bitstreams/e63f8009-3600-4c4b-a780-7b944b1396bc/download#page=177) and the code below. Read the [original Fig. 9e marks 005–014](fieldmarks/cards-1.png) with [the full map](fieldmarks/numbered.png).
+
+The original register, A.1 pp. 150–155, has no log at either mark. We checked the [prior GIS search](README.md#checking-the-january-2009-reports-against-the-usgs-field-files) and searched OpenAlex, DataCite and Crossref for “Oldoinyo Lengai” with “Sherrod” and “tephra thickness map”, “LA07_18” with “Lengai Bosshard-Stadlin” and “Oldonyo Lengai majivu unene Natron 2007”. The survey hits included De Schutter, OFR 2013-1306 and Ootun, already checked. DataCite returned none and Crossref rate-limited the LA07 query. No original site key emerged for these measurements. Both retain the survey's post-eruption local aggregate interpretation, with complete coverage inferred and individual pulses unknown. Survey party, preservation and local variability remain uncertain. Revisit with the investigators' original coordinates or depth sheets.
+
+**NW1 and 007.** On A.4 the green-blue ring at (300.5,125.9) touches the violet ring at (304.1,124.8). Their centres are 3.76 px apart. At row 125, columns 299–304 have rounded Y of 151, 180, 76, 23, 88 and 104. The low values separate two filled interiors. Across the intervening row of the second ring, pixel (304,124) reaches 184. The first centre has peak Y 206, mean 146 and rim 60. Its colour and contrast match the intermediate classes, including nearby 128 (45 mm, peak 189, mean 167) and 133 (45 mm, peak 186, mean 144). As at 016, take the broad 40–80 mm group. The green-blue centre differs from a nearly white low reading. The [oblique check](#the-eight-western-high-readings) projects the two feet to (314.1,133.7) and (318.5,133.1). Separate short features are compatible with the pair around x 314–315 and 319–320. Neither has a long pale column like the high west stations. The crowded relief limits this check. No thickness comes from bar height.
+
+Inverting A.4 gives (35.88577144°, −2.74258146°), 3.68 km from the vent and inside the 14-control hull. The nearest retained stations are OL-D007 at about 105 m, 128 at 203 m and 127 at 230 m. The nearest Fig. 9e mark, 007, projects 4.19 px from NW1 but only 0.49 px from the violet centre. NW1 maps back to Fig. 9e (616.29,426.43), within the roughly five-pixel radius of 007. No second thickness can be read there. Retain 007 as before and use the distinct A.4 ring once.
+
+**008 and 009.** [Fig. 9e](fieldmarks/figure-9.png) gives a yellow foreground circle below 3 cm and an unresolved rim to its west. Their projected centres on A.4 are (285.58,131.56) and (282.69,131.56), respectively. A.4 has separate eastern dark violet and western light interiors at (285.9,131.8) and about (283.7,131.6). The first is 0.39 px from projected 009, 3.22 px from projected 008 and projects back to (606.22,430.56) against the (606.0,430.4) pick. Both A.4 centres lie within the control hull. The intact dark eastern core gives peak Y 73 and mean 49, close to 127 at 30 mm (74 and 53). The pale western core reaches 212. The dark class of 20–30 mm agrees with the strict <3 cm constraint. Retain 3 cm as the rounded endpoint. Preserve the original Fig. 9e position. The old 4 mm survey floor still applies at 051.
+
+The earlier ±1.8 px search around 009 drifted west to the competing ring (283.8,131.6), with similar rim darkness. For the overlap constrain the eastern search to ±1 px. Radii of 0.6, 1.2 and 1.5 px recover the same centre and brightness. A second 9e pick shifted west by 1.14 px, so check the weaker old interval as well as omission of NW1. Retain 008 outside the fit because neither its unmasked central colour nor its individual 9e class is secure.
+
+**Other candidates.** A pale disk at (273.4,152.1) next to 132 lacks a clear match to a low or high key. The southern edge of 127 around (297.4,120.2) might conceal another reading. Both stay unassigned. We revisited the A.4 conflicts at marks 014 and 049 and kept the measured logs. For 141 the printed 53.058′ E gives 1,443 m on the [local Copernicus tile](terrain.json), against GPS 1,634 m. Changing one digit to 53.458′, 53.558′ or 56.058′ gives 1,610, 1,650 or 1,637 m. With latitude held at 02°45.215′ S, their A.4 positions are (323.5,174.4), (330.9,174.4) and (515.3,174.7). None identifies the 9 mm class unambiguously. The latter lies 0.3 px from 142. The same inversion and bilinear heights as above support [continued exclusion](README.md#positions-and-exclusions). No change to the dated records.
+
+## First comparison
+
 **One additional field station and 20 revised bounds** result from comparing two maps of measured deposits. Keep all 24 earlier OL-D stations at their [Fig. 9e positions](fieldmarks/marks.csv). The measurements are repeated across figures, so each contributes once. OL-A4-W1 is a separate western station. At this stage the survey had 172 local sections, 104 measurements, 52 intervals, 14 minima and two ceilings. All 21 affected rows are undifferentiated, with no information about the timing of individual explosions.
 
 ## Evidence and coverage
@@ -31,11 +49,11 @@ y = 201.6474 +    5.7532 E + 4407.6231 S
 
 The ground scale is about 25 m per pixel. The 14 fitted controls had 0.74 pixel RMS and at most 2.30 pixels of residual. The 12 independent checks gave 0.36 pixel RMS and 0.77 maximum. The visual and repeated rim picks in [the ledger](a4-ledger.csv) use this same registration. For 20 matched symbols the RMS between projected 9e and picked A.4 centres is 0.60 pixel, maximum 1.42 at 097. The nearest *other* 9e mark to any of these A.4 centres is 6.6 pixels away, at 097. Symbols on A.4 span about five pixels. The tightest matched western pair, 036 and 037, has separate rims 7.8 pixels apart. Geographic accuracy can be worse than plate-to-plate agreement. 001, 005, 050, 051 and 097 lie outside the A.4 control hull. Only the original 9e positions locate these five in the input.
 
-The maps have different selection and overprinting. Starting in the north and sweeping clockwise, reject the northeast cluster at A.4 (559–574, 112–121) on the [earlier primary-origin concerns](fieldmarks/README.md#which-marks-survived-review), including the third adjacent mark. Around (514,175), mark 049 conflicts with nearby section 142. Leave both the original position decision and the withheld 141 unchanged. In the southeast and southern arc prefer the tabulated profiles wherever they coincide. In the southwest the green symbol at (223.4,377.2) is compatible with the 5–6 cm [Naiyobi report](NAIYOBI.md). Its projected position is about 0.65 km from OL-N and 5.72 km from the village centre. Keep OL-N once given the unresolved bearings and absence of a station label. Keep the west profile, South Crater and the previous crater exclusions. A separate northwest remnant behind 009 cannot be tied through the two overlapping pairs. Keep 018 where the A.4 dark marks touch. No distinct match was found at 028 or 039. The 24 earlier measurements therefore yield 20 refinements and four unchanged rows.
+The maps have different selection and overprinting. Starting in the north and sweeping clockwise, reject the northeast cluster at A.4 (559–574, 112–121) on the [earlier primary-origin concerns](fieldmarks/README.md#which-marks-survived-review), including the third adjacent mark. Around (514,175), mark 049 conflicts with nearby section 142. Leave both the original position decision and the withheld 141 unchanged. In the southeast and southern arc prefer the tabulated profiles wherever they coincide. In the southwest the green symbol at (223.4,377.2) is compatible with the 5–6 cm [Naiyobi report](NAIYOBI.md). Its projected position is about 0.65 km from OL-N and 5.72 km from the village centre. Keep OL-N once given the unresolved bearings and absence of a station label. Keep the west profile, South Crater and the previous crater exclusions. The first comparison withheld the northwest pair at 009. See the [subsequent check](#two-northwest-pairs-2-january-2027-utc). Keep 018 where the A.4 dark marks touch. No distinct match was found at 028 or 039. The 24 earlier measurements therefore yield 20 refinements and four unchanged rows.
 
 ## What the colours resolve
 
-The figure keys use millimetres, checked against Fig. 3.2, Table A.1 and the co-located upper and lower flank controls. A.4 separates SB minimum thickness from a Sherrod layer through 100 mm and a further Sherrod layer above that. Both low keys step by 10 mm. The first SB class begins at 4 mm, while the companion key begins at the origin. These map-only decisions precede the [field survey range check](README.md#lower-endpoints-at-two-field-stations), which supplies the 4 mm lower endpoints for 009 and 051 in the current ledger. Treat boundaries separated by a final decimal place as closed at printed millimetre resolution. The [original 9e class](fieldmarks/marks.csv) determines which set of keys can apply.
+The figure keys use millimetres, checked against Fig. 3.2, Table A.1 and the co-located upper and lower flank controls. A.4 separates SB minimum thickness from a Sherrod layer through 100 mm and a further Sherrod layer above that. Both low keys step by 10 mm. The first SB class begins at 4 mm, while the companion key begins at the origin. These map-only decisions precede the [field survey range check](README.md#lower-endpoints-at-two-field-stations), which supplied 4 mm lower endpoints at 009 and 051 before the northwest review. Treat boundaries separated by a final decimal place as closed at printed millimetre resolution. The [original 9e class](fieldmarks/marks.csv) determines which set of keys can apply.
 
 | OL-D IDs unless specified | Fig. 9e | Fig. A.4 interpretation | Accepted cm |
 |---|---|---|---:|
@@ -106,8 +124,8 @@ p = out / "a4-000.jpg"
 assert hashlib.sha256(p.read_bytes()).hexdigest() == "04158ff306b842e9c4e5411833cd46df3026730c41a09a88746cc8c525d17c27"
 src = Image.open(p).convert("RGB")
 Y = np.array(src) @ np.array([.299,.587,.114])
-def read(x, y):
-    xs, ys = [np.arange(round(u*10)/10-1.8,round(u*10)/10+1.81,.1) for u in (x,y)]
+def read(x, y, reach=1.8):
+    xs, ys = [np.arange(round(u*10)/10-reach,round(u*10)/10+reach+.01,.1) for u in (x,y)]
     j,i = np.mgrid[int(y)-6:int(y)+7,int(x)-6:int(x)+7]
     r = np.hypot(i[None,None,:,:]+.5-xs[:,None,None,None],
                  j[None,None,:,:]+.5-ys[None,:,None,None])
@@ -123,12 +141,12 @@ src.crop((679,8,790,481)).resize((555,2365),Image.Resampling.NEAREST).save(out/"
 marked = zoom(src,5)
 pen = ImageDraw.Draw(marked)
 rows = list(csv.DictReader(open("a4-ledger.csv")))
-assert len(rows) == 25
+assert len(rows) == 26
 for row in rows:
     label = row["ID"]
     x,y = (float(row[c]) for c in (("pred_A4_x","pred_A4_y") if row["pred_A4_x"] else ("pick_x","pick_y")))
     if row["pick_x"]:
-        a,b,rim,peak,mean = read(x,y)
+        a,b,rim,peak,mean = read(x,y,1.0 if label == 'OL-D009' else 1.8)
         assert np.hypot(a-float(row["pick_x"]),b-float(row["pick_y"]))<.15
         for val,c in [(rim,"rim_Y"),(peak,"peak_Y"),(mean,"mean_Y")]:
             assert abs(val-int(row[c]))<2
@@ -152,10 +170,11 @@ for k,(y0,n) in enumerate([(52.5,10),(189,10),(325.5,14)]):
 p = out/"a5-000.jpg"
 assert hashlib.sha256(p.read_bytes()).hexdigest() == "c341f956eee311f17143b2472eb88a42f3538d3769db6d891ddc310784272d25"
 zoom(Image.open(p).crop((222,115,355,184)),8).save(out/"A5-west.png")
+zoom(src.crop((260,110,330,170)),12).save(out/"A4-northwest.png")
 PY
 ~~~
 
-The replay picks the darkest rim in a ±1.8 pixel square around each projected position. The five-pixel diameter, compression and nearby marks limit the colour evidence. A membership change or separate logged depth should be checked against both plates and the earlier tabulated exclusions before changing a bound.
+The replay picks the darkest rim in a ±1.8 pixel square around each projected position, narrowed to ±1 at 009. The five-pixel diameter, compression and nearby marks limit the colour evidence. A membership change or separate logged depth should be checked against both plates and the earlier tabulated exclusions before changing a bound.
 
 ## Sensitivity to the western readings
 
